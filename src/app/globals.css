@@ -1,0 +1,190 @@
+@import "tailwindcss";
+
+/* ============================================================
+   Design tokens.
+
+   Two axes, kept independent:
+
+   1. THEME (light or dark) is global and user-controlled. Dark is a
+      deep field: space-navy with amber starlight. Light is warm paper
+      under the same amber.
+   2. SURFACE (default or gallery) is per-page. /art uses `gallery`,
+      a warmer, lower-contrast ground so drawings sit on something
+      closer to paper. It has a variant in BOTH themes, so the toggle
+      keeps working there.
+
+   Amber is the single accent everywhere; only its darkness changes,
+   to hold contrast against whatever it sits on. No pure #000 or #fff.
+   ============================================================ */
+
+:root,
+:root[data-theme="dark"] {
+  --surface-base: #07080d;
+  --surface-raised: #0e1119;
+  --surface-sunken: #04050a;
+  --line: #1c2030;
+  --line-strong: #2e3444;
+  --text: #e8e9ef;
+  --text-muted: #8b90a3;
+  --text-faint: #5f6478;
+  --accent: #f5a524;
+  --accent-soft: rgb(245 165 36 / 0.14);
+  --accent-text: #ffbe4d;
+  --on-accent: #07080d;
+
+  /* motion: one curve, three durations */
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 150ms;
+  --dur: 320ms;
+  --dur-slow: 620ms;
+
+  /* shape: cards 14px, inputs 8px, controls full pill */
+  --r-card: 14px;
+  --r-input: 8px;
+}
+
+:root[data-theme="light"] {
+  --surface-base: #faf8f4;
+  --surface-raised: #ffffff;
+  --surface-sunken: #efebe3;
+  --line: #e0dad0;
+  --line-strong: #c2b9aa;
+  --text: #16151a;
+  --text-muted: #55525c;
+  --text-faint: #837f8b;
+  --accent: #c2740a;
+  --accent-soft: rgb(194 116 10 / 0.12);
+  --accent-text: #9a5c07;
+  --on-accent: #ffffff;
+}
+
+/* The gallery surface, in each theme. */
+[data-surface="gallery"] {
+  --surface-base: #14120f;
+  --surface-raised: #1c1915;
+  --surface-sunken: #0d0c0a;
+  --line: #2e2921;
+  --line-strong: #443d31;
+  --text: #ede7dc;
+  --text-muted: #a09684;
+  --text-faint: #6f665a;
+  --accent: #e09232;
+  --accent-soft: rgb(224 146 50 / 0.14);
+  --accent-text: #f0a94f;
+  --on-accent: #14120f;
+}
+
+:root[data-theme="light"] [data-surface="gallery"] {
+  --surface-base: #efe9df;
+  --surface-raised: #f6f2ea;
+  --surface-sunken: #e5ddd0;
+  --line: #d3c9b8;
+  --line-strong: #b8ab95;
+  --text: #1c1a16;
+  --text-muted: #57503f;
+  --text-faint: #857c6b;
+  --accent: #9a4f10;
+  --accent-soft: rgb(154 79 16 / 0.12);
+  --accent-text: #8a460e;
+  --on-accent: #efe9df;
+}
+
+@theme inline {
+  --color-base: var(--surface-base);
+  --color-raised: var(--surface-raised);
+  --color-sunken: var(--surface-sunken);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--text);
+  --color-muted: var(--text-muted);
+  --color-faint: var(--text-faint);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-text: var(--accent-text);
+  --color-on-accent: var(--on-accent);
+
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+
+  --radius-card: var(--r-card);
+  --radius-input: var(--r-input);
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html {
+  color-scheme: dark;
+  scroll-behavior: smooth;
+}
+
+html[data-theme="light"] {
+  color-scheme: light;
+}
+
+body {
+  background: var(--surface-base);
+  color: var(--text);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  /* No transition on the theme swap. Backgrounds would animate while the
+     text colours they sit under switch instantly, which puts dark text on a
+     darkening ground for the length of the fade. Atomic is correct here. */
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 3px;
+}
+
+/* Anchor targets clear the sticky header instead of landing behind it. */
+:target,
+[id="main"],
+[id="work"],
+[id="contact"] {
+  scroll-margin-top: 8rem;
+}
+
+@media (min-width: 48rem) {
+  :target,
+  [id="main"],
+  [id="work"],
+  [id="contact"] {
+    scroll-margin-top: 6rem;
+  }
+}
+
+/* Removes the 300ms double-tap zoom delay on touch. */
+a,
+button {
+  touch-action: manipulation;
+}
+
+/* Film grain. Fixed and pointer-events-none so it never repaints on
+   scroll; putting this on a scrolling container destroys mobile FPS. */
+.grain::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
