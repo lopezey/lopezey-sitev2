@@ -17,18 +17,18 @@ export function Nav() {
     <header className="border-line/70 bg-base/95 sticky top-0 z-40 border-b backdrop-blur-md">
       <nav
         aria-label="Main"
-        className="mx-auto flex max-w-[1180px] flex-wrap items-center justify-between gap-x-6 px-5 py-3 sm:px-8 md:flex-nowrap md:py-4"
+        className="mx-auto flex min-h-16 max-w-[1180px] items-center justify-between gap-1 px-3 py-2 sm:gap-4 sm:px-8 md:py-4"
       >
         <a
           href="/#top"
           aria-label={`${site.name}, home`}
-          className="group text-ink inline-flex min-h-11 items-center gap-3 rounded-sm"
+          className="group text-ink inline-flex min-h-11 shrink-0 items-center gap-2 rounded-sm sm:gap-3"
         >
           <span
             aria-hidden="true"
-            className="bg-accent h-2 w-2 rounded-full transition-transform duration-200 group-hover:scale-125"
+            className="bg-accent hidden h-2 w-2 rounded-full transition-transform duration-200 group-hover:scale-125 sm:block"
           />
-          <span className="text-2xl font-medium tracking-tight">
+          <span className="text-xl font-medium tracking-tight sm:text-2xl">
             {site.name.toLowerCase()}
             <span className="text-accent-text">.</span>
           </span>
@@ -38,13 +38,16 @@ export function Nav() {
           </span>
         </a>
 
-        <ul className="order-3 flex w-full items-center justify-between gap-1 pt-2 md:order-none md:w-auto md:justify-start md:gap-3 md:pt-0">
+        <ul className="ml-auto flex items-center md:gap-3">
           {items.map((item) => {
             // Native anchors also scroll when the current URL already has
             // this hash, after the visitor has manually scrolled away.
             const NavLink = item.href.startsWith("/#") ? "a" : Link;
             return (
-              <li key={item.label}>
+              <li
+                key={item.label}
+                className={item.external ? "hidden md:block" : undefined}
+              >
                 <NavLink
                   href={item.href}
                   {...(item.external
@@ -69,7 +72,7 @@ export function Nav() {
             </a>
           </li>
         </ul>
-        <div className="border-line flex items-center border-l pl-4">
+        <div className="border-line flex shrink-0 items-center sm:border-l sm:pl-4">
           <ThemeToggle />
         </div>
       </nav>

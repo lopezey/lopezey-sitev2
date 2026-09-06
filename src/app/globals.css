@@ -146,16 +146,7 @@ body {
 [id="main"],
 [id="work"],
 [id="contact"] {
-  scroll-margin-top: 8rem;
-}
-
-@media (min-width: 48rem) {
-  :target,
-  [id="main"],
-  [id="work"],
-  [id="contact"] {
-    scroll-margin-top: 6rem;
-  }
+  scroll-margin-top: 6rem;
 }
 
 /* Removes the 300ms double-tap zoom delay on touch. */
