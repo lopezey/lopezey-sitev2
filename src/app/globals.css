@@ -113,6 +113,7 @@
 }
 
 html {
+  background: var(--surface-base);
   color-scheme: dark;
   scroll-behavior: smooth;
 }
@@ -146,7 +147,33 @@ body {
 [id="main"],
 [id="work"],
 [id="contact"] {
-  scroll-margin-top: 6rem;
+  scroll-margin-top: calc(8rem + env(safe-area-inset-top, 0px));
+}
+
+@media (min-width: 48rem) {
+  :target,
+  [id="main"],
+  [id="work"],
+  [id="contact"] {
+    scroll-margin-top: calc(6rem + env(safe-area-inset-top, 0px));
+  }
+}
+
+/* Keep the iPhone status area part of the header as the page scrolls. */
+.site-header {
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-left: env(safe-area-inset-left, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
+}
+
+.site-header::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: 100%;
+  height: env(safe-area-inset-top, 0px);
+  background: var(--surface-base);
+  pointer-events: none;
 }
 
 /* Removes the 300ms double-tap zoom delay on touch. */
