@@ -1,270 +1,199 @@
+import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRightIcon } from "@phosphor-icons/react/dist/ssr";
-import { Nav } from "@/components/Nav";
-import { Footer } from "@/components/Footer";
 import { Reveal } from "@/components/Reveal";
-import { Starfield } from "@/components/Starfield";
-import { TiltCard } from "@/components/TiltCard";
-import { Constellation } from "@/components/Constellation";
-import { site } from "@/content/site";
+import { caption, drawings } from "@/content/art";
+import { photos } from "@/content/photos";
 import { projects } from "@/content/projects";
-import { drawings } from "@/content/art";
+import { site } from "@/content/site";
 import { formatDate } from "@/lib/date";
+
+/** A short, deliberately uneven pull from the gallery for the teaser strip. */
+const teaser = ["red-glove", "offset", "hillside", "witch-cat"]
+  .map((id) => drawings.find((d) => d.id === id))
+  .filter((d): d is NonNullable<typeof d> => Boolean(d));
 
 export default function Home() {
   return (
     <>
-      <Nav />
+      {/* ---- Hero ------------------------------------------------------- */}
+      <section className="hero">
+        <div className="wrap">
+          <p className="t-mono hero-eyebrow">{site.role}</p>
 
-      <main id="main" className="flex-1">
-        {/* Hero. The starfield is the focal element the page was missing;
-            it drifts with the cursor so the field has depth. */}
-        <section className="relative isolate flex min-h-[92dvh] items-center overflow-hidden">
-          <Starfield className="absolute inset-0 -z-10 h-full w-full" />
-          {/* Horizon: the line where deep water and deep space look alike. */}
-          <div
-            aria-hidden
-            className="from-base absolute inset-x-0 bottom-0 -z-10 h-64 bg-gradient-to-t to-transparent"
-          />
+          <h1 className="t-display hero-title">
+            {site.headline.map((line, i) => (
+              <Reveal key={line} delay={i * 90} className="hero-line">
+                {line}
+              </Reveal>
+            ))}
+          </h1>
 
-          <div className="mx-auto w-full max-w-[1180px] px-5 pt-20 pb-16 sm:px-8">
-            <p className="text-accent-text font-mono text-xs tracking-[0.22em] uppercase">
-              {site.role}
-            </p>
+          <Reveal delay={320}>
+            <p className="t-prose-lg hero-intro">{site.intro}</p>
+          </Reveal>
 
-            <h1 className="mt-8 max-w-[16ch] text-[clamp(3rem,7.4vw,5.6rem)] leading-[1.02] font-medium tracking-tighter text-balance">
-              {site.headline}
-            </h1>
-
-            <p className="text-muted mt-10 max-w-[42ch] text-lg leading-relaxed sm:text-xl">
-              {site.intro}
-            </p>
-
-            <div className="mt-12 flex flex-wrap gap-3">
-              <Link
-                href="/#work"
-                className="bg-accent ease-out-expo inline-flex items-center rounded-full px-7 py-3.5 text-sm font-medium whitespace-nowrap text-[#07080d] transition-transform duration-150 hover:brightness-110 active:scale-[0.98]"
-              >
-                Explore my projects
-              </Link>
-              <Link
-                href="/art/"
-                className="border-line-strong hover:border-accent hover:text-accent-text inline-flex items-center rounded-full border px-7 py-3.5 text-sm font-medium whitespace-nowrap transition-colors duration-150"
-              >
+          {/* One button per room, in the order the page presents them. */}
+          <Reveal delay={420}>
+            <div className="hero-actions">
+              <Link href="/art/" className="btn btn-solid t-mono">
                 Drawings
               </Link>
+              <Link href="/photos/" className="btn t-mono">
+                Photographs
+              </Link>
+              <Link href="/work/" className="btn t-mono">
+                Work
+              </Link>
             </div>
-          </div>
-        </section>
+          </Reveal>
+        </div>
+      </section>
 
-        {/* Work. Cards tilt toward the cursor: the site is the sample, and a
-            portfolio built by a game developer should respond to input. */}
-        <section
-          id="work"
-          className="border-line/70 border-t px-5 py-24 sm:px-8 sm:py-32"
-        >
-          <div className="mx-auto max-w-[1180px]">
-            <h2 className="text-3xl font-medium tracking-tighter sm:text-5xl">
-              Selected work
+      {/* ---- Now -------------------------------------------------------- */}
+      <section className="section" aria-labelledby="now-h">
+        <div className="wrap">
+          <div className="rule-ticked" />
+          <div className="band-head">
+            <h2 id="now-h" className="t-head split split-on">
+              Now
             </h2>
-
-            <div className="mt-14 flex flex-col gap-24 sm:gap-32">
-              {projects.map((project, i) => (
-                <Reveal key={project.slug} delay={i * 0.05}>
-                  <article className="group">
-                    <TiltCard>
-                      <Link
-                        href={`/work/${project.slug}/`}
-                        className="rounded-card block focus-visible:outline-offset-6"
-                        aria-labelledby={`project-${project.slug}`}
-                      >
-                        <div className="rounded-card border-line bg-raised overflow-hidden border">
-                          {/* eslint-disable-next-line @next/next/no-img-element */}
-                          <img
-                            src={project.cover.src}
-                            alt={project.cover.alt}
-                            width={project.cover.width}
-                            height={project.cover.height}
-                            loading="lazy"
-                            className="ease-out-expo w-full transition-transform duration-700 group-hover:scale-[1.03]"
-                          />
-                        </div>
-
-                        <div className="relative z-20 mt-8 grid gap-6 lg:grid-cols-12 lg:gap-8">
-                          <div className="lg:col-span-7">
-                            <h3
-                              id={`project-${project.slug}`}
-                              className="flex items-center gap-2 text-2xl font-medium tracking-tight sm:text-3xl"
-                            >
-                              {project.title}
-                              <ArrowUpRightIcon
-                                size={22}
-                                aria-hidden
-                                className="text-faint ease-out-expo group-hover:text-accent-text transition-[transform,color] duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                              />
-                            </h3>
-                            <p className="text-muted mt-3 max-w-[52ch] leading-relaxed">
-                              {project.tagline}
-                            </p>
-                          </div>
-
-                          <dl className="text-faint font-mono text-sm lg:col-span-5 lg:justify-self-end lg:text-right">
-                            <div className="flex gap-3 lg:justify-end">
-                              <dt className="sr-only">Status</dt>
-                              <dd className="text-accent-text">
-                                {project.status}
-                              </dd>
-                            </div>
-                            <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1 lg:justify-end">
-                              <dt className="sr-only">Built with</dt>
-                              {project.stack.map((tech) => (
-                                <dd key={tech}>{tech}</dd>
-                              ))}
-                            </div>
-                          </dl>
-                        </div>
-                      </Link>
-                    </TiltCard>
-                  </article>
-                </Reveal>
-              ))}
-            </div>
+            <p className="t-mono band-meta">
+              As of {formatDate(site.now.updated)}
+            </p>
           </div>
-        </section>
 
-        {/* About. The constellation carries the five interests rather than a
-            paragraph listing them. */}
-        <section className="border-line/70 relative border-t px-5 py-24 sm:px-8 sm:py-32">
-          <div className="mx-auto max-w-[1180px]">
-            <div className="grid gap-10 lg:grid-cols-12 lg:gap-8">
-              <h2 className="text-3xl font-medium tracking-tighter sm:text-5xl lg:col-span-4">
-                About
-              </h2>
-              <div className="space-y-6 lg:col-span-7 lg:col-start-6">
-                {site.about.map((para) => (
-                  <p
-                    key={para.slice(0, 24)}
-                    className="text-muted max-w-[62ch] text-lg leading-relaxed"
-                  >
-                    {para}
-                  </p>
-                ))}
-              </div>
-            </div>
+          <ul className="now-grid">
+            {site.now.items.map((item, i) => (
+              <Reveal as="li" key={item.title} delay={i * 80}>
+                <Link href={item.href} className="now-card">
+                  <span className="t-mono now-label">{item.label}</span>
+                  <span className="t-sub now-title">{item.title}</span>
+                  <span className="now-note">{item.note}</span>
+                </Link>
+              </Reveal>
+            ))}
+          </ul>
+        </div>
+      </section>
 
-            <Reveal className="mt-20">
-              <Constellation />
-            </Reveal>
-          </div>
-        </section>
-
-        {/* Now. Two columns rather than the offset text used above, so a
-            reader can tell at a glance this is current rather than history. */}
-        <section className="border-line/70 border-t px-5 py-24 sm:px-8 sm:py-32">
-          <div className="mx-auto grid max-w-[1180px] gap-10 lg:grid-cols-12 lg:gap-8">
-            <div className="lg:col-span-4">
-              <h2 className="text-3xl font-medium tracking-tighter sm:text-5xl">
-                Now
-              </h2>
-              <p className="text-muted mt-5 max-w-[24ch] text-lg leading-relaxed">
-                What I’m working on and spending time with lately.
-              </p>
-              <p className="text-muted mt-8 flex items-center gap-2.5 font-mono text-xs">
-                <span
-                  aria-hidden="true"
-                  className="bg-accent h-1.5 w-1.5 rounded-full"
-                />
-                Updated{" "}
-                <time dateTime={site.now.updated}>
-                  {formatDate(site.now.updated)}
-                </time>
-              </p>
-            </div>
-            <ul className="border-line/70 border-t lg:col-span-7 lg:col-start-6">
-              {site.now.items.map((item) => (
-                <li
-                  key={item.title}
-                  className="border-line/70 border-b py-7 first:pt-7 sm:py-8"
-                >
-                  <div className="flex flex-wrap items-center justify-between gap-3">
-                    <h3 className="text-2xl font-medium tracking-tight">
-                      {item.title}
-                    </h3>
-                    <span className="text-accent-text font-mono text-xs">
-                      {item.status}
-                    </span>
-                  </div>
-                  <p className="text-muted mt-3 max-w-[48ch] text-base leading-relaxed sm:text-lg">
-                    {item.note}
-                  </p>
-                  <Link
-                    href={item.href}
-                    aria-label={`${item.linkLabel}: ${item.title}`}
-                    className="group text-ink hover:text-accent-text mt-5 inline-flex items-center gap-2 text-sm transition-colors duration-150"
-                  >
-                    {item.linkLabel}
-                    <ArrowUpRightIcon
-                      size={16}
-                      aria-hidden="true"
-                      className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                    />
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
-
-        {/* Drawings. Full-bleed scroll strip, deliberately a different shape
-            from every section above it. */}
-        <section className="border-line/70 border-t py-24 sm:py-32">
-          <div className="mx-auto mb-10 flex max-w-[1180px] flex-wrap items-end justify-between gap-4 px-5 sm:px-8">
-            <h2 className="text-3xl font-medium tracking-tighter sm:text-5xl">
+      {/* ---- Drawings: a generous, scrollable reel ----------------------- */}
+      <section className="section" aria-labelledby="art-h">
+        <div className="wrap">
+          <div className="rule-ticked" />
+          <div className="band-head">
+            <h2 id="art-h" className="t-head split split-on">
               Drawings
             </h2>
-            <Link
-              href="/art/"
-              className="group text-muted hover:text-ink inline-flex items-center gap-1.5 text-sm transition-colors duration-150"
-            >
-              See the gallery
-              <ArrowUpRightIcon
-                size={16}
-                aria-hidden
-                className="ease-out-expo transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-              />
+            <Link href="/art/" className="link t-mono">
+              All {drawings.length} pieces
             </Link>
           </div>
 
-          <ul className="flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-4 sm:gap-6 sm:px-8">
-            {drawings.slice(0, 4).map((drawing) => (
-              <li
-                key={drawing.id}
-                className="w-[68vw] shrink-0 snap-start sm:w-[340px]"
-              >
-                {/* The link carries the name so each of the four is
-                    distinguishable; the image is decorative inside it. */}
-                <Link
-                  href="/art/"
-                  aria-label={`${drawing.title}, ${drawing.year}. Open the gallery.`}
-                  className="rounded-card block focus-visible:outline-offset-4"
-                >
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={drawing.src}
-                    alt=""
-                    width={drawing.width}
-                    height={drawing.height}
-                    loading="lazy"
-                    className="rounded-card border-line aspect-3/4 w-full border object-cover transition-opacity duration-300 hover:opacity-85"
+          <ul className="teaser-strip">
+            {teaser.map((d, i) => (
+              <Reveal as="li" key={d.id} variant="image" delay={i * 90}>
+                <Link href="/art/" className="teaser-plate">
+                  <Image
+                    src={d.src}
+                    alt={d.alt}
+                    width={d.width}
+                    height={d.height}
+                    sizes="(max-width: 700px) 72vw, 24vw"
                   />
+                  <span className="t-mono plate-caption">{caption(d)}</span>
                 </Link>
-              </li>
+              </Reveal>
             ))}
           </ul>
-        </section>
-      </main>
+        </div>
+      </section>
 
-      <Footer />
+      {/* ---- Photographs: a contact sheet -------------------------------
+          Deliberately not a second reel. Uniform cropped frames with frame
+          numbers borrow the proof-sheet idiom, which suits photographs and
+          keeps the two visual sections from reading as the same block twice. */}
+      <section className="section" aria-labelledby="photo-h">
+        <div className="wrap">
+          <div className="rule-ticked" />
+          <div className="band-head">
+            <h2 id="photo-h" className="t-head split split-on">
+              Photographs
+            </h2>
+            <Link href="/photos/" className="link t-mono">
+              All {photos.length} frames
+            </Link>
+          </div>
+
+          <ul className="sheet">
+            {photos.map((p, i) => (
+              <Reveal as="li" key={p.id} variant="image" delay={i * 55}>
+                <Link href="/photos/" className="sheet-cell">
+                  <span className="sheet-frame">
+                    <Image
+                      src={p.src}
+                      alt={p.alt}
+                      fill
+                      sizes="(max-width: 48rem) 45vw, 18vw"
+                      style={{ objectFit: "cover" }}
+                    />
+                  </span>
+                  <span className="t-mono sheet-index">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                </Link>
+              </Reveal>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* ---- Work ------------------------------------------------------- */}
+      <section className="section" aria-labelledby="work-h">
+        <div className="wrap">
+          <div className="rule-ticked" />
+          <div className="band-head">
+            <h2 id="work-h" className="t-head split split-on">
+              Work
+            </h2>
+            <Link href="/work/" className="link t-mono">
+              All projects
+            </Link>
+          </div>
+
+          <ul className="work-list">
+            {projects.map((p, i) => (
+              <Reveal as="li" key={p.slug} delay={i * 70}>
+                <Link href={`/work/${p.slug}/`} className="work-row">
+                  <span className="t-mono work-year">{p.year}</span>
+                  <span className="t-head work-title">{p.title}</span>
+                  <span className="work-tagline">{p.tagline}</span>
+                  <span className="t-mono work-status">{p.status}</span>
+                </Link>
+              </Reveal>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* ---- About ------------------------------------------------------ */}
+      <section className="section" id="about" aria-labelledby="about-h">
+        <div className="wrap">
+          <div className="rule-ticked" />
+          <div className="band-head">
+            <h2 id="about-h" className="t-head split split-on">
+              About
+            </h2>
+          </div>
+
+          <div className="about-body">
+            {site.about.map((para, i) => (
+              <Reveal key={i} delay={i * 80}>
+                <p className="t-prose">{para}</p>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
     </>
   );
 }

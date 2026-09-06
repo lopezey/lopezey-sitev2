@@ -1,30 +1,41 @@
+import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import {
-  ArrowLeftIcon,
-  ArrowUpRightIcon,
-} from "@phosphor-icons/react/dist/ssr";
-import { Nav } from "@/components/Nav";
-import { Footer } from "@/components/Footer";
-import { projects, getProject, adjacentProjects } from "@/content/projects";
+import { Reveal } from "@/components/Reveal";
+import { adjacentProjects, getProject, projects } from "@/content/projects";
 
-// Required under output: 'export'.
+/**
+ * Static export cannot generate pages on demand, so the slug set is closed at
+ * build time and anything outside it is a 404 rather than a render attempt.
+ */
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return projects.map((p) => ({ slug: p.slug }));
 }
 
-export async function generateMetadata({ params }: PageProps<"/work/[slug]">) {
+type Props = { params: Promise<{ slug: string }> };
+
+// params is a Promise in Next 16 — synchronous access was removed.
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const project = getProject(slug);
   if (!project) return {};
+
   return {
     title: project.title,
     description: project.tagline,
-    openGraph: { title: project.title, description: project.tagline },
+    alternates: { canonical: `/work/${project.slug}/` },
+    openGraph: {
+      title: project.title,
+      description: project.tagline,
+      images: project.cover ? [{ url: project.cover.src }] : undefined,
+    },
   };
 }
 
-export default async function WorkPage({ params }: PageProps<"/work/[slug]">) {
+export default async function ProjectPage({ params }: Props) {
   const { slug } = await params;
   const project = getProject(slug);
   if (!project) notFound();
@@ -32,164 +43,131 @@ export default async function WorkPage({ params }: PageProps<"/work/[slug]">) {
   const { prev, next } = adjacentProjects(slug);
 
   return (
-    <>
-      <Nav />
+    <article>
+      <header className="art-head">
+        <div className="wrap">
+          <Link href="/work/" className="link t-mono">
+            ← All work
+          </Link>
 
-      <main id="main" className="flex-1">
-        <article>
-          <header className="mx-auto max-w-[1180px] px-5 pt-16 pb-12 sm:px-8 sm:pt-24">
-            <Link
-              href="/#work"
-              className="group text-faint hover:text-ink inline-flex items-center gap-1.5 text-sm transition-colors duration-150"
-            >
-              <ArrowLeftIcon
-                size={15}
-                aria-hidden
-                className="ease-out-expo transition-transform duration-300 group-hover:-translate-x-0.5"
-              />
-              All work
-            </Link>
+          <h1 className="t-display split split-on proj-h1">{project.title}</h1>
+          <p className="t-prose-lg art-blurb">{project.tagline}</p>
 
-            <h1 className="mt-8 text-5xl leading-[0.98] font-medium tracking-tighter sm:text-7xl">
-              {project.title}
-            </h1>
-            <p className="text-muted mt-6 max-w-[54ch] text-lg leading-relaxed sm:text-xl">
-              {project.tagline}
-            </p>
-
-            <dl className="border-line/70 mt-12 grid grid-cols-2 gap-8 border-t pt-8 font-mono text-sm sm:grid-cols-4">
-              <div>
-                <dt className="text-faint">Status</dt>
-                <dd className="text-accent-text mt-1.5">{project.status}</dd>
-              </div>
-              <div>
-                <dt className="text-faint">Year</dt>
-                <dd className="text-ink mt-1.5">{project.year}</dd>
-              </div>
-              <div>
-                <dt className="text-faint">Role</dt>
-                <dd className="text-ink mt-1.5">{project.role}</dd>
-              </div>
-              <div>
-                <dt className="text-faint">Built with</dt>
-                <dd className="text-ink mt-1.5">{project.stack.join(", ")}</dd>
-              </div>
-            </dl>
-
-            {(project.links.live || project.links.repo) && (
-              <div className="mt-10 flex flex-wrap gap-3">
-                {project.links.live && (
-                  <a
-                    href={project.links.live}
-                    target="_blank"
-                    rel="noreferrer noopener"
-                    className="bg-accent ease-out-expo inline-flex items-center gap-1.5 rounded-full px-6 py-3 text-sm font-medium whitespace-nowrap text-white transition-transform duration-150 hover:brightness-110 active:scale-[0.98]"
-                  >
-                    {project.links.liveLabel ?? "Play it"}
-                    <ArrowUpRightIcon size={15} aria-hidden />
-                  </a>
-                )}
-                {project.links.repo && (
-                  <a
-                    href={project.links.repo}
-                    target="_blank"
-                    rel="noreferrer noopener"
-                    className="border-line-strong text-ink hover:border-accent hover:text-accent-text inline-flex items-center gap-1.5 rounded-full border px-6 py-3 text-sm font-medium whitespace-nowrap transition-colors duration-150"
-                  >
-                    Source
-                    <ArrowUpRightIcon size={15} aria-hidden />
-                  </a>
-                )}
-              </div>
-            )}
-          </header>
-
-          <div className="mx-auto max-w-[1180px] px-5 sm:px-8">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={project.cover.src}
-              alt={project.cover.alt}
-              width={project.cover.width}
-              height={project.cover.height}
-              fetchPriority="high"
-              className="rounded-card border-line w-full border"
-            />
-          </div>
-
-          <div className="mx-auto max-w-[1180px] px-5 py-24 sm:px-8 sm:py-32">
-            <div className="flex flex-col gap-16 sm:gap-20">
-              {project.body.map((section) => (
-                <section
-                  key={section.heading}
-                  className="grid gap-6 lg:grid-cols-12 lg:gap-8"
-                >
-                  <h2 className="text-2xl font-medium tracking-tight sm:text-3xl lg:col-span-4">
-                    {section.heading}
-                  </h2>
-                  <div className="space-y-5 lg:col-span-7 lg:col-start-6">
-                    {section.body.map((para) => (
-                      <p
-                        key={para.slice(0, 24)}
-                        className="text-muted max-w-[62ch] text-lg leading-relaxed"
-                      >
-                        {para}
-                      </p>
-                    ))}
-                    {section.list && (
-                      <ul className="max-w-[62ch] space-y-3 pt-2">
-                        {section.list.map((item) => (
-                          <li
-                            key={item}
-                            className="text-muted flex gap-4 leading-relaxed"
-                          >
-                            <span
-                              aria-hidden
-                              className="bg-line-strong mt-2.5 h-px w-5 shrink-0"
-                            />
-                            {item}
-                          </li>
-                        ))}
-                      </ul>
-                    )}
-                  </div>
-                </section>
-              ))}
+          <dl className="spec">
+            <div>
+              <dt className="t-mono">Status</dt>
+              <dd className="t-mono">{project.status}</dd>
             </div>
-          </div>
-        </article>
+            <div>
+              <dt className="t-mono">Year</dt>
+              <dd className="t-mono">{project.year}</dd>
+            </div>
+            <div>
+              <dt className="t-mono">Role</dt>
+              <dd className="t-mono">{project.role}</dd>
+            </div>
+            <div>
+              <dt className="t-mono">Built with</dt>
+              <dd className="t-mono">{project.stack.join(", ")}</dd>
+            </div>
+          </dl>
 
-        {(prev || next) && (
-          <nav
-            aria-label="More work"
-            className="border-line/70 mx-auto grid max-w-[1180px] gap-px border-t px-5 py-12 sm:grid-cols-2 sm:px-8"
-          >
-            {prev && (
-              <Link
-                href={`/work/${prev.slug}/`}
-                className="group py-4 transition-colors duration-150"
-              >
-                <span className="text-faint font-mono text-xs">Previous</span>
-                <span className="group-hover:text-accent-text mt-2 block text-xl font-medium tracking-tight transition-colors duration-150">
-                  {prev.title}
-                </span>
+          {/* Either link can stand alone — a coursework project may have a
+              repo and no deployment, and the repo button used to be nested
+              inside the live check, so it never rendered for those. */}
+          {(project.links.live || project.links.repo) && (
+            <div className="hero-actions">
+              {project.links.live && (
+                <a
+                  href={project.links.live}
+                  className="btn btn-solid t-mono"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  {project.links.liveLabel ?? "Visit"}
+                </a>
+              )}
+              {project.links.repo && (
+                <a
+                  href={project.links.repo}
+                  className={`btn t-mono${project.links.live ? "" : " btn-solid"}`}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  View source
+                </a>
+              )}
+            </div>
+          )}
+        </div>
+      </header>
+
+      {project.cover && (
+        <Reveal
+          variant="image"
+          className={`wrap proj-hero${
+            project.cover.width < project.cover.height
+              ? " proj-hero-portrait"
+              : ""
+          }`}
+        >
+          <Image
+            src={project.cover.src}
+            alt={project.cover.alt}
+            width={project.cover.width}
+            height={project.cover.height}
+            sizes="100vw"
+            loading="eager"
+          />
+        </Reveal>
+      )}
+
+      <div className="wrap">
+        <div className="proj-body">
+          {project.body.map((section, i) => (
+            <Reveal key={section.heading} delay={i * 60} className="proj-section">
+              <h2 className="t-sub proj-section-h">{section.heading}</h2>
+              <div className="proj-section-body">
+                {section.body.map((p, j) => (
+                  <p key={j} className="t-prose">
+                    {p}
+                  </p>
+                ))}
+                {section.list && (
+                  <ul className="proj-list">
+                    {section.list.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            </Reveal>
+          ))}
+        </div>
+
+        <nav className="proj-nav" aria-label="Other projects">
+          <div className="rule-ticked" />
+          <div className="proj-nav-inner">
+            {prev ? (
+              <Link href={`/work/${prev.slug}/`} className="proj-nav-link">
+                <span className="t-mono">← Previous</span>
+                <span className="t-sub split split-hover">{prev.title}</span>
               </Link>
+            ) : (
+              <span />
             )}
             {next && (
               <Link
                 href={`/work/${next.slug}/`}
-                className="group py-4 sm:col-start-2 sm:text-right"
+                className="proj-nav-link proj-nav-next"
               >
-                <span className="text-faint font-mono text-xs">Next</span>
-                <span className="group-hover:text-accent-text mt-2 block text-xl font-medium tracking-tight transition-colors duration-150">
-                  {next.title}
-                </span>
+                <span className="t-mono">Next →</span>
+                <span className="t-sub split split-hover">{next.title}</span>
               </Link>
             )}
-          </nav>
-        )}
-      </main>
-
-      <Footer />
-    </>
+          </div>
+        </nav>
+      </div>
+    </article>
   );
 }

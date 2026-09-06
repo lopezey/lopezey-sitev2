@@ -1,208 +1,1436 @@
 @import "tailwindcss";
 
-/* ============================================================
-   Design tokens.
+/* ==========================================================================
+   OFFSET — design tokens
+   --------------------------------------------------------------------------
+   The palette is sampled from Eder's own drawings, not invented. Two pieces
+   in the gallery (offset.webp, green-hair.webp) use RGB channel
+   misregistration as a deliberate motif; the whole site borrows it.
 
-   Two axes, kept independent:
+   Light is the native mode: most of the paintings sit on bone grounds, so
+   they blend into the page rather than floating on a card. Dark inverts to
+   ink, where the red/blue offsets read as glow.
+   ========================================================================== */
 
-   1. THEME (light or dark) is global and user-controlled. Dark is a
-      deep field: space-navy with amber starlight. Light is warm paper
-      under the same amber.
-   2. SURFACE (default or gallery) is per-page. /art uses `gallery`,
-      a warmer, lower-contrast ground so drawings sit on something
-      closer to paper. It has a variant in BOTH themes, so the toggle
-      keeps working there.
+:root {
+  /* Ground and ink */
+  --ground: #f4f1ea;
+  --ground-raised: #fbf9f4;
+  --ink: #141317;
+  --muted: #5f5d66;
+  --rule: rgba(20, 19, 23, 0.14);
+  --rule-strong: rgba(20, 19, 23, 0.32);
 
-   Amber is the single accent everywhere; only its darkness changes,
-   to hold contrast against whatever it sits on. No pure #000 or #fff.
-   ============================================================ */
+  /* The two channels. These are the whole identity. */
+  --accent-r: #e01b24;
+  --accent-b: #1b4fe0;
+  --cyan: #28c8e8;
 
-:root,
-:root[data-theme="dark"] {
-  --surface-base: #07080d;
-  --surface-raised: #0e1119;
-  --surface-sunken: #04050a;
-  --line: #1c2030;
-  --line-strong: #2e3444;
-  --text: #e8e9ef;
-  --text-muted: #8b90a3;
-  --text-faint: #5f6478;
-  --accent: #f5a524;
-  --accent-soft: rgb(245 165 36 / 0.14);
-  --accent-text: #ffbe4d;
-  --on-accent: #07080d;
+  /* Selection / focus */
+  --selection-bg: #1b4fe0;
+  --selection-fg: #f4f1ea;
 
-  /* motion: one curve, three durations */
-  --ease: cubic-bezier(0.16, 1, 0.3, 1);
-  --dur-fast: 150ms;
-  --dur: 320ms;
-  --dur-slow: 620ms;
-
-  /* shape: cards 14px, inputs 8px, controls full pill */
-  --r-card: 14px;
-  --r-input: 8px;
-}
-
-:root[data-theme="light"] {
-  --surface-base: #faf8f4;
-  --surface-raised: #ffffff;
-  --surface-sunken: #efebe3;
-  --line: #e0dad0;
-  --line-strong: #c2b9aa;
-  --text: #16151a;
-  --text-muted: #55525c;
-  --text-faint: #837f8b;
-  --accent: #c2740a;
-  --accent-soft: rgb(194 116 10 / 0.12);
-  --accent-text: #9a5c07;
-  --on-accent: #ffffff;
-}
-
-/* The gallery surface, in each theme. */
-[data-surface="gallery"] {
-  --surface-base: #14120f;
-  --surface-raised: #1c1915;
-  --surface-sunken: #0d0c0a;
-  --line: #2e2921;
-  --line-strong: #443d31;
-  --text: #ede7dc;
-  --text-muted: #a09684;
-  --text-faint: #6f665a;
-  --accent: #e09232;
-  --accent-soft: rgb(224 146 50 / 0.14);
-  --accent-text: #f0a94f;
-  --on-accent: #14120f;
-}
-
-:root[data-theme="light"] [data-surface="gallery"] {
-  --surface-base: #efe9df;
-  --surface-raised: #f6f2ea;
-  --surface-sunken: #e5ddd0;
-  --line: #d3c9b8;
-  --line-strong: #b8ab95;
-  --text: #1c1a16;
-  --text-muted: #57503f;
-  --text-faint: #857c6b;
-  --accent: #9a4f10;
-  --accent-soft: rgb(154 79 16 / 0.12);
-  --accent-text: #8a460e;
-  --on-accent: #efe9df;
-}
-
-@theme inline {
-  --color-base: var(--surface-base);
-  --color-raised: var(--surface-raised);
-  --color-sunken: var(--surface-sunken);
-  --color-line: var(--line);
-  --color-line-strong: var(--line-strong);
-  --color-ink: var(--text);
-  --color-muted: var(--text-muted);
-  --color-faint: var(--text-faint);
-  --color-accent: var(--accent);
-  --color-accent-soft: var(--accent-soft);
-  --color-accent-text: var(--accent-text);
-  --color-on-accent: var(--on-accent);
-
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-
-  --radius-card: var(--r-card);
-  --radius-input: var(--r-input);
-
-  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-html {
-  background: var(--surface-base);
-  color-scheme: dark;
-  scroll-behavior: smooth;
-}
-
-html[data-theme="light"] {
   color-scheme: light;
 }
 
+/* OS preference, only while the visitor has not chosen for themselves. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ground: #111013;
+    --ground-raised: #191820;
+    --ink: #f0ede6;
+    --muted: #9b98a3;
+    --rule: rgba(240, 237, 230, 0.18);
+    --rule-strong: rgba(240, 237, 230, 0.38);
+
+    --accent-r: #ff3b45;
+    --accent-b: #4d7dff;
+    --cyan: #28c8e8;
+
+    --selection-bg: #ff3b45;
+    --selection-fg: #111013;
+
+    color-scheme: dark;
+  }
+}
+
+/* Explicit choice always wins, in both directions. */
+:root[data-theme="dark"] {
+  --ground: #111013;
+  --ground-raised: #191820;
+  --ink: #f0ede6;
+  --muted: #9b98a3;
+  --rule: rgba(240, 237, 230, 0.18);
+  --rule-strong: rgba(240, 237, 230, 0.38);
+
+  --accent-r: #ff3b45;
+  --accent-b: #4d7dff;
+  --cyan: #28c8e8;
+
+  --selection-bg: #ff3b45;
+  --selection-fg: #111013;
+
+  color-scheme: dark;
+}
+
+/* --------------------------------------------------------------------------
+   Tailwind v4 bridge. No tailwind.config.js — the theme lives here.
+   -------------------------------------------------------------------------- */
+
+@theme inline {
+  --font-display: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-newsreader), ui-serif, Georgia, serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, "SF Mono", monospace;
+
+  --color-ground: var(--ground);
+  --color-ground-raised: var(--ground-raised);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-rule: var(--rule);
+  --color-rule-strong: var(--rule-strong);
+  --color-accent-r: var(--accent-r);
+  --color-accent-b: var(--accent-b);
+  --color-cyan: var(--cyan);
+}
+
+/* --------------------------------------------------------------------------
+   The offset itself.
+
+   --ox is registered so it can be transitioned and keyframed; a plain custom
+   property would jump rather than animate. Everything that "splits" reads
+   this one variable, so the motion language stays in sync by construction.
+   -------------------------------------------------------------------------- */
+
+@property --ox {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+/* ==========================================================================
+   Base
+   ========================================================================== */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  /* `overflow-x: hidden` on body alone does not hold: with html visible the
+     spec propagates body's overflow to the viewport and body itself computes
+     to visible, so a bleeding scroller still widens the document. Clipping
+     here is what actually stops sideways scroll — and `clip` rather than
+     `hidden` because `hidden` on an ancestor would kill the sticky nav. */
+  overflow-x: clip;
+}
+
 body {
-  background: var(--surface-base);
-  color: var(--text);
-  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  margin: 0;
+  background: var(--ground);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.65;
   -webkit-font-smoothing: antialiased;
-  /* No transition on the theme swap. Backgrounds would animate while the
-     text colours they sit under switch instantly, which puts dark text on a
-     darkening ground for the length of the fade. Atomic is correct here. */
+  text-rendering: optimizeLegibility;
+  /* Long gallery pages must never sidescroll. See the note on html above. */
+  overflow-x: clip;
 }
 
 ::selection {
-  background: var(--accent);
-  color: var(--on-accent);
+  background: var(--selection-bg);
+  color: var(--selection-fg);
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent-text);
+  outline: 2px solid var(--accent-b);
   outline-offset: 3px;
+  border-radius: 1px;
 }
 
-/* Anchor targets clear the sticky header instead of landing behind it. */
-:target,
-[id="main"],
-[id="work"],
-[id="contact"] {
-  scroll-margin-top: calc(8rem + env(safe-area-inset-top, 0px));
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
 }
 
-@media (min-width: 48rem) {
-  :target,
-  [id="main"],
-  [id="work"],
-  [id="contact"] {
-    scroll-margin-top: calc(6rem + env(safe-area-inset-top, 0px));
-  }
+hr {
+  border: 0;
+  border-top: 1px solid var(--rule);
+  margin: 0;
 }
 
-/* Keep the iPhone status area part of the header as the page scrolls. */
-.site-header {
-  padding-top: env(safe-area-inset-top, 0px);
-  padding-left: env(safe-area-inset-left, 0px);
-  padding-right: env(safe-area-inset-right, 0px);
+a {
+  color: inherit;
 }
 
-.site-header::before {
+/* ==========================================================================
+   Type scale
+   ========================================================================== */
+
+.t-display {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-stretch: 125%;
+  letter-spacing: -0.03em;
+  line-height: 0.92;
+  text-transform: uppercase;
+  font-size: clamp(2.75rem, 11vw, 6.5rem);
+  margin: 0;
+}
+
+.t-head {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-stretch: 112%;
+  letter-spacing: -0.02em;
+  line-height: 1.02;
+  text-transform: uppercase;
+  font-size: clamp(1.75rem, 4.5vw, 3rem);
+  margin: 0;
+}
+
+.t-sub {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-stretch: 105%;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+  font-size: clamp(1.125rem, 2vw, 1.5rem);
+  margin: 0;
+}
+
+/* The registration-mark voice: every label, year, medium and filter. */
+.t-mono {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  line-height: 1.4;
+}
+
+.t-prose {
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  max-width: 62ch;
+}
+
+.t-prose-lg {
+  font-size: clamp(1.125rem, 1.6vw, 1.375rem);
+  line-height: 1.6;
+  max-width: 54ch;
+}
+
+/* ==========================================================================
+   Offset primitives
+   ========================================================================== */
+
+/* Static channel split, used on the wordmark and page titles. */
+.split {
+  --ox: 0px;
+  text-shadow:
+    var(--ox) 0 0 var(--accent-r),
+    calc(var(--ox) * -1) 0 0 var(--accent-b);
+  transition: --ox 320ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.split-on {
+  --ox: 0.055em;
+}
+
+/* Hover split: links, buttons, plate captions. */
+.split-hover:hover,
+.split-hover:focus-visible {
+  --ox: 2px;
+}
+
+/* Underline that draws itself from the left, in both channels. */
+.link {
+  position: relative;
+  text-decoration: none;
+  --ox: 0px;
+  text-shadow:
+    var(--ox) 0 0 var(--accent-r),
+    calc(var(--ox) * -1) 0 0 var(--accent-b);
+  transition: --ox 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.link::after {
   content: "";
   position: absolute;
-  inset-inline: 0;
-  bottom: 100%;
-  height: env(safe-area-inset-top, 0px);
-  background: var(--surface-base);
-  pointer-events: none;
+  left: 0;
+  right: 0;
+  bottom: -0.15em;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 320ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Removes the 300ms double-tap zoom delay on touch. */
-a,
-button {
-  touch-action: manipulation;
+.link:hover,
+.link:focus-visible {
+  --ox: 1.5px;
 }
 
-/* Film grain. Fixed and pointer-events-none so it never repaints on
-   scroll; putting this on a scrolling container destroys mobile FPS. */
-.grain::after {
+.link:hover::after,
+.link:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* --------------------------------------------------------------------------
+   Split-and-settle reveal.
+
+   Content starts split and displaced, then registers. This is the page-load
+   gesture; Reveal.tsx just adds .is-in when the element intersects.
+   -------------------------------------------------------------------------- */
+
+.reveal {
+  --ox: 3px;
+  opacity: 0;
+  transform: translateY(14px);
+  text-shadow:
+    var(--ox) 0 0 var(--accent-r),
+    calc(var(--ox) * -1) 0 0 var(--accent-b);
+  transition:
+    opacity 620ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 620ms cubic-bezier(0.16, 1, 0.3, 1),
+    --ox 620ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.reveal.is-in {
+  --ox: 0px;
+  opacity: 1;
+  transform: none;
+}
+
+/* Images can't take a text-shadow, so they get the same idea via a pair of
+   tinted layers that slide back into register. */
+.reveal-img {
+  opacity: 0;
+  transform: translateY(18px) scale(1.012);
+  transition:
+    opacity 720ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 720ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.reveal-img.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* ==========================================================================
+   Layout
+   ========================================================================== */
+
+.wrap {
+  width: 100%;
+  max-width: 78rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 5vw, 4rem);
+}
+
+.wrap-narrow {
+  width: 100%;
+  max-width: 46rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 5vw, 4rem);
+}
+
+.section {
+  padding-block: clamp(4rem, 11vw, 9rem);
+}
+
+/* A hairline with registration ticks at each end — the print reference. */
+.rule-ticked {
+  position: relative;
+  border-top: 1px solid var(--rule);
+}
+
+.rule-ticked::before,
+.rule-ticked::after {
   content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 60;
-  pointer-events: none;
-  opacity: 0.035;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+  position: absolute;
+  top: -4px;
+  width: 1px;
+  height: 9px;
+  background: var(--rule-strong);
 }
+
+.rule-ticked::before {
+  left: 0;
+}
+
+.rule-ticked::after {
+  right: 0;
+}
+
+/* ==========================================================================
+   Controls
+   ========================================================================== */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.7rem 1.15rem;
+  border: 1px solid var(--rule-strong);
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  --ox: 0px;
+  text-shadow:
+    var(--ox) 0 0 var(--accent-r),
+    calc(var(--ox) * -1) 0 0 var(--accent-b);
+  transition:
+    --ox 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 200ms ease,
+    background-color 200ms ease;
+}
+
+.btn:hover,
+.btn:focus-visible {
+  --ox: 2px;
+  border-color: var(--ink);
+}
+
+.btn-solid {
+  background: var(--ink);
+  color: var(--ground);
+  border-color: var(--ink);
+}
+
+.btn-solid:hover,
+.btn-solid:focus-visible {
+  --ox: 0px;
+  background: var(--accent-r);
+  border-color: var(--accent-r);
+  color: var(--ground);
+}
+
+/* Filter chips. The active one sits permanently out of register. */
+.chip {
+  padding: 0.4rem 0.8rem;
+  border: 1px solid var(--rule);
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  --ox: 0px;
+  text-shadow:
+    var(--ox) 0 0 var(--accent-r),
+    calc(var(--ox) * -1) 0 0 var(--accent-b);
+  transition:
+    --ox 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    color 200ms ease,
+    border-color 200ms ease;
+}
+
+.chip:hover,
+.chip:focus-visible {
+  color: var(--ink);
+  border-color: var(--rule-strong);
+  --ox: 1.5px;
+}
+
+.chip[aria-pressed="true"] {
+  color: var(--ink);
+  border-color: var(--ink);
+  --ox: 2px;
+}
+
+/* ==========================================================================
+   Skip link
+   ========================================================================== */
+
+.skip {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+}
+
+.skip:focus {
+  left: 1rem;
+  top: 1rem;
+  padding: 0.7rem 1rem;
+  background: var(--ink);
+  color: var(--ground);
+}
+
+/* ==========================================================================
+   Reduced motion — every split collapses to zero, reveals become a plain fade.
+   ========================================================================== */
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
   *,
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
+
+  .split,
+  .split-on,
+  .split-hover:hover,
+  .split-hover:focus-visible,
+  .link,
+  .link:hover,
+  .link:focus-visible,
+  .btn,
+  .btn:hover,
+  .btn:focus-visible,
+  .chip,
+  .chip:hover,
+  .chip:focus-visible,
+  .chip[aria-pressed="true"],
+  .reveal,
+  .reveal.is-in {
+    --ox: 0px !important;
+    text-shadow: none !important;
+  }
+
+  .reveal,
+  .reveal-img {
+    transform: none !important;
+  }
+
+  .reveal.is-in,
+  .reveal-img.is-in {
+    opacity: 1;
+  }
+
+  .link::after {
+    transition: none;
+  }
+}
+
+/* ==========================================================================
+   Theme-conditional display
+
+   Lets ThemeToggle render both labels and have CSS choose, so the control is
+   correct before hydration and React has nothing to mismatch on.
+   ========================================================================== */
+
+.when-dark {
+  display: none;
+}
+
+.when-light {
+  display: inline;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .when-dark {
+    display: inline;
+  }
+  :root:not([data-theme="light"]) .when-light {
+    display: none;
+  }
+}
+
+:root[data-theme="dark"] .when-dark {
+  display: inline;
+}
+
+:root[data-theme="dark"] .when-light {
+  display: none;
+}
+
+:root[data-theme="light"] .when-dark {
+  display: none;
+}
+
+:root[data-theme="light"] .when-light {
+  display: inline;
+}
+
+/* ==========================================================================
+   Nav
+   ========================================================================== */
+
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: color-mix(in srgb, var(--ground) 88%, transparent);
+  backdrop-filter: saturate(140%) blur(10px);
+  border-bottom: 1px solid var(--rule);
+  padding-top: env(safe-area-inset-top);
+}
+
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  min-height: 4rem;
+  /* Four links plus the toggle stop fitting beside the wordmark on very
+     narrow screens; wrapping to a second row beats a sideways scroll. */
+  flex-wrap: wrap;
+}
+
+.wordmark {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-stretch: 125%;
+  font-size: 1.375rem;
+  letter-spacing: -0.04em;
+  text-transform: lowercase;
+  text-decoration: none;
+  --ox: 0px;
+}
+
+/* The one mark that is always misregistered. */
+.wordmark-dot {
+  color: var(--accent-r);
+  text-shadow: -2px 0 0 var(--accent-b);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.6rem clamp(0.85rem, 2.5vw, 1.75rem);
+}
+
+@media (max-width: 24rem) {
+  .nav-inner {
+    padding-block: 0.6rem;
+  }
+
+  .nav-links {
+    width: 100%;
+    justify-content: flex-start;
+  }
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+
+.footer {
+  padding-block: clamp(3rem, 7vw, 5rem) 2.5rem;
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem;
+  padding-top: clamp(2rem, 5vw, 3.5rem);
+}
+
+.footer-eyebrow {
+  color: var(--muted);
+  margin: 0 0 0.75rem;
+}
+
+.footer-mail {
+  text-decoration: none;
+  display: inline-block;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+}
+
+.footer-colophon {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem 2rem;
+  color: var(--muted);
+  margin: clamp(3rem, 8vw, 5rem) 0 0;
+}
+
+/* ==========================================================================
+   Home — hero
+   ========================================================================== */
+
+.hero {
+  padding-block: clamp(4rem, 13vw, 10rem) clamp(2rem, 6vw, 4rem);
+}
+
+.hero-eyebrow {
+  color: var(--muted);
+  margin: 0 0 clamp(1.5rem, 4vw, 2.5rem);
+}
+
+.hero-title {
+  margin: 0;
+}
+
+/* Each line is its own block so the reveal can stagger down the stack. */
+.hero-line {
+  display: block;
+}
+
+.hero-line:nth-child(2) {
+  padding-left: clamp(0.5rem, 6vw, 5rem);
+}
+
+.hero-line:nth-child(3) {
+  padding-left: clamp(1rem, 12vw, 10rem);
+}
+
+.hero-intro {
+  margin: clamp(2rem, 5vw, 3rem) 0 0;
+  color: var(--muted);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: clamp(1.75rem, 4vw, 2.5rem);
+}
+
+/* ==========================================================================
+   Section bands
+   ========================================================================== */
+
+.band-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  padding-block: 1.25rem clamp(2rem, 5vw, 3.5rem);
+}
+
+.band-meta {
+  color: var(--muted);
+  margin: 0;
+}
+
+/* ==========================================================================
+   Now
+   ========================================================================== */
+
+/* Hairline rules rather than boxes. A 1px-gap-over-background grid would
+   paint any empty trailing cell as a solid block whenever the item count
+   doesn't fill the last row. */
+.now-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+}
+
+.now-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  height: 100%;
+  padding-top: 1.15rem;
+  border-top: 1px solid var(--rule-strong);
+  text-decoration: none;
+  --ox: 0px;
+  transition:
+    --ox 240ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 240ms ease;
+}
+
+.now-card:hover,
+.now-card:focus-visible {
+  --ox: 2px;
+  border-color: var(--accent-r);
+}
+
+.now-label {
+  color: var(--accent-r);
+}
+
+.now-title {
+  text-shadow:
+    var(--ox) 0 0 var(--accent-r),
+    calc(var(--ox) * -1) 0 0 var(--accent-b);
+}
+
+.now-note {
+  color: var(--muted);
+  font-size: 0.9375rem;
+  line-height: 1.55;
+}
+
+/* ==========================================================================
+   Drawings teaser
+   ========================================================================== */
+
+.teaser-strip {
+  list-style: none;
+  margin: 0;
+  padding: 0 clamp(1.25rem, 5vw, 4rem) 1rem 0;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(15rem, 22rem);
+  gap: clamp(1rem, 2.5vw, 2rem);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  /* Bleed the strip to the viewport edge so it reads as a continuing reel. */
+  margin-inline: calc(clamp(1.25rem, 5vw, 4rem) * -1);
+  padding-inline: clamp(1.25rem, 5vw, 4rem);
+}
+
+.teaser-strip > li {
+  scroll-snap-align: start;
+}
+
+.teaser-plate {
+  display: block;
+  text-decoration: none;
+  --ox: 0px;
+}
+
+.teaser-plate img {
+  width: 100%;
+  height: auto;
+  transition: transform 480ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.teaser-plate:hover img,
+.teaser-plate:focus-visible img {
+  transform: translateY(-4px);
+}
+
+.teaser-plate:hover,
+.teaser-plate:focus-visible {
+  --ox: 2px;
+}
+
+.plate-caption {
+  display: block;
+  margin-top: 0.875rem;
+  color: var(--muted);
+  text-shadow:
+    var(--ox) 0 0 var(--accent-r),
+    calc(var(--ox) * -1) 0 0 var(--accent-b);
+  transition: --ox 240ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ==========================================================================
+   Work list
+   ========================================================================== */
+
+.work-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--rule);
+}
+
+.work-list > li {
+  border-bottom: 1px solid var(--rule);
+}
+
+.work-row {
+  display: grid;
+  grid-template-columns: 5rem minmax(0, 1fr);
+  gap: 0.35rem 1.5rem;
+  padding: clamp(1.5rem, 3.5vw, 2.5rem) 0;
+  text-decoration: none;
+  --ox: 0px;
+  transition: --ox 240ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.work-row:hover,
+.work-row:focus-visible {
+  --ox: 2.5px;
+}
+
+.work-year,
+.work-status {
+  color: var(--muted);
+  padding-top: 0.5rem;
+}
+
+.work-title {
+  text-shadow:
+    var(--ox) 0 0 var(--accent-r),
+    calc(var(--ox) * -1) 0 0 var(--accent-b);
+}
+
+.work-tagline {
+  grid-column: 2;
+  color: var(--muted);
+  max-width: 52ch;
+}
+
+.work-status {
+  grid-column: 2;
+  padding-top: 0.35rem;
+  color: var(--accent-r);
+}
+
+@media (min-width: 60rem) {
+  .work-row {
+    grid-template-columns: 5rem minmax(0, 20rem) minmax(0, 1fr) 8rem;
+    align-items: baseline;
+  }
+
+  .work-tagline,
+  .work-status {
+    grid-column: auto;
+    padding-top: 0;
+  }
+
+  .work-status {
+    text-align: right;
+  }
+}
+
+/* ==========================================================================
+   About
+   ========================================================================== */
+
+.about-body {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  max-width: 62ch;
+}
+
+.about-body p {
+  margin: 0;
+}
+
+/* ==========================================================================
+   Gallery — page head
+   ========================================================================== */
+
+.art-head {
+  padding-block: clamp(3.5rem, 11vw, 8rem) clamp(2rem, 5vw, 3rem);
+}
+
+.art-eyebrow {
+  color: var(--muted);
+  margin: 0 0 clamp(1.25rem, 3vw, 2rem);
+}
+
+.art-blurb {
+  margin: clamp(1.75rem, 4vw, 2.75rem) 0 0;
+  color: var(--muted);
+}
+
+.art-body {
+  padding-top: clamp(2rem, 5vw, 3rem);
+}
+
+/* ==========================================================================
+   Filters
+   ========================================================================== */
+
+.filters {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  padding-block: clamp(1.75rem, 4vw, 2.5rem) 0;
+}
+
+.filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.filter-legend {
+  color: var(--muted);
+  width: 4.5rem;
+  flex: none;
+}
+
+.filter-count {
+  color: var(--muted);
+  margin: 1.5rem 0 0;
+  padding-bottom: clamp(2.5rem, 6vw, 4.5rem);
+  border-bottom: 1px solid var(--rule);
+}
+
+.gallery-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.5rem;
+  padding-block: clamp(4rem, 12vw, 8rem);
+}
+
+/* ==========================================================================
+   The wall
+
+   Twelve columns with a six-plate rhythm, so the pacing survives filtering:
+   position comes from the index within the *visible* list, never from the
+   piece itself. Large, small, largest, small, large, centred — then repeat.
+   ========================================================================== */
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  column-gap: clamp(1rem, 3vw, 2.5rem);
+  padding-top: clamp(3rem, 8vw, 6rem);
+}
+
+.plate {
+  margin: 0 0 clamp(4rem, 11vw, 9rem);
+  /* Single column until there is room to actually compose. */
+  grid-column: 1 / -1;
+}
+
+.plate-btn {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+  --ox: 0px;
+}
+
+.plate-btn img {
+  width: 100%;
+  height: auto;
+  transition:
+    transform 620ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 620ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.plate-btn:hover img,
+.plate-btn:focus-visible img {
+  transform: scale(1.014);
+}
+
+.plate figcaption {
+  margin-top: 1rem;
+  color: var(--muted);
+  --ox: 0px;
+  text-shadow:
+    var(--ox) 0 0 var(--accent-r),
+    calc(var(--ox) * -1) 0 0 var(--accent-b);
+  transition: --ox 240ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.plate:hover figcaption {
+  --ox: 2px;
+  color: var(--ink);
+}
+
+@media (min-width: 48rem) {
+  .plate-0 {
+    grid-column: 1 / span 7;
+  }
+
+  .plate-1 {
+    grid-column: 9 / span 4;
+    margin-top: clamp(2rem, 7vw, 6rem);
+  }
+
+  .plate-2 {
+    grid-column: 3 / span 8;
+  }
+
+  .plate-3 {
+    grid-column: 1 / span 4;
+    margin-top: clamp(1rem, 4vw, 3rem);
+  }
+
+  .plate-4 {
+    grid-column: 7 / span 6;
+  }
+
+  .plate-5 {
+    grid-column: 4 / span 6;
+  }
+}
+
+/* ==========================================================================
+   Lightbox
+   ========================================================================== */
+
+.lb {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: clamp(1rem, 3vw, 2rem);
+  background: color-mix(in srgb, var(--ground) 96%, transparent);
+  backdrop-filter: blur(18px) saturate(120%);
+  animation: lb-in 240ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes lb-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.lb-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex: none;
+}
+
+.lb-count {
+  color: var(--muted);
+}
+
+.lb-figure {
+  margin: 0;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+}
+
+/* Constrained by height as well as width so tall drawings stay fully visible. */
+.lb-img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: calc(100vh - 12rem);
+  object-fit: contain;
+}
+
+.lb-caption {
+  color: var(--muted);
+  flex: none;
+}
+
+.lb-nav {
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
+  flex: none;
+}
+
+/* ==========================================================================
+   Work index
+   ========================================================================== */
+
+.proj-grid {
+  list-style: none;
+  margin: 0;
+  padding: clamp(2.5rem, 6vw, 4rem) 0 0;
+  display: grid;
+  gap: clamp(3rem, 8vw, 6rem) clamp(1.5rem, 4vw, 3rem);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+}
+
+.proj-card {
+  display: block;
+  text-decoration: none;
+  --ox: 0px;
+  transition: --ox 280ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.proj-card:hover,
+.proj-card:focus-visible {
+  --ox: 2.5px;
+}
+
+.proj-cover {
+  overflow: hidden;
+  border: 1px solid var(--rule);
+}
+
+.proj-cover img {
+  width: 100%;
+  height: auto;
+  transition: transform 620ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.proj-card:hover .proj-cover img,
+.proj-card:focus-visible .proj-cover img {
+  transform: scale(1.03);
+}
+
+.proj-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1.1rem;
+  color: var(--muted);
+}
+
+.proj-status {
+  color: var(--accent-r);
+}
+
+.proj-title {
+  margin: 0.6rem 0 0;
+  text-shadow:
+    var(--ox) 0 0 var(--accent-r),
+    calc(var(--ox) * -1) 0 0 var(--accent-b);
+}
+
+.proj-tagline {
+  margin: 0.75rem 0 0;
+  color: var(--muted);
+  max-width: 46ch;
+}
+
+/* ==========================================================================
+   Project detail
+   ========================================================================== */
+
+.proj-h1 {
+  margin-top: clamp(1.5rem, 4vw, 2.5rem);
+}
+
+.spec {
+  display: grid;
+  gap: clamp(1.25rem, 2.5vw, 2rem);
+  margin: clamp(2rem, 5vw, 3rem) 0 0;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+}
+
+.spec > div {
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--rule-strong);
+}
+
+.spec dt {
+  color: var(--muted);
+  margin: 0 0 0.45rem;
+}
+
+.spec dd {
+  margin: 0;
+  letter-spacing: 0.08em;
+}
+
+.proj-hero {
+  padding-top: clamp(2.5rem, 6vw, 4rem);
+}
+
+.proj-hero img {
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--rule);
+}
+
+.proj-body {
+  padding-block: clamp(3.5rem, 9vw, 7rem);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(2.5rem, 6vw, 4rem);
+}
+
+.proj-section {
+  display: grid;
+  gap: 1rem 3rem;
+}
+
+@media (min-width: 60rem) {
+  .proj-section {
+    grid-template-columns: minmax(0, 14rem) minmax(0, 1fr);
+  }
+}
+
+.proj-section-h {
+  margin: 0;
+  color: var(--muted);
+}
+
+.proj-section-body {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.proj-section-body p {
+  margin: 0;
+}
+
+.proj-list {
+  margin: 0.25rem 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  max-width: 62ch;
+}
+
+.proj-list li {
+  position: relative;
+  padding-left: 1.5rem;
+  color: var(--muted);
+}
+
+/* A registration tick rather than a bullet. */
+.proj-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.72em;
+  width: 0.6rem;
+  height: 1px;
+  background: var(--accent-r);
+  box-shadow: 0 2px 0 var(--accent-b);
+}
+
+.proj-nav {
+  padding-bottom: clamp(3rem, 8vw, 5rem);
+}
+
+.proj-nav-inner {
+  display: flex;
+  justify-content: space-between;
+  gap: 2rem;
+  padding-top: clamp(1.75rem, 4vw, 2.5rem);
+}
+
+.proj-nav-link {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  text-decoration: none;
+  color: var(--muted);
+}
+
+.proj-nav-link .t-sub {
+  color: var(--ink);
+}
+
+.proj-nav-next {
+  text-align: right;
+  align-items: flex-end;
+}
+
+/* ==========================================================================
+   Contact sheet
+
+   The photographs on the home page. Uniform cropped frames with frame numbers
+   borrow the proof-sheet idiom — a photographic form rather than a second copy
+   of the drawings reel, so two visual sections can sit next to each other
+   without reading as the same block twice.
+   ========================================================================== */
+
+.sheet {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.5rem), 1fr));
+  gap: clamp(0.5rem, 1.4vw, 1rem);
+}
+
+.sheet-cell {
+  display: block;
+  text-decoration: none;
+  --ox: 0px;
+  transition: --ox 240ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* A fixed 3:2 window so mixed portrait and landscape frames align on the
+   sheet, the way they would on a real proof print. */
+.sheet-frame {
+  position: relative;
+  display: block;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  background: var(--ground-raised);
+  border: 1px solid var(--rule);
+}
+
+.sheet-frame img {
+  transition: transform 620ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.sheet-cell:hover .sheet-frame img,
+.sheet-cell:focus-visible .sheet-frame img {
+  transform: scale(1.05);
+}
+
+.sheet-cell:hover,
+.sheet-cell:focus-visible {
+  --ox: 2px;
+}
+
+.sheet-index {
+  display: block;
+  margin-top: 0.5rem;
+  color: var(--muted);
+  text-shadow:
+    var(--ox) 0 0 var(--accent-r),
+    calc(var(--ox) * -1) 0 0 var(--accent-b);
+  transition: --ox 240ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.sheet-cell:hover .sheet-index,
+.sheet-cell:focus-visible .sheet-index {
+  color: var(--ink);
+}
+
+/* A project with no screenshot yet: set the name rather than show a
+   placeholder. Same footprint as a cover, so the grid stays even. */
+.proj-cover-type {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 10;
+  padding: 1.5rem;
+  text-align: center;
+  background:
+    repeating-linear-gradient(
+      -45deg,
+      transparent 0 11px,
+      var(--rule) 11px 12px
+    ),
+    var(--ground-raised);
+}
+
+.proj-cover-type .t-head {
+  color: var(--ink);
+}
+
+/* Portrait covers are phone screenshots. Letterbox them into the same frame
+   the landscape covers occupy, so one mobile project cannot stretch its card
+   to twice the height of its neighbours. */
+.proj-cover-portrait {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 10;
+  background:
+    repeating-linear-gradient(
+      -45deg,
+      transparent 0 11px,
+      var(--rule) 11px 12px
+    ),
+    var(--ground-raised);
+}
+
+.proj-cover-portrait img {
+  width: auto;
+  max-width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Same on the detail page: a 1300px-tall screenshot at full bleed is absurd. */
+.proj-hero-portrait img {
+  width: auto;
+  max-width: min(100%, 22rem);
+  margin-inline: auto;
 }

@@ -1,62 +1,150 @@
-# Design system
+# Offset — design system
 
-## Design read
+Written from the shipped `src/app/globals.css`. If the two ever disagree, the
+CSS is right and this file is stale.
 
-Developer portfolio for recruiters and fellow builders, with a dark-tech / editorial
-language, built on Tailwind v4 + Geist. `/art` flips to a warm paper surface and keeps
-the same type and accent, so it reads as a different room in the same house.
+## The idea
 
-Dials: `DESIGN_VARIANCE 8` · `MOTION_INTENSITY 6` · `VISUAL_DENSITY 3`.
+Two of Eder's own drawings — `offset.webp` and `green-hair.webp` — use RGB
+channel misregistration: a red ghost and a blue ghost flanking a black line.
+The site takes that as its identity. Every emphasis, hover, focus and reveal is
+some amount of *out of register*, resolving to *in register*.
 
-## Two surfaces, one accent
+The palette is sampled from the drawings rather than chosen: ink black, warm
+bone grounds, hot crimson, hard blue, cyan skies.
 
-Tokens live in `src/app/globals.css`. The `ink` surface is the default and is set on
-`<html data-surface="ink">`. The `gallery` surface is set on a wrapper `<div>` in
-`src/app/art/page.tsx`; because the tokens are CSS custom properties they cascade, so
-every `bg-base` / `text-ink` / `border-line` inside that wrapper resolves to the warm
-values with no component changes.
+## Colour
 
-| Token              | ink       | gallery   |
-| ------------------ | --------- | --------- |
-| `--surface-base`   | `#0b0b0c` | `#efe9df` |
-| `--surface-raised` | `#141416` | `#f6f2ea` |
-| `--surface-sunken` | `#08080a` | `#e5ddd0` |
-| `--line`           | `#26262a` | `#d3c9b8` |
-| `--text`           | `#ededec` | `#221f1a` |
-| `--text-muted`     | `#8f8f8a` | `#5e574c` |
-| `--accent`         | `#e8552a` | `#c4401b` |
+Defined on `:root` in light, overridden in two places for dark: a
+`prefers-color-scheme` block guarded by `:root:not([data-theme="light"])`, and
+a `:root[data-theme="dark"]` block so an explicit choice wins in both
+directions.
 
-Ember is the only accent on the site. No second hue anywhere. No pure black or pure
-white. The accent shifts one step darker on the gallery surface purely to hold contrast
-against paper; it is the same colour identity.
+| Token | Light | Dark |
+|---|---|---|
+| `--ground` | `#f4f1ea` | `#111013` |
+| `--ground-raised` | `#fbf9f4` | `#191820` |
+| `--ink` | `#141317` | `#f0ede6` |
+| `--muted` | `#5f5d66` | `#9b98a3` |
+| `--rule` | ink @ 14% | ink @ 18% |
+| `--rule-strong` | ink @ 32% | ink @ 38% |
+| `--accent-r` | `#e01b24` | `#ff3b45` |
+| `--accent-b` | `#1b4fe0` | `#4d7dff` |
+| `--cyan` | `#28c8e8` | `#28c8e8` |
+
+Light is the native mode: most paintings sit on bone grounds and meet the page
+without a card around them. Note that a few pieces (`witch-cat`, `offset`) have
+pure-white grounds, so they read as a white plate on bone — deliberate, and
+consistent with the printed-matter reference.
+
+`--cyan` is defined and reserved but currently unused in the UI; it exists so a
+third channel is available without re-deriving it.
 
 ## Type
 
-Geist Sans for everything, Geist Mono for metadata (years, stack, role, labels). Two
-families, no third. Display sizes use `tracking-tighter` and tight leading; body uses
-`leading-relaxed` capped at `62ch`.
+Three faces, one job each, all self-hosted at build time by `next/font/google`.
 
-## Shape and motion
+| Face | Variable | Used for |
+|---|---|---|
+| Archivo (with `wdth` axis) | `--font-archivo` | `.t-display`, `.t-head`, `.t-sub`, wordmark |
+| Newsreader | `--font-newsreader` | body prose |
+| JetBrains Mono | `--font-jetbrains` | `.t-mono` — labels, years, mediums, filters |
 
-One radius scale: cards `14px` (`rounded-card`), inputs and gallery thumbnails `8px`
-(`rounded-input`), interactive controls full pill. One easing curve
-(`cubic-bezier(0.16, 1, 0.3, 1)`, exposed as `ease-out-expo`) and three durations
-(150ms / 320ms / 620ms).
+Archivo **must** request `axes: ["wdth"]`. Without it only the weight axis
+ships and the `font-stretch: 125%` in `.t-display` silently does nothing.
 
-Motion is limited to three things, each with a reason:
+Classes: `.t-display` (clamp 2.75→6.5rem, uppercase, stretch 125%), `.t-head`,
+`.t-sub`, `.t-mono` (11px, uppercase, 0.16em tracking), `.t-prose` (62ch),
+`.t-prose-lg` (54ch).
 
-- Scroll reveal on work items (sequences the page, `src/components/Reveal.tsx`)
-- Hover response on project cards and links (feedback that a thing is clickable)
-- Lightbox fade (state transition)
+## The offset
 
-Everything collapses under `prefers-reduced-motion: reduce`, both via the global CSS
-block and via `useReducedMotion()` in the two client components.
+`--ox` is a registered custom property (`@property`, `<length>`). Registration
+is what makes it *transitionable* — an unregistered custom property would jump
+between values instead of animating. Every split reads this one variable:
 
-## Rules this codebase follows
+```css
+text-shadow:
+  var(--ox) 0 0 var(--accent-r),
+  calc(var(--ox) * -1) 0 0 var(--accent-b);
+```
 
-- No raw hex in components. Colours come from tokens only.
-- One CTA intent per page. "Get in touch" is the only contact label on the site.
-- Every interactive element has a `:focus-visible` ring, defined once globally.
-- Images carry explicit `width` and `height` to hold layout, and `loading="lazy"`
-  below the fold. `next/image` optimisation is off because the site is statically
-  exported, so plain `<img>` is the honest choice.
+| Class | Behaviour |
+|---|---|
+| `.split` | Wires up the shadow; `--ox: 0` at rest |
+| `.split-on` | Holds a permanent `0.055em` split — page titles |
+| `.split-hover` | 2px on hover/focus |
+| `.link` | 1.5px split plus an underline that draws from the left |
+| `.btn` / `.chip` | 2px on hover; `.chip[aria-pressed="true"]` stays split |
+| `.reveal` | Enters at 3px + 14px offset, settles to 0 |
+| `.reveal-img` | Images can't take a text-shadow, so they settle by transform only |
+
+Easing is `cubic-bezier(.16, 1, .3, 1)` throughout. Durations: 200ms
+(controls), 240–320ms (hover), 620–720ms (reveals).
+
+## Motion and reduced motion
+
+`Reveal.tsx` adds `.is-in` on first intersection; the CSS does the rest. It
+starts visible if `IntersectionObserver` is unavailable, so a failed observer
+can never leave the page blank.
+
+Under `prefers-reduced-motion: reduce` every split collapses to `--ox: 0` with
+`text-shadow: none`, transforms are removed, and reveals become a plain
+opacity change.
+
+## Layout
+
+`.wrap` (78rem) and `.wrap-narrow` (46rem); `.section` for vertical rhythm.
+`.rule-ticked` is a hairline with a registration tick at each end.
+
+**The wall** (`.gallery`) is a 12-column grid with a six-position rhythm —
+`.plate-0` … `.plate-5` — applied from the index within the *filtered* list.
+Composition therefore survives filtering rather than being attached to any
+particular piece. Below 48rem every plate is full width.
+
+`Wall.tsx` is shared by the drawings and the photographs. Both content types
+satisfy `Piece` (`src/lib/wall.ts`) and supply their own caption function and
+filter axes, so there is one implementation of the layout, the filtering and
+the lightbox rather than two that drift.
+
+**The contact sheet** (`.sheet`) is the home page's photographs band: uniform
+3:2 crops with frame numbers, borrowing the proof-sheet idiom. It is
+deliberately not a second copy of the drawings reel — two identical scrollers
+back to back would read as filler, and the sheet is a photographic form that
+earns its own place.
+
+Note `html { overflow-x: clip }`. Setting `overflow-x: hidden` on `body` alone
+does not work: with `html` visible the spec propagates body's overflow to the
+viewport and body itself computes to visible, so the bleeding teaser strip
+still widened the document. `clip` rather than `hidden` because `hidden` on an
+ancestor would break the sticky nav.
+
+Axes are built with `axisFrom`, which returns `null` when a grouping yields
+fewer than two values — that is what keeps the photo wall from showing a lone
+"2025" chip. Because `caption` and each axis's `match` are functions, and
+functions cannot be passed from a server component to a client one, each wall
+has a thin `"use client"` binder (`ArtWall`, `PhotoWall`) that imports its own
+content directly. The page components just render those.
+
+Avoid the "1px gap over a coloured container background" trick for card seams:
+it paints any empty trailing cell as a solid block when the item count doesn't
+fill the last row. Use `border-top` on the items instead — see `.now-grid` and
+`.spec`.
+
+## Theming mechanics
+
+An inline script in `<head>` (in `layout.tsx`) sets `data-theme` from
+`localStorage` during HTML parsing, before first paint. Three things are
+load-bearing:
+
+1. `suppressHydrationWarning` on `<html>` — without it React treats the
+   script's mutation as a hydration error and re-renders, discarding it.
+2. `ThemeToggle` re-applies the attribute in a layout effect, covering React
+   Strict Mode's dev-only remount which resets `<html>` to its JSX attributes.
+3. The toggle rewrites the `<meta name="theme-color">` tags. The static tags
+   from `viewport` follow the OS only, so they'd be wrong after a manual
+   override.
+
+The toggle renders **both** labels (`.when-light` / `.when-dark`) and lets CSS
+pick one. That keeps the control correct before hydration and leaves React
+nothing to mismatch on.

@@ -1,64 +1,65 @@
 "use client";
 
-import { useCallback, useSyncExternalStore } from "react";
-import { SunIcon, MoonIcon } from "@phosphor-icons/react";
+import { useCallback, useEffect, useLayoutEffect } from "react";
 
 type Theme = "light" | "dark";
 
-// The applied theme lives on <html>, put there by the pre-paint script, so
-// the DOM is the source of truth rather than React state. useSyncExternalStore
-// reads it on the client and returns null on the server, which is what makes
-// the first render match on a statically exported page.
-let listeners: (() => void)[] = [];
+const GROUND: Record<Theme, string> = {
+  light: "#f4f1ea",
+  dark: "#111013",
+};
 
-function subscribe(onChange: () => void) {
-  listeners.push(onChange);
-  return () => {
-    listeners = listeners.filter((l) => l !== onChange);
-  };
-}
+/**
+ * useLayoutEffect warns when React renders this on the server during the
+ * static export, so fall back to useEffect there. In the browser the layout
+ * variant is what we want: it runs before paint.
+ */
+const useIsoLayoutEffect =
+  typeof window !== "undefined" ? useLayoutEffect : useEffect;
 
-function getSnapshot(): Theme {
-  return document.documentElement.getAttribute("data-theme") === "light"
-    ? "light"
-    : "dark";
+function resolved(): Theme {
+  const attr = document.documentElement.getAttribute("data-theme");
+  if (attr === "light" || attr === "dark") return attr;
+  return window.matchMedia("(prefers-color-scheme: dark)").matches
+    ? "dark"
+    : "light";
 }
 
 /**
- * Light/dark toggle.
- *
- * The applied theme is set before paint by the inline script in the root
- * layout, so this component only has to catch up to whatever is already on
- * <html>. That ordering is what keeps the page from flashing the wrong theme.
- *
- * Rendering is deferred until after mount: on a statically exported page the
- * server has no idea which theme this visitor prefers, so committing to an
- * icon during SSR would guarantee a hydration mismatch for half of them.
+ * Keeps the browser chrome in step with a manual override. The static
+ * <meta name="theme-color" media="..."> tags from `viewport` only follow the
+ * OS, so once someone chooses for themselves those tags are wrong.
  */
+function syncMetaThemeColor(theme: Theme) {
+  document
+    .querySelectorAll('meta[name="theme-color"]')
+    .forEach((el) => el.setAttribute("content", GROUND[theme]));
+}
+
 export function ThemeToggle() {
-  const theme = useSyncExternalStore(
-    subscribe,
-    getSnapshot,
-    () => null as Theme | null,
-  );
+  // The inline script in the root layout already set data-theme before paint.
+  // Re-applying here covers React Strict Mode's dev-only remount, which resets
+  // <html> to just its JSX-managed attributes and would otherwise wipe it.
+  useIsoLayoutEffect(() => {
+    try {
+      const stored = localStorage.getItem("theme");
+      if (stored === "light" || stored === "dark") {
+        document.documentElement.setAttribute("data-theme", stored);
+      }
+    } catch {
+      /* Private mode, or storage disabled. The OS preference still applies. */
+    }
+    syncMetaThemeColor(resolved());
+  }, []);
 
   const toggle = useCallback(() => {
-    const next: Theme = getSnapshot() === "dark" ? "light" : "dark";
+    const next: Theme = resolved() === "dark" ? "light" : "dark";
     document.documentElement.setAttribute("data-theme", next);
-    listeners.forEach((l) => l());
+    syncMetaThemeColor(next);
     try {
       localStorage.setItem("theme", next);
     } catch {
-      // Private browsing or blocked storage. The theme still applies for
-      // this page view; it just will not be remembered.
-    }
-    // Keep the browser chrome in step with the page.
-    const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) {
-      meta.setAttribute(
-        "content",
-        getComputedStyle(document.body).backgroundColor,
-      );
+      /* Choice won't survive a reload, but this visit is still correct. */
     }
   }, []);
 
@@ -66,19 +67,17 @@ export function ThemeToggle() {
     <button
       type="button"
       onClick={toggle}
-      // Reserves the slot so the nav does not shift when the icon arrives.
-      className="text-muted hover:text-accent-text hover:bg-accent-soft flex h-11 w-11 items-center justify-center rounded-full p-2 transition-colors duration-150 active:scale-95"
-      aria-label={
-        theme === null
-          ? "Toggle theme"
-          : `Switch to ${theme === "dark" ? "light" : "dark"} theme`
-      }
+      className="chip t-mono"
+      // Both labels are always in the DOM and CSS picks one, so the button is
+      // correct before hydration and there is nothing for React to mismatch.
+      aria-label="Switch colour theme"
     >
-      {theme === "dark" ? (
-        <SunIcon size={18} aria-hidden />
-      ) : theme === "light" ? (
-        <MoonIcon size={18} aria-hidden />
-      ) : null}
+      <span className="when-light" aria-hidden="true">
+        Dark
+      </span>
+      <span className="when-dark" aria-hidden="true">
+        Light
+      </span>
     </button>
   );
 }

@@ -7,11 +7,11 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "format": "prettier --write ."
+    "format": "prettier --write .",
+    "art": "node scripts/add-art.mjs",
+    "photo": "node scripts/add-photo.mjs"
   },
   "dependencies": {
-    "@phosphor-icons/react": "^2.1.10",
-    "motion": "^13.2.0",
     "next": "16.3.4",
     "react": "19.2.8",
     "react-dom": "19.2.8"

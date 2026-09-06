@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- The wordmark's dot, out of register: blue ghost, red ghost, ink on top. -->
+  <rect width="64" height="64" fill="#f4f1ea"/>
+  <circle cx="26" cy="38" r="15" fill="#1b4fe0"/>
+  <circle cx="38" cy="38" r="15" fill="#e01b24"/>
+  <circle cx="32" cy="32" r="15" fill="#141317"/>
+</svg>

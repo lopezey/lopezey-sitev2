@@ -1,64 +1,94 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Archivo, JetBrains_Mono, Newsreader } from "next/font/google";
+import { Nav } from "@/components/Nav";
+import { Footer } from "@/components/Footer";
 import { site } from "@/content/site";
 import "./globals.css";
 
-const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+/**
+ * Three faces, one job each.
+ *
+ * Archivo carries the `wdth` axis so the display styles can call
+ * font-stretch: 125% for the expanded wordmark; without requesting the axis
+ * explicitly, next/font ships only the weight axis and font-stretch silently
+ * does nothing.
+ */
+const archivo = Archivo({
   subsets: ["latin"],
+  display: "swap",
+  variable: "--font-archivo",
+  axes: ["wdth"],
+});
+
+const newsreader = Newsreader({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-newsreader",
+});
+
+const jetbrains = JetBrains_Mono({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-jetbrains",
 });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.fullName}, ${site.role.toLowerCase()}`,
-    template: `%s · ${site.fullName}`,
+    default: `${site.name} — ${site.role}`,
+    template: `%s · ${site.name}`,
   },
-  description: site.intro,
+  description: site.description,
   openGraph: {
     type: "website",
-    siteName: site.fullName,
-    title: `${site.fullName}, ${site.role.toLowerCase()}`,
-    description: site.intro,
+    siteName: site.name,
+    title: `${site.name} — ${site.role}`,
+    description: site.description,
     url: site.url,
   },
+  alternates: { canonical: "/" },
 };
 
+/**
+ * themeColor is keyed off the OS preference here, which is right for a first
+ * visit. Once someone uses the toggle, the OS and the site can disagree — so
+ * ThemeToggle rewrites this tag itself to keep browser chrome in step.
+ */
 export const viewport: Viewport = {
-  viewportFit: "cover",
   themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#07080d" },
-    { media: "(prefers-color-scheme: light)", color: "#faf8f4" },
+    { media: "(prefers-color-scheme: light)", color: "#f4f1ea" },
+    { media: "(prefers-color-scheme: dark)", color: "#111013" },
   ],
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+/**
+ * Runs while the HTML is still parsing, before first paint. useEffect and
+ * useLayoutEffect both run too late and would flash the wrong ground colour.
+ */
+const themeScript = `(function(){try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark"){document.documentElement.setAttribute("data-theme",t)}}catch(e){}})()`;
+
+export default function RootLayout({
+  children,
+}: Readonly<{ children: React.ReactNode }>) {
   return (
+    // suppressHydrationWarning is load-bearing: the script above mutates
+    // data-theme before React hydrates, and without this React treats the
+    // mismatch as an error and re-renders the subtree, discarding it.
     <html
       lang="en"
-      // The pre-paint script stamps data-theme before React runs, so the
-      // server HTML necessarily lacks it. This is the documented escape.
+      className={`${archivo.variable} ${newsreader.variable} ${jetbrains.variable}`}
       suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <head>
-        {/* Runs before first paint so the page never flashes the wrong
-            theme. Stored choice wins; otherwise follow the OS. */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `(function(){try{var s=localStorage.getItem("theme");var d=window.matchMedia("(prefers-color-scheme: dark)").matches;document.documentElement.setAttribute("data-theme",s==="light"||s==="dark"?s:(d?"dark":"light"))}catch(e){document.documentElement.setAttribute("data-theme","dark")}})()`,
-          }}
-        />
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
-      <body id="top" className="grain flex min-h-full flex-col">
-        <a
-          href="#main"
-          className="rounded-input bg-accent sr-only px-4 py-2 text-sm text-white focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-50"
-        >
+      <body>
+        <a className="skip t-mono" href="#main">
           Skip to content
         </a>
-        {children}
+        <Nav />
+        <main id="main">{children}</main>
+        <Footer />
       </body>
     </html>
   );

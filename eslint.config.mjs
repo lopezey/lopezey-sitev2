@@ -12,6 +12,9 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Tooling checked out alongside the site, not part of it.
+    ".agents/**",
+    ".claude/**",
   ]),
 ]);
 

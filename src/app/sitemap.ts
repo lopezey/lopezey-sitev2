@@ -1,16 +1,21 @@
 import type { MetadataRoute } from "next";
-import { site } from "@/content/site";
 import { projects } from "@/content/projects";
+import { site } from "@/content/site";
 
 export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [
-    { url: `${site.url}/`, priority: 1 },
-    { url: `${site.url}/art/`, priority: 0.8 },
-    ...projects.map((p) => ({
-      url: `${site.url}/work/${p.slug}/`,
-      priority: 0.9,
-    })),
-  ];
+  const staticRoutes = ["/", "/art/", "/photos/", "/work/"].map((path) => ({
+    url: `${site.url}${path}`,
+    changeFrequency: "monthly" as const,
+    priority: path === "/" ? 1 : 0.8,
+  }));
+
+  const projectRoutes = projects.map((p) => ({
+    url: `${site.url}/work/${p.slug}/`,
+    changeFrequency: "yearly" as const,
+    priority: 0.6,
+  }));
+
+  return [...staticRoutes, ...projectRoutes];
 }

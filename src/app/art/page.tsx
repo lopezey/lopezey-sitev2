@@ -1,42 +1,35 @@
 import type { Metadata } from "next";
-import { Nav } from "@/components/Nav";
-import { Footer } from "@/components/Footer";
-import { Gallery } from "@/components/Gallery";
+import { ArtWall } from "@/components/ArtWall";
 import { drawings } from "@/content/art";
 
 export const metadata: Metadata = {
   title: "Drawings",
-  description: "Digital paintings and character art by Eder.",
+  description: "Character work and digital painting by Eder.",
+  alternates: { canonical: "/art/" },
 };
 
 export default function ArtPage() {
   return (
-    // The gallery surface. Same type, same accent, warmer and lower contrast
-    // than the rest of the site so the work carries the colour instead of
-    // competing with the ground.
-    <div
-      data-surface="gallery"
-      className="bg-base text-ink flex min-h-dvh flex-1 flex-col"
-    >
-      <Nav />
-
-      <main id="main" className="flex-1">
-        <div className="mx-auto max-w-[1180px] px-5 py-20 sm:px-8 sm:py-28">
-          <h1 className="text-5xl leading-[0.98] font-medium tracking-tighter sm:text-7xl">
-            Drawings
-          </h1>
-          <p className="text-muted mt-6 max-w-[46ch] text-lg leading-relaxed">
-            Character work and digital painting. This is the part of my week
-            that has no build step.
+    <>
+      <section className="art-head">
+        <div className="wrap">
+          <p className="t-mono art-eyebrow">
+            {drawings.length} pieces · 2024&ndash;2025
           </p>
-
-          <div className="mt-16">
-            <Gallery drawings={drawings} />
-          </div>
+          <h1 className="t-display split split-on">Drawings</h1>
+          <p className="t-prose-lg art-blurb">
+            Character work and digital painting. The only thing I make with no
+            build step, no bug tracker, and nobody to ship it to.
+          </p>
         </div>
-      </main>
+      </section>
 
-      <Footer />
-    </div>
+      <section className="section art-body" aria-label="Gallery">
+        <div className="wrap">
+          <div className="rule-ticked" />
+          <ArtWall />
+        </div>
+      </section>
+    </>
   );
 }

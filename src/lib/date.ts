@@ -1,12 +1,12 @@
-/** Formatted for display. Intl rather than a hardcoded format. */
-export function formatDate(iso: string) {
-  const parsed = new Date(`${iso}T00:00:00Z`);
-  // A malformed date should not take the whole build down.
-  if (!iso || Number.isNaN(parsed.getTime())) return iso;
-  return new Intl.DateTimeFormat("en-US", {
-    year: "numeric",
-    month: "long",
+/** Renders an ISO date as e.g. "6 September 2026". */
+export function formatDate(iso: string): string {
+  const [y, m, d] = iso.split("-").map(Number);
+  // Constructed in UTC so the rendered string can't drift a day by timezone
+  // between the build machine and the reader.
+  return new Intl.DateTimeFormat("en-GB", {
     day: "numeric",
+    month: "long",
+    year: "numeric",
     timeZone: "UTC",
-  }).format(parsed);
+  }).format(new Date(Date.UTC(y, m - 1, d)));
 }
