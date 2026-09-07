@@ -7,21 +7,29 @@ export const site = {
   name: "Eder",
   // TODO(eder): add your surname if you want it on the site.
   fullName: "Eder",
-  role: "Games, drawings, photographs",
+  /**
+   * `role` is metadata: it ends up in the page title and every shared link,
+   * so it leads with the engineering. The hero says something else (see
+   * `eyebrow`), because a visitor already has the whole page in front of them.
+   */
+  role: "Software engineer, games and web",
   description:
-    "Eder makes games under Citradox, draws, and takes photographs. Cribbage! is on Steam; the pictures are here.",
+    "Eder builds games in Godot and web apps in TypeScript. Cribbage! is on Steam; the drawings and photographs are here too.",
+
+  /** The stack, set small above the headline. */
+  eyebrow: "Godot · TypeScript · Next.js",
 
   /** The home page's opening statement. Set very large, split into channels. */
-  headline: ["I make", "games and", "pictures"],
+  headline: ["Games, and", "everything", "around them"],
 
   intro:
-    "I build games in Godot and ship them as Citradox, a studio of one. The rest of the time I am drawing, or out somewhere after dark with a camera.",
+    "One game on Steam, one prototype in a browser, both built solo in Godot. Web work in TypeScript and Next.js, including a frontend I owned for a team of three. Drawings and photographs further down. Those are mine alone too.",
 
   about: [
-    "I've been making games on my own for a while, under the name Citradox — which is mostly just me and a Godot project open later at night than I meant.",
-    "The part I actually like is working out why something feels off. Players drifting out of sync. A card animation that looks wrong even when the maths checks out. The bug is almost never where I first decided it was, which is a thing I keep relearning.",
-    "Drawing and photography are the two things I make that nobody is waiting on. No build step, no bug tracker, no patch notes. Characters mostly, and photographs mostly at night, usually within a few miles of home.",
-    "Otherwise: the gym, climbing, and fishing. Fishing is where most of the actual thinking happens.",
+    "I'm Eder, and I build games and the web software around them, mostly on my own. The one that has shipped is Cribbage!, a four-player online card game with AI opponents that I built in Godot and released on Steam under Citradox, which is a studio of one.",
+    "Away from games I work in TypeScript and Next.js. Grim Lucius is an artist site that I designed and built by myself. On PetChart and a classroom gamification app I owned the frontend for a team of three, which mostly meant deciding what belonged on a screen and what did not. Folly is a real-time strategy prototype, and it is still a prototype.",
+    "I also draw and take photographs. The drawings are mostly characters, in digital painting and line work, and the photographs are taken close to home. Nobody is waiting on either of them, which is the reason I keep making them.",
+    "When I am not at a screen I am at the gym, on a climbing wall, or out fishing.",
   ],
 
   /**

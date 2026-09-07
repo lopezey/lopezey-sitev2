@@ -151,11 +151,11 @@ export const photos: Photo[] = [
   },
 ];
 
-/** "Untitled — 1/13s · f/3.5 · ISO 3200 · 18mm" */
+/** "Untitled · 1/13s · f/3.5 · ISO 3200 · 18mm" */
 export function photoCaption(p: Photo): string {
   const name = p.title?.trim() || "Untitled";
   const { exposure, aperture, iso, focalLength } = p.shot;
-  return `${name} — ${exposure} · ${aperture} · ISO ${iso} · ${focalLength}`;
+  return `${name} · ${exposure} · ${aperture} · ISO ${iso} · ${focalLength}`;
 }
 
 /** Year of capture, for the filter chips and the page eyebrow. */

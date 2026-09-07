@@ -28,7 +28,7 @@ export type Drawing = {
  */
 export function caption(d: Drawing): string {
   const name = d.title?.trim() || "Untitled";
-  return `${name} — ${d.year} — ${d.medium}`;
+  return `${name} · ${d.year} · ${d.medium}`;
 }
 
 /**
@@ -56,7 +56,7 @@ export const drawings: Drawing[] = [
     year: 2025,
     medium: "Line art",
     src: "/art/guitar.webp",
-    alt: "Loose multicoloured line drawing of a figure playing an acoustic guitar, doubled and offset over stacked pale green, yellow and white rectangles.",
+    alt: "Loose multicolored line drawing of a figure playing an acoustic guitar, doubled and offset over stacked pale green, yellow and white rectangles.",
     width: 1800,
     height: 1800,
   },
@@ -156,7 +156,7 @@ export const drawings: Drawing[] = [
     year: 2026,
     medium: "Digital",
     src: "/art/asuka.webp",
-    alt: "An orange-haired character in a red plugsuit grinning widely and pointing at her own cheek, against a dark grey background.",
+    alt: "An orange-haired character in a red plugsuit grinning widely and pointing at her own cheek, against a dark gray background.",
     width: 1800,
     height: 1800,
   },
@@ -166,7 +166,7 @@ export const drawings: Drawing[] = [
     year: 2026,
     medium: "Digital",
     src: "/art/party-monster.webp",
-    alt: "A tiny scruffy blue creature with two big pale eyes and a striped party hat, drawn at small scale with heavy colour fringing.",
+    alt: "A tiny scruffy blue creature with two big pale eyes and a striped party hat, drawn at small scale with heavy color fringing.",
     width: 300,
     height: 300,
   },

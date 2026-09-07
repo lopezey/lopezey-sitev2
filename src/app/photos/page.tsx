@@ -22,8 +22,8 @@ export default function PhotosPage() {
           </p>
           <h1 className="t-display split split-on">Photographs</h1>
           <p className="t-prose-lg art-blurb">
-            Mostly at night, mostly close to home. Shot on a Canon EOS Rebel T3
-            and left more or less as the camera saw it.
+            Daylight and after dark, all of it close to home. Shot on a Canon
+            EOS Rebel T3 and left more or less as the camera saw it.
           </p>
         </div>
       </section>

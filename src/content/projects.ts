@@ -36,9 +36,9 @@ export const projects: Project[] = [
     slug: "cribbage",
     title: "Cribbage!",
     tagline:
-      "The classic card game with four AI difficulties and online play for up to four. Out now on Steam.",
+      "The classic card game with four AI difficulties and online play for up to four people. It is out now on Steam.",
     year: 2026,
-    role: "Solo — design, gameplay, networking, UI",
+    role: "Solo: design, gameplay, networking, UI",
     status: "Released",
     stack: ["Godot", "GDScript", "Steam"],
     links: {
@@ -47,7 +47,7 @@ export const projects: Project[] = [
     },
     cover: {
       src: "/work/cribbage.webp",
-      alt: "The Cribbage! store art: four spade cards fanned above the pixel wordmark, with coloured pegs, on green felt.",
+      alt: "The Cribbage! store art: four spade cards fanned above the pixel wordmark, with colored pegs, on green felt.",
       width: 920,
       height: 430,
     },
@@ -56,7 +56,7 @@ export const projects: Project[] = [
         heading: "The problem",
         body: [
           "Cribbage has an awkward shape for a digital card game. There is a shared crib both sides contribute to before anyone knows whose it is, a play phase where the running count matters, and a counting phase where the same cards are scored again under different rules. Each phase has its own legal moves and its own idea of whose turn it is.",
-          "Doing that online, for up to four people at once, means every client has to agree on all of it continuously — while players are dragging cards around.",
+          "Doing that online, for up to four people at once, means every client has to agree on all of it continuously, while players are dragging cards around.",
         ],
       },
       {
@@ -71,16 +71,16 @@ export const projects: Project[] = [
         ],
       },
       {
-        heading: "The bug that was not where I thought it was",
+        heading: "A bug that was not where I thought it was",
         body: [
-          "Hands were scoring wrong, so I read the scoring code. Repeatedly. It was never the scoring code. Once that finally landed, the real cause turned out to be somewhere else entirely and the fix was small.",
-          "The lesson wasn't about cribbage. I had decided where the bug lived before I had any evidence, then spent days confirming that decision instead of testing it.",
+          "Hands were scoring wrong, so I read the scoring code, and I kept reading it because I was certain that was where the problem had to be. It was not there. Once I accepted that, the real cause turned out to be somewhere else entirely and the fix was small.",
+          "What went wrong was not really about cribbage. I decided where the bug lived before I had any evidence, and then spent several days confirming that decision instead of testing it. Since I was only ever looking in one place, the information that would have corrected me was never going to turn up.",
         ],
       },
       {
         heading: "Where it stands",
         body: [
-          "Released. Which means the interesting problems now come from watching people play it, rather than from imagining how they might.",
+          "It is released, which changes where the interesting problems come from. They now come from watching how people actually play it, rather than from imagining how they might.",
         ],
       },
     ],
@@ -89,9 +89,9 @@ export const projects: Project[] = [
     slug: "grim-lucius",
     title: "Grim Lucius",
     tagline:
-      "An artist site for a musician with five albums out — discography, videos, and every release one click from Spotify or Apple Music.",
+      "An artist site for a musician with five albums out, where the discography, the videos and every release are one click away from Spotify or Apple Music.",
     year: 2026,
-    role: "Solo — design and build",
+    role: "Solo: design and build",
     status: "Live",
     // TODO(eder): confirm the stack. The build output looked like Vite and it
     // is served from Cloudflare Pages, but correct this if it's wrong.
@@ -110,7 +110,7 @@ export const projects: Project[] = [
       {
         heading: "The problem",
         body: [
-          "A musician with five albums has exactly one job for their site: get someone from landing on it to pressing play somewhere else, without making them hunt. Every extra click between the homepage and a streaming service is a person lost.",
+          "A site for a musician with five albums really has one job, which is to move someone from landing on the page to pressing play somewhere else without making them hunt for it. Every extra click between the homepage and a streaming service is another chance for that person to leave.",
         ],
       },
       {
@@ -119,16 +119,16 @@ export const projects: Project[] = [
           "A single dark editorial page built around the current release, with everything else reachable by anchor rather than by navigation.",
         ],
         list: [
-          "Discography as an accordion — five albums, each expanding to Apple Music and Spotify",
+          "Discography as an accordion: five albums, each expanding to Apple Music and Spotify",
           "A video section collecting the music videos in one place",
-          "Streaming as the primary call to action, repeated only where it earns its place",
-          "Skip link and labelled controls, so it works without a mouse",
+          "Streaming as the primary call to action, repeated only where it is useful",
+          "Skip link and labeled controls, so it works without a mouse",
         ],
       },
       {
         heading: "Why it's here",
         body: [
-          "Most of what I build is an engine problem. This one was a web problem: type, hierarchy, and getting out of the way of a decision the visitor had already made.",
+          "Most of what I build is an engine problem, where the difficulty is in the simulation. This one was a problem of type and hierarchy instead. The visitor has usually already decided what they want before they arrive, so the work was in getting out of their way rather than in persuading them.",
         ],
       },
     ],
@@ -137,7 +137,7 @@ export const projects: Project[] = [
     slug: "folly",
     title: "Folly",
     tagline:
-      "A bite-sized real-time strategy prototype — two heroes, one procedurally generated island, and an AI that builds back.",
+      "A short real-time strategy prototype with two heroes, an island that is generated fresh each run, and an opponent that rebuilds what you take from it.",
     year: 2026,
     role: "Solo",
     status: "Prototype",
@@ -156,13 +156,13 @@ export const projects: Project[] = [
       {
         heading: "The idea",
         body: [
-          "Most real-time strategy asks for a long attention span. Folly compresses it: two heroes, one island generated fresh each run, and an opponent that rebuilds what you take from it rather than sitting still once beaten.",
+          "Most real-time strategy asks for a long attention span, because a match takes a long time to resolve. Folly compresses that into a short run with two heroes and one island that is generated fresh each time. The opponent rebuilds what you take from it rather than sitting still once it has been beaten, so the pressure does not stop when you win a fight.",
         ],
       },
       {
         heading: "Where it stands",
         body: [
-          "A prototype, not a release. It runs in a browser, which makes it cheap to put in front of someone and watch what they do in the first minute.",
+          "It is still a prototype rather than a release. It runs in a browser, which makes it cheap to put in front of someone and watch what they do in the first minute.",
         ],
       },
     ],
@@ -171,9 +171,9 @@ export const projects: Project[] = [
     slug: "petchart",
     title: "PetChart",
     tagline:
-      "A health record for pets — vaccinations, medications, flea and tick treatments and vet appointments in one place, with reminder emails that arrive before the date rather than after it.",
+      "A health record for pets that keeps vaccinations, medications, flea and tick treatments and vet appointments in one place, and sends reminder emails before the date rather than after it.",
     year: 2025,
-    role: "Team of three — I worked on the frontend and UI",
+    role: "Team of three: I worked on the frontend and UI",
     status: "Coursework",
     stack: ["Next.js", "TypeScript", "MongoDB", "NextAuth", "Vercel"],
     links: {
@@ -181,7 +181,7 @@ export const projects: Project[] = [
     },
     cover: {
       src: "/work/petchart.webp",
-      alt: "The PetChart dashboard: summary counts for pets, vaccinations and medications above cards for a guinea pig and a cat, each showing weight, colour and current medication.",
+      alt: "The PetChart dashboard: summary counts for pets, vaccinations and medications above cards for a guinea pig and a cat, each showing weight, color and current medication.",
       width: 1263,
       height: 814,
     },
@@ -189,18 +189,18 @@ export const projects: Project[] = [
       {
         heading: "The problem",
         body: [
-          "Pet paperwork lives in a folder, a text thread, and whatever the vet handed you on the way out. The thing that actually matters is a date in the future — a booster due, a treatment lapsing, an appointment next Tuesday — and that is exactly the part a folder is worst at.",
+          "Pet paperwork ends up spread across a folder, a text thread, and whatever the vet handed you on the way out. The part that actually matters is a date in the future, such as a booster coming due or a treatment about to lapse, and that is the part a folder is worst at, because a folder can only tell you what has already happened.",
         ],
       },
       {
         heading: "What we built",
         body: [
-          "A record for each pet, and a reminder system built on scheduled jobs rather than on anyone remembering to open the app.",
+          "We built a record for each pet and a reminder system that runs on scheduled jobs, so the reminders do not depend on anyone remembering to open the app.",
         ],
         list: [
           "Pets with species, breed, weight, microchip and a full medical history",
           "Vaccinations, medications and flea and tick treatments tracked per pet",
-          "Appointment scheduling with status — scheduled, completed, cancelled, missed",
+          "Appointment scheduling with status: scheduled, completed, canceled, missed",
           "Reminder emails sent twice a day by scheduled jobs, for appointments, vaccinations and treatments",
           "Sign-in with Google, so there is no password to hold onto",
         ],
@@ -208,7 +208,7 @@ export const projects: Project[] = [
       {
         heading: "My part",
         body: [
-          "I worked on the frontend: the dashboard, the record and scheduling screens, and the shape of the flow between them. Most of the interesting decisions were about how much medical detail belongs on a card before it stops being scannable.",
+          "I worked on the frontend, which covered the dashboard, the record and scheduling screens, and the flow between them. Most of the decisions there were about how much medical detail belongs on a card, since a card stops being scannable once it holds enough to be complete.",
         ],
       },
     ],
@@ -217,9 +217,9 @@ export const projects: Project[] = [
     slug: "gamification",
     title: "Elementary Gamification App",
     tagline:
-      "An iPad app that turns elementary homework into experience points, levels and a rewards store the teacher controls.",
+      "An iPad app that turns elementary homework into experience points and levels, with a rewards store that the teacher controls.",
     year: 2026,
-    role: "Team of three — I worked on the frontend and UI",
+    role: "Team of three: I worked on the frontend and UI",
     status: "Coursework",
     stack: [
       "React Native",
@@ -240,14 +240,14 @@ export const projects: Project[] = [
       {
         heading: "The idea",
         body: [
-          "Homework has no feedback loop worth caring about at eight years old. The app adds one: finishing work earns experience, experience earns levels, and levels earn things a child actually wants — an avatar, a reward the teacher has put up for trade.",
-          "The part that keeps it honest is that the teacher approves completions. Points are awarded by a person, not by a checkbox the student ticks themselves.",
+          "Homework has no feedback loop worth caring about when you are eight years old, because the result arrives days later and means very little by the time it does. The app adds one, so that finishing work earns experience, experience earns levels, and levels earn things a child actually wants, such as an avatar or a reward the teacher has put up for trade.",
+          "What keeps it honest is that the teacher approves completions, so points are awarded by a person rather than by a checkbox the student ticks themselves.",
         ],
       },
       {
         heading: "How it is built",
         body: [
-          "Two halves. A React Native app built with Expo, split into separate student and teacher flows, and a Python Flask API over PostgreSQL through SQLAlchemy.",
+          "It is built in two halves. The first is a React Native app made with Expo, split into separate student and teacher flows, and the second is a Python Flask API sitting over PostgreSQL through SQLAlchemy.",
         ],
         list: [
           "Students: assignments, a rewards store, and a profile showing level, XP progress, score and class rank",
@@ -258,7 +258,7 @@ export const projects: Project[] = [
       {
         heading: "My part",
         body: [
-          "I worked on the frontend — the student and teacher screens, the tab structure that keeps the two roles apart, and the profile and leaderboard pages. The two roles are genuinely separate apps behind one login: a student never sees the approval queue, and a teacher never sees a rewards store they can spend from.",
+          "I worked on the frontend, which covered the student and teacher screens, the tab structure that keeps the two roles apart, and the profile and leaderboard pages. The two roles behave like separate apps behind one login, since a student never sees the approval queue and a teacher never sees a rewards store they can spend from.",
         ],
       },
     ],

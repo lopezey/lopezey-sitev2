@@ -14,7 +14,7 @@ type Props<T extends Piece> = {
  * One piece on the wall.
  *
  * The button wrapper makes the plate keyboard-reachable; the alt text is on
- * the image, and the button is labelled from it so a screen reader gets the
+ * the image, and the button is labeled from it so a screen reader gets the
  * description rather than "button".
  */
 export function Plate<T extends Piece>({

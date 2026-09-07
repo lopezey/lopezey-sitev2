@@ -1,4 +1,8 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useEffect } from "react";
 import { ThemeToggle } from "./ThemeToggle";
 
 const links = [
@@ -8,24 +12,101 @@ const links = [
   { href: "/#about", label: "About" },
 ];
 
+/** `/work/foo/` should still light up the Work plate. */
+function isCurrent(pathname: string, href: string) {
+  if (href.startsWith("/#")) return false;
+  return pathname === href || pathname.startsWith(href);
+}
+
+/**
+ * There is no navigation bar. The viewport is treated as a printed plate:
+ * crop marks in the four corners, the imprint in the top-left margin, the
+ * plate index in the bottom-right one.
+ */
 export function Nav() {
+  const pathname = usePathname();
+  // The travel that drives the registration hairline beside the index.
+  useEffect(() => {
+    const el = document.documentElement;
+    const onScroll = () => {
+      const max = el.scrollHeight - el.clientHeight;
+      const p = max > 0 ? Math.min(1, el.scrollTop / max) : 0;
+      el.style.setProperty("--scroll-p", String(p));
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, []);
+
+  // On any other page the link navigates. On the home page it would be a
+  // no-op, so it takes you back to the top of the sheet instead.
+  const onWordmark = (e: React.MouseEvent) => {
+    if (pathname !== "/") return;
+    e.preventDefault();
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
+  };
+
+  const activeIndex = links.findIndex((l) => isCurrent(pathname, l.href));
+
   return (
     <header className="nav">
-      <div className="wrap nav-inner">
+      <span className="nav-marks" aria-hidden="true">
+        <i className="nav-mark-tl" />
+        <i className="nav-mark-tr" />
+        <i className="nav-mark-bl" />
+        <i className="nav-mark-br" />
+      </span>
+
+      <div className="nav-imprint">
         {/* The wordmark is the identity in miniature: a period that sits
             permanently out of register. */}
-        <Link href="/" className="wordmark split split-hover">
+        <Link
+          href="/"
+          className="wordmark split split-hover"
+          onClick={onWordmark}
+          aria-label={pathname === "/" ? "Back to top" : "Home"}
+        >
           eder<span className="wordmark-dot">.</span>
         </Link>
+        <span className="nav-slug t-mono" aria-hidden="true">
+          Plate{" "}
+          <b>
+            {String(activeIndex >= 0 ? activeIndex + 1 : 0).padStart(2, "0")}
+          </b>{" "}
+          · {activeIndex >= 0 ? links[activeIndex].label : "Index"}
+        </span>
+      </div>
 
-        <nav aria-label="Primary" className="nav-links">
-          {links.map((l) => (
-            <Link key={l.href} href={l.href} className="link t-mono">
-              {l.label}
-            </Link>
-          ))}
-          <ThemeToggle />
-        </nav>
+      <div className="nav-index">
+        {/* Travel through the press, read as a two-channel hairline. */}
+        <span className="nav-registration" aria-hidden="true" />
+
+        <div className="nav-index-col">
+          <nav aria-label="Primary" className="nav-index-list">
+            {links.map((l, i) => {
+              const current = isCurrent(pathname, l.href);
+              return (
+                <Link
+                  key={l.href}
+                  href={l.href}
+                  className="nav-item t-mono"
+                  aria-current={current ? "page" : undefined}
+                >
+                  <span className="nav-item-no" aria-hidden="true">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <span>{l.label}</span>
+                </Link>
+              );
+            })}
+          </nav>
+          <ThemeToggle className="nav-toggle t-mono" />
+        </div>
       </div>
     </header>
   );

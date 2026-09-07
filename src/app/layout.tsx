@@ -35,14 +35,14 @@ const jetbrains = JetBrains_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} — ${site.role}`,
+    default: `${site.name} · ${site.role}`,
     template: `%s · ${site.name}`,
   },
   description: site.description,
   openGraph: {
     type: "website",
     siteName: site.name,
-    title: `${site.name} — ${site.role}`,
+    title: `${site.name} · ${site.role}`,
     description: site.description,
     url: site.url,
   },
@@ -63,7 +63,7 @@ export const viewport: Viewport = {
 
 /**
  * Runs while the HTML is still parsing, before first paint. useEffect and
- * useLayoutEffect both run too late and would flash the wrong ground colour.
+ * useLayoutEffect both run too late and would flash the wrong ground color.
  */
 const themeScript = `(function(){try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark"){document.documentElement.setAttribute("data-theme",t)}}catch(e){}})()`;
 

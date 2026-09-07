@@ -6,7 +6,7 @@ import { projects } from "@/content/projects";
 
 export const metadata: Metadata = {
   title: "Work",
-  description: "Games and sites I've built — Cribbage!, Folly, Grim Lucius.",
+  description: "Games and sites I've built: Cribbage!, Folly, Grim Lucius.",
   alternates: { canonical: "/work/" },
 };
 

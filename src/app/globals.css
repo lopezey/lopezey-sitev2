@@ -490,7 +490,14 @@ a {
   .chip:focus-visible,
   .chip[aria-pressed="true"],
   .reveal,
-  .reveal.is-in {
+  .reveal.is-in,
+  .nav-item,
+  .nav-item:hover,
+  .nav-item:focus-visible,
+  .nav-item[aria-current="page"],
+  .nav-toggle,
+  .nav-toggle:hover,
+  .nav-toggle:focus-visible {
     --ox: 0px !important;
     text-shadow: none !important;
   }
@@ -551,28 +558,81 @@ a {
 }
 
 /* ==========================================================================
-   Nav
+   Nav — the crop-marked sheet
+
+   There is no bar. The page is treated as a printed plate: registration ticks
+   in the four corners, the imprint top-left, and the plate index set in the
+   bottom-right margin. Nothing spans the top edge, so page titles start at
+   the very top of the sheet.
    ========================================================================== */
 
 .nav {
-  position: sticky;
-  top: 0;
+  /* A layer, not a band. Children opt back into pointer events. */
+  position: fixed;
+  inset: 0;
   z-index: 50;
-  background: color-mix(in srgb, var(--ground) 88%, transparent);
-  backdrop-filter: saturate(140%) blur(10px);
-  border-bottom: 1px solid var(--rule);
-  padding-top: env(safe-area-inset-top);
+  pointer-events: none;
 }
 
-.nav-inner {
+/* -------- Corner registration ticks -------- */
+
+.nav-marks i {
+  position: fixed;
+  width: 15px;
+  height: 15px;
+}
+
+/* One tick is a red horizontal and a blue vertical crossing out of register —
+   the same two channels the whole site is built from. */
+.nav-marks i::before,
+.nav-marks i::after {
+  content: "";
+  position: absolute;
+}
+
+.nav-marks i::before {
+  left: 0;
+  top: 7px;
+  width: 15px;
+  height: 1px;
+  background: var(--accent-r);
+}
+
+.nav-marks i::after {
+  left: 7px;
+  top: 0;
+  width: 1px;
+  height: 15px;
+  background: var(--accent-b);
+}
+
+.nav-mark-tl {
+  top: calc(0.9rem + env(safe-area-inset-top));
+  left: 0.9rem;
+}
+.nav-mark-tr {
+  top: calc(0.9rem + env(safe-area-inset-top));
+  right: 0.9rem;
+}
+.nav-mark-bl {
+  bottom: calc(0.9rem + env(safe-area-inset-bottom));
+  left: 0.9rem;
+}
+.nav-mark-br {
+  bottom: calc(0.9rem + env(safe-area-inset-bottom));
+  right: 0.9rem;
+}
+
+/* -------- Imprint, top-left -------- */
+
+.nav-imprint {
+  position: fixed;
+  top: calc(1.5rem + env(safe-area-inset-top));
+  left: clamp(1.25rem, 5vw, 4rem);
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem 1.5rem;
-  min-height: 4rem;
-  /* Four links plus the toggle stop fitting beside the wordmark on very
-     narrow screens; wrapping to a second row beats a sideways scroll. */
-  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.75rem;
+  pointer-events: auto;
 }
 
 .wordmark {
@@ -592,23 +652,205 @@ a {
   text-shadow: -2px 0 0 var(--accent-b);
 }
 
-.nav-links {
+.nav-slug {
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.nav-slug b {
+  font-weight: 500;
+  color: var(--accent-r);
+}
+
+/* Both margins float over the sheet, so each carries its own ground. The wash
+   is the ground color, so it is invisible over the page itself and only
+   declares itself where a drawing has scrolled underneath. A wash, not a bar. */
+.nav-imprint::before,
+.nav-index::before {
+  content: "";
+  position: absolute;
+  inset: -0.55rem -0.85rem;
+  background: color-mix(in srgb, var(--ground) 82%, transparent);
+  backdrop-filter: saturate(140%) blur(9px);
+  z-index: -1;
+}
+
+/* -------- Plate index, bottom-right margin -------- */
+
+.nav-index {
+  position: fixed;
+  right: clamp(1.25rem, 5vw, 4rem);
+  bottom: calc(1.5rem + env(safe-area-inset-bottom));
   display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 0.6rem clamp(0.85rem, 2.5vw, 1.75rem);
+  align-items: flex-end;
+  gap: 0.85rem;
+  pointer-events: auto;
 }
 
-@media (max-width: 24rem) {
-  .nav-inner {
-    padding-block: 0.6rem;
-  }
+.nav-index-col,
+.nav-index-list {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.3rem;
+}
 
-  .nav-links {
-    width: 100%;
-    justify-content: flex-start;
+.nav-item {
+  display: flex;
+  align-items: baseline;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  text-decoration: none;
+  color: var(--muted);
+  /* text-shadow is set here, not on the label: --ox is registered with
+     inherits:false, so a child reading var(--ox) would always see 0px. */
+  --ox: 0px;
+  text-shadow:
+    var(--ox) 0 0 var(--accent-r),
+    calc(var(--ox) * -1) 0 0 var(--accent-b);
+  transition:
+    --ox 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    color 220ms ease;
+}
+
+.nav-item-no {
+  font-size: 0.5625rem;
+  color: var(--accent-b);
+  opacity: 0.7;
+  text-shadow: none;
+  transition: opacity 220ms ease;
+}
+
+.nav-item:hover,
+.nav-item:focus-visible {
+  color: var(--ink);
+  --ox: 1.5px;
+}
+
+.nav-item[aria-current="page"] {
+  color: var(--ink);
+  --ox: 2px;
+}
+
+.nav-item[aria-current="page"] .nav-item-no {
+  color: var(--accent-r);
+  opacity: 1;
+}
+
+/* The theme control belongs in the same margin, set as another index line. */
+.nav-toggle {
+  margin-top: 0.5rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+  --ox: 0px;
+  text-shadow:
+    var(--ox) 0 0 var(--accent-r),
+    calc(var(--ox) * -1) 0 0 var(--accent-b);
+  transition:
+    --ox 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    color 220ms ease;
+}
+
+.nav-toggle:hover,
+.nav-toggle:focus-visible {
+  color: var(--ink);
+  --ox: 1.5px;
+}
+
+/* -------- Registration rule -------- */
+
+/* A vertical two-channel hairline beside the index: how far the sheet has
+   traveled. Red leads, blue trails by a hair — the motif, made kinetic. */
+.nav-registration {
+  position: relative;
+  width: 1px;
+  align-self: stretch;
+  min-height: 4.5rem;
+  background: var(--rule);
+  flex: none;
+}
+
+.nav-registration::before,
+.nav-registration::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 2px;
+  height: 100%;
+  transform-origin: top;
+  transform: scaleY(var(--scroll-p, 0));
+}
+
+.nav-registration::before {
+  background: var(--accent-b);
+  transform: scaleY(calc(var(--scroll-p, 0) * 0.94));
+}
+
+.nav-registration::after {
+  background: var(--accent-r);
+  mix-blend-mode: multiply;
+}
+
+:root[data-theme="dark"] .nav-registration::after {
+  mix-blend-mode: screen;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .nav-registration::after {
+    mix-blend-mode: screen;
   }
 }
+
+/* -------- Clearance -------- */
+
+/* Nothing is in the flow any more, so the sheet has to leave its own margins:
+   room under the imprint, and room beside the index at the foot. */
+main {
+  padding-top: 3.25rem;
+}
+
+.footer {
+  padding-bottom: 7.5rem;
+}
+
+@media (max-width: 34rem) {
+  .nav-slug {
+    display: none;
+  }
+
+  /* Too little gutter for a stacked index; it lies along the foot instead. */
+  .nav-index {
+    left: clamp(1.25rem, 5vw, 4rem);
+    justify-content: flex-end;
+    align-items: center;
+  }
+
+  .nav-index-col,
+  .nav-index-list {
+    flex-direction: row;
+    align-items: center;
+    gap: 0.9rem;
+  }
+
+  .nav-item {
+    flex-direction: column;
+    align-items: center;
+    gap: 0.1rem;
+  }
+
+  .nav-toggle {
+    margin-top: 0;
+  }
+
+  .nav-registration {
+    min-height: 2.25rem;
+  }
+}
+
 
 /* ==========================================================================
    Footer
@@ -669,17 +911,21 @@ a {
   margin: 0;
 }
 
-/* Each line is its own block so the reveal can stagger down the stack. */
+/* Each line is its own block so the reveal can stagger down the stack. The
+   steps stay small enough that the longest line still sets on one line at
+   laptop width; a wrapped step reads as a mistake rather than a staircase.
+   No `nowrap` here: on a phone the longest line has barely a hair of room,
+   and clipped display type is worse than a wrap. */
 .hero-line {
   display: block;
 }
 
 .hero-line:nth-child(2) {
-  padding-left: clamp(0.5rem, 6vw, 5rem);
+  padding-left: clamp(0.5rem, 4vw, 3.5rem);
 }
 
 .hero-line:nth-child(3) {
-  padding-left: clamp(1rem, 12vw, 10rem);
+  padding-left: clamp(1rem, 8vw, 7rem);
 }
 
 .hero-intro {
@@ -983,7 +1229,7 @@ a {
 
    Twelve columns with a six-plate rhythm, so the pacing survives filtering:
    position comes from the index within the *visible* list, never from the
-   piece itself. Large, small, largest, small, large, centred — then repeat.
+   piece itself. Large, small, largest, small, large, centered — then repeat.
    ========================================================================== */
 
 .gallery {

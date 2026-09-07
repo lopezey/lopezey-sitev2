@@ -18,7 +18,7 @@ export default function Home() {
       {/* ---- Hero ------------------------------------------------------- */}
       <section className="hero">
         <div className="wrap">
-          <p className="t-mono hero-eyebrow">{site.role}</p>
+          <p className="t-mono hero-eyebrow">{site.eyebrow}</p>
 
           <h1 className="t-display hero-title">
             {site.headline.map((line, i) => (

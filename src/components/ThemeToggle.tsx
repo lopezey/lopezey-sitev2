@@ -36,7 +36,7 @@ function syncMetaThemeColor(theme: Theme) {
     .forEach((el) => el.setAttribute("content", GROUND[theme]));
 }
 
-export function ThemeToggle() {
+export function ThemeToggle({ className = "chip t-mono" }: { className?: string }) {
   // The inline script in the root layout already set data-theme before paint.
   // Re-applying here covers React Strict Mode's dev-only remount, which resets
   // <html> to just its JSX-managed attributes and would otherwise wipe it.
@@ -67,10 +67,10 @@ export function ThemeToggle() {
     <button
       type="button"
       onClick={toggle}
-      className="chip t-mono"
+      className={className}
       // Both labels are always in the DOM and CSS picks one, so the button is
       // correct before hydration and there is nothing for React to mismatch.
-      aria-label="Switch colour theme"
+      aria-label="Switch color theme"
     >
       <span className="when-light" aria-hidden="true">
         Dark
