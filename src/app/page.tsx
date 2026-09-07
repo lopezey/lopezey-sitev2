@@ -20,7 +20,7 @@ export default function Home() {
         <div className="wrap">
           <p className="t-mono hero-eyebrow">{site.eyebrow}</p>
 
-          <h1 className="t-display hero-title">
+          <h1 className="t-display t-display-long hero-title">
             {site.headline.map((line, i) => (
               <Reveal key={line} delay={i * 90} className="hero-line">
                 {line}
@@ -32,17 +32,18 @@ export default function Home() {
             <p className="t-prose-lg hero-intro">{site.intro}</p>
           </Reveal>
 
-          {/* One button per room, in the order the page presents them. */}
+          {/* One button per room, in the order the page presents them. Work
+              leads: it is what someone deciding whether to hire me came for. */}
           <Reveal delay={420}>
             <div className="hero-actions">
-              <Link href="/art/" className="btn btn-solid t-mono">
+              <Link href="/work/" className="btn btn-solid t-mono">
+                Work
+              </Link>
+              <Link href="/art/" className="btn t-mono">
                 Drawings
               </Link>
               <Link href="/photos/" className="btn t-mono">
                 Photographs
-              </Link>
-              <Link href="/work/" className="btn t-mono">
-                Work
               </Link>
             </div>
           </Reveal>
@@ -69,6 +70,34 @@ export default function Home() {
                   <span className="t-mono now-label">{item.label}</span>
                   <span className="t-sub now-title">{item.title}</span>
                   <span className="now-note">{item.note}</span>
+                </Link>
+              </Reveal>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* ---- Work ------------------------------------------------------- */}
+      <section className="section" aria-labelledby="work-h">
+        <div className="wrap">
+          <div className="rule-ticked" />
+          <div className="band-head">
+            <h2 id="work-h" className="t-head split split-on">
+              Work
+            </h2>
+            <Link href="/work/" className="link t-mono">
+              All projects
+            </Link>
+          </div>
+
+          <ul className="work-list">
+            {projects.map((p, i) => (
+              <Reveal as="li" key={p.slug} delay={i * 70}>
+                <Link href={`/work/${p.slug}/`} className="work-row">
+                  <span className="t-mono work-year">{p.year}</span>
+                  <span className="t-head work-title">{p.title}</span>
+                  <span className="work-tagline">{p.tagline}</span>
+                  <span className="t-mono work-status">{p.status}</span>
                 </Link>
               </Reveal>
             ))}
@@ -140,34 +169,6 @@ export default function Home() {
                   <span className="t-mono sheet-index">
                     {String(i + 1).padStart(2, "0")}
                   </span>
-                </Link>
-              </Reveal>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      {/* ---- Work ------------------------------------------------------- */}
-      <section className="section" aria-labelledby="work-h">
-        <div className="wrap">
-          <div className="rule-ticked" />
-          <div className="band-head">
-            <h2 id="work-h" className="t-head split split-on">
-              Work
-            </h2>
-            <Link href="/work/" className="link t-mono">
-              All projects
-            </Link>
-          </div>
-
-          <ul className="work-list">
-            {projects.map((p, i) => (
-              <Reveal as="li" key={p.slug} delay={i * 70}>
-                <Link href={`/work/${p.slug}/`} className="work-row">
-                  <span className="t-mono work-year">{p.year}</span>
-                  <span className="t-head work-title">{p.title}</span>
-                  <span className="work-tagline">{p.tagline}</span>
-                  <span className="t-mono work-status">{p.status}</span>
                 </Link>
               </Reveal>
             ))}

@@ -180,6 +180,15 @@ a {
   margin: 0;
 }
 
+/* A heading whose longest word cannot break. "PHOTOGRAPHS" sets 9.9x its own
+   font size wide, which overflows the measure at every width below about
+   1230px, and `overflow-x: clip` on the page then shears it off. Fitting the
+   word to the column is what a typesetter would do, so a long single-word
+   title is simply set a little smaller than a short one. */
+.t-display-long {
+  font-size: clamp(1.7rem, 8.8vw, 6.5rem);
+}
+
 .t-head {
   font-family: var(--font-display);
   font-weight: 700;
@@ -817,16 +826,55 @@ main {
   padding-bottom: 7.5rem;
 }
 
-@media (max-width: 34rem) {
+/* --------------------------------------------------------------------------
+   Small screens.
+
+   Two washed boxes floating in opposite corners read as debris rather than as
+   the margins of a sheet, and iOS Safari draws its address bar over the foot
+   of the page, straight across the index. So below this width both margins
+   move to the top and share one scrim that bleeds to the screen edges and
+   fades out at the bottom, leaving no rectangle to notice.
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 46rem) {
+  .nav::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: calc(6.5rem + env(safe-area-inset-top));
+    background: linear-gradient(
+      to bottom,
+      var(--ground) 0,
+      var(--ground) 64%,
+      color-mix(in srgb, var(--ground) 55%, transparent) 84%,
+      transparent 100%
+    );
+  }
+
+  /* The per-margin washes are what produced the hard edges. The scrim above
+     replaces both. */
+  .nav-imprint::before,
+  .nav-index::before {
+    display: none;
+  }
+
+  .nav-imprint {
+    top: calc(1.15rem + env(safe-area-inset-top));
+  }
+
   .nav-slug {
     display: none;
   }
 
-  /* Too little gutter for a stacked index; it lies along the foot instead. */
   .nav-index {
+    top: calc(3.45rem + env(safe-area-inset-top));
+    bottom: auto;
     left: clamp(1.25rem, 5vw, 4rem);
-    justify-content: flex-end;
+    right: clamp(1.25rem, 5vw, 4rem);
     align-items: center;
+    gap: 0.75rem;
   }
 
   .nav-index-col,
@@ -834,6 +882,11 @@ main {
     flex-direction: row;
     align-items: center;
     gap: 0.9rem;
+  }
+
+  .nav-index-col {
+    flex: 1;
+    justify-content: space-between;
   }
 
   .nav-item {
@@ -846,8 +899,46 @@ main {
     margin-top: 0;
   }
 
+  /* A 2px split is legible on the desktop index but smears a label set at
+     11px into mush. The current plate stays marked, just less hard. */
+  .nav-item[aria-current="page"] {
+    --ox: 1px;
+  }
+
+  /* The travel rule lies flat along the foot of the strip rather than
+     standing beside the index, which also gives the scrim a bottom edge to
+     resolve against. */
   .nav-registration {
-    min-height: 2.25rem;
+    position: fixed;
+    left: 0;
+    right: 0;
+    top: calc(6.1rem + env(safe-area-inset-top));
+    width: auto;
+    height: 1px;
+    min-height: 0;
+    align-self: auto;
+  }
+
+  .nav-registration::before,
+  .nav-registration::after {
+    width: 100%;
+    height: 2px;
+    transform-origin: left;
+    transform: scaleX(var(--scroll-p, 0));
+  }
+
+  .nav-registration::before {
+    transform: scaleX(calc(var(--scroll-p, 0) * 0.94));
+  }
+
+  /* The strip is at the top now, so the room the index needed at the foot
+     goes back to the page. */
+  main {
+    padding-top: 7.25rem;
+  }
+
+  .footer {
+    padding-bottom: 3rem;
   }
 }
 

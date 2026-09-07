@@ -93,8 +93,8 @@ export const projects: Project[] = [
     year: 2026,
     role: "Solo: design and build",
     status: "Live",
-    // TODO(eder): confirm the stack. The build output looked like Vite and it
-    // is served from Cloudflare Pages, but correct this if it's wrong.
+    // Confirmed from the live build: a single hashed bundle at
+    // /assets/index-<hash>.js, which is Vite's output, on Cloudflare Pages.
     stack: ["Vite", "Cloudflare Pages"],
     links: {
       live: "https://farkel-site.pages.dev/",
@@ -102,7 +102,7 @@ export const projects: Project[] = [
     },
     cover: {
       src: "/work/grim-lucius.webp",
-      alt: "The Grim Lucius homepage: a large serif wordmark over a dark illustration, with links to Spotify and the discography.",
+      alt: "The Grim Lucius homepage: the name set large in a white serif over a dark illustration of a figure in a leather jacket, with a red banner across the top and buttons for Spotify and the discography.",
       width: 1600,
       height: 1000,
     },
@@ -116,7 +116,7 @@ export const projects: Project[] = [
       {
         heading: "What I built",
         body: [
-          "A single dark editorial page built around the current release, with everything else reachable by anchor rather than by navigation.",
+          "A single dark editorial page built around the current release, with the discography, the videos and the follow links all one anchor away on the same page.",
         ],
         list: [
           "Discography as an accordion: five albums, each expanding to Apple Music and Spotify",

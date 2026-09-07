@@ -6,9 +6,9 @@ import { useEffect } from "react";
 import { ThemeToggle } from "./ThemeToggle";
 
 const links = [
+  { href: "/work/", label: "Work" },
   { href: "/art/", label: "Art" },
   { href: "/photos/", label: "Photos" },
-  { href: "/work/", label: "Work" },
   { href: "/#about", label: "About" },
 ];
 
