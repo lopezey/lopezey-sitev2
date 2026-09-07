@@ -845,6 +845,12 @@ a {
   transition: --ox 240ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+/* Grid children default to min-width:auto, which lets a long word push past
+   its track instead of being contained by it. */
+.work-row > * {
+  min-width: 0;
+}
+
 .work-row:hover,
 .work-row:focus-visible {
   --ox: 2.5px;
@@ -856,7 +862,12 @@ a {
   padding-top: 0.5rem;
 }
 
+/* Smaller than a standalone .t-head: this one shares a row with three other
+   columns, and a single long word ("GAMIFICATION") set at the full display
+   size is wider than its track and collides with the tagline. */
 .work-title {
+  font-size: clamp(1.5rem, 2.6vw, 2.125rem);
+  overflow-wrap: break-word;
   text-shadow:
     var(--ox) 0 0 var(--accent-r),
     calc(var(--ox) * -1) 0 0 var(--accent-b);
@@ -876,7 +887,7 @@ a {
 
 @media (min-width: 60rem) {
   .work-row {
-    grid-template-columns: 5rem minmax(0, 20rem) minmax(0, 1fr) 8rem;
+    grid-template-columns: 5rem minmax(0, 24rem) minmax(0, 1fr) 8rem;
     align-items: baseline;
   }
 
@@ -1433,4 +1444,15 @@ a {
   width: auto;
   max-width: min(100%, 22rem);
   margin-inline: auto;
+}
+
+/* The longest project title is three words of expanded uppercase; keep it
+   from overflowing its card or the page heading. */
+.proj-title,
+.proj-h1 {
+  overflow-wrap: break-word;
+}
+
+.proj-h1 {
+  font-size: clamp(2.25rem, 8vw, 5rem);
 }
