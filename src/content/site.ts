@@ -14,7 +14,7 @@ export const site = {
    */
   role: "Software engineer, games and web",
   description:
-    "Eder builds games in Godot and web apps in TypeScript. Cribbage! is on Steam; the drawings and photographs are here too.",
+    "I’m Eder, a software engineer making games and web apps. Explore my projects, drawings, and photography.",
 
   /** The stack, set small above the headline. */
   eyebrow: "Godot · TypeScript · Next.js",
@@ -66,5 +66,5 @@ export const site = {
     github: "https://github.com/lopezey",
     itch: "https://citradox.itch.io/",
   },
-  url: "https://lopezey.com",
+  url: "https://website-eg3.pages.dev",
 } as const;
