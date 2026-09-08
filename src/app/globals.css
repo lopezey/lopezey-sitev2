@@ -22,7 +22,7 @@
   --rule-strong: rgba(20, 19, 23, 0.32);
 
   /* The two channels. These are the whole identity. */
-  --accent-r: #e01b24;
+  --accent-r: #d51a23;
   --accent-b: #1b4fe0;
   --cyan: #28c8e8;
 
@@ -524,6 +524,26 @@ a {
   .link::after {
     transition: none;
   }
+
+  .plate:hover figcaption,
+  .plate:focus-within figcaption,
+  .teaser-plate:hover,
+  .teaser-plate:focus-visible,
+  .teaser-strip:focus-visible .teaser-plate,
+  .sheet-cell:hover,
+  .sheet-cell:focus-visible,
+  .plate-caption,
+  .sheet-index {
+    --ox: 0px !important;
+    text-shadow: none !important;
+  }
+
+  /* The view-driven heading gesture is motion. The scroll hairline is not —
+     it reports the visitor's own scrolling, the way a scrollbar does, so it
+     is deliberately left running here. */
+  .band-head .split-on {
+    animation: none !important;
+  }
 }
 
 /* ==========================================================================
@@ -811,6 +831,103 @@ a {
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .nav-registration::after {
     mix-blend-mode: screen;
+  }
+}
+
+/* Where the browser can drive the hairline from the scroll position itself,
+   let it: the same travel, computed off the main thread, with no scroll
+   listener and no style recalc per frame. Nav.tsx keeps its listener for
+   engines without scroll timelines and stands down where this applies. */
+@supports (animation-timeline: scroll()) {
+  /* Longhands throughout, not the `animation` shorthand: the shorthand resets
+     animation-duration to 0s, and a scroll-driven animation needs the initial
+     `auto` for its duration to mean "the length of the timeline". With 0s it
+     sits at its start frame forever. */
+  .nav-registration::before,
+  .nav-registration::after {
+    transform: scaleY(0);
+    animation-name: registration-travel;
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+    animation-timeline: scroll(root block);
+  }
+
+  /* Blue trails the red by a hair — the motif, made kinetic. */
+  .nav-registration::before {
+    animation-name: registration-travel-trailing;
+  }
+
+  @keyframes registration-travel {
+    to {
+      transform: scaleY(1);
+    }
+  }
+
+  @keyframes registration-travel-trailing {
+    to {
+      transform: scaleY(0.94);
+    }
+  }
+
+  /* The strip lies flat at the top on small screens, so the same travel runs
+     along X. Distinct keyframe names rather than a redefinition: redefining a
+     @keyframes inside a media query is resolved globally by source order in
+     some engines, which would break the desktop rule. */
+  @media (max-width: 46rem) {
+    .nav-registration::before,
+    .nav-registration::after {
+      transform: scaleX(0);
+      animation-name: registration-travel-x;
+    }
+
+    .nav-registration::before {
+      animation-name: registration-travel-x-trailing;
+    }
+  }
+
+  @keyframes registration-travel-x {
+    to {
+      transform: scaleX(1);
+    }
+  }
+
+  @keyframes registration-travel-x-trailing {
+    to {
+      transform: scaleX(0.94);
+    }
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Section headings arrive out of register.
+
+   The press finding its registration: a heading enters the viewport with the
+   channels a couple of pixels apart and pulls into the resting 0.055em split
+   as it settles. Scrubbed by the scroll, not by a timer, so it reverses when
+   you scroll back up. Capped small — a wide split reads as a rendering fault
+   rather than a print reference.
+   -------------------------------------------------------------------------- */
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* Longhands, for the same reason as the hairline above. */
+    .band-head .split-on {
+      animation-name: heading-register;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: view(block);
+      /* Settle by the time the heading is comfortably on screen, and hold. */
+      animation-range: entry 15% cover 38%;
+    }
+
+    @keyframes heading-register {
+      from {
+        --ox: 0.19em;
+      }
+      to {
+        --ox: 0.055em;
+      }
+    }
   }
 }
 
@@ -1369,7 +1486,10 @@ main {
   transition: --ox 240ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.plate:hover figcaption {
+/* The split is the whole feedback language, so it cannot be hover-only. The
+   button inside takes the focus, so the caption answers to :focus-within. */
+.plate:hover figcaption,
+.plate:focus-within figcaption {
   --ox: 2px;
   color: var(--ink);
 }
@@ -1703,7 +1823,14 @@ main {
   border: 1px solid var(--rule);
 }
 
+/* The image fills the 3:2 window itself, now that next/image's `fill` (which
+   supplied this positioning) is gone from the sheet. */
 .sheet-frame img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
   transition: transform 620ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 

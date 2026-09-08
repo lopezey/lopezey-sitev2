@@ -1,5 +1,4 @@
-import Image from "next/image";
-import type { Piece } from "@/lib/wall";
+import { srcSetFor, type Piece } from "@/lib/wall";
 
 type Props<T extends Piece> = {
   piece: T;
@@ -16,6 +15,11 @@ type Props<T extends Piece> = {
  * The button wrapper makes the plate keyboard-reachable; the alt text is on
  * the image, and the button is labeled from it so a screen reader gets the
  * description rather than "button".
+ *
+ * A plain <img> rather than next/image: under `output: "export"` with
+ * `images.unoptimized`, next/image emits no srcSet and deletes any that is
+ * passed to it, so `sizes` there is decoration. The widths come from
+ * scripts/variants.mjs instead, and this is what lets the browser pick one.
  */
 export function Plate<T extends Piece>({
   piece,
@@ -32,13 +36,15 @@ export function Plate<T extends Piece>({
         onClick={() => onOpen(index)}
         aria-label={`View larger: ${piece.alt}`}
       >
-        <Image
+        <img
           src={piece.src}
+          srcSet={srcSetFor(piece)}
           alt={piece.alt}
           width={piece.width}
           height={piece.height}
           sizes="(max-width: 48rem) 92vw, (max-width: 80rem) 60vw, 50vw"
           loading={eager ? "eager" : "lazy"}
+          decoding="async"
         />
       </button>
       <figcaption className="t-mono plate-caption">{caption}</figcaption>

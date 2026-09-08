@@ -7,9 +7,11 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
+    "check:site": "node scripts/check-site.mjs",
     "format": "prettier --write .",
     "art": "node scripts/add-art.mjs",
-    "photo": "node scripts/add-photo.mjs"
+    "photo": "node scripts/add-photo.mjs",
+    "variants": "node scripts/rebuild-variants.mjs"
   },
   "dependencies": {
     "next": "16.3.4",

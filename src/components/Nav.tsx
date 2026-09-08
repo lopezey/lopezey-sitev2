@@ -26,7 +26,18 @@ function isCurrent(pathname: string, href: string) {
 export function Nav() {
   const pathname = usePathname();
   // The travel that drives the registration hairline beside the index.
+  //
+  // Only where the engine has no scroll timeline. Everywhere else the same
+  // hairline is driven from CSS off the main thread, and this listener would
+  // be a style recalc per frame for nothing. Firefox still needs it.
   useEffect(() => {
+    if (
+      typeof CSS !== "undefined" &&
+      CSS.supports?.("animation-timeline: scroll()")
+    ) {
+      return;
+    }
+
     const el = document.documentElement;
     const onScroll = () => {
       const max = el.scrollHeight - el.clientHeight;

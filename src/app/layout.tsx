@@ -46,7 +46,16 @@ export const metadata: Metadata = {
     description: site.description,
     url: site.url,
   },
-  alternates: { canonical: "/" },
+  // Twitter falls back to the OpenGraph image but not to the card type, so
+  // without this a shared link renders as a small-thumbnail card.
+  twitter: {
+    card: "summary_large_image",
+    title: `${site.name} · ${site.role}`,
+    description: site.description,
+  },
+  // No `alternates` here on purpose. A canonical set on the layout is
+  // inherited by every page that forgets its own, which silently labels them
+  // all as "/". Each page declares its own instead.
 };
 
 /**
@@ -81,6 +90,9 @@ export default function RootLayout({
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <noscript>
+          <style>{`.reveal, .reveal-img { opacity: 1 !important; transform: none !important; text-shadow: none !important; }`}</style>
+        </noscript>
       </head>
       <body>
         <a className="skip t-mono" href="#main">

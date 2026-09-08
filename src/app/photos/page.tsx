@@ -1,12 +1,12 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 import { PhotoWall } from "@/components/PhotoWall";
 import { photos, photoYear } from "@/content/photos";
 
-export const metadata: Metadata = {
-  title: "Photographs",
-  description: "Photographs by Eder. Shot on a Canon EOS Rebel T3.",
-  alternates: { canonical: "/photos/" },
-};
+export const metadata = pageMetadata(
+  "Photographs",
+  "Photographs by Eder. Shot on a Canon EOS Rebel T3.",
+  "/photos/",
+);
 
 export default function PhotosPage() {
   const years = [...new Set(photos.map(photoYear))].sort((a, b) => a - b);
@@ -20,7 +20,9 @@ export default function PhotosPage() {
           <p className="t-mono art-eyebrow">
             {photos.length} photographs · {span}
           </p>
-          <h1 className="t-display t-display-long split split-on">Photographs</h1>
+          <h1 className="t-display t-display-long split split-on">
+            Photographs
+          </h1>
           <p className="t-prose-lg art-blurb">
             Daylight and after dark, all of it close to home. Shot on a Canon
             EOS Rebel T3 and left more or less as the camera saw it.

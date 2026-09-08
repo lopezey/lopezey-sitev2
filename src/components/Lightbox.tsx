@@ -1,8 +1,7 @@
 "use client";
 
-import Image from "next/image";
 import { useCallback, useEffect, useRef } from "react";
-import type { Piece } from "@/lib/wall";
+import { srcSetFor, type Piece } from "@/lib/wall";
 
 type Props<T extends Piece> = {
   /** The filtered list, so arrow keys walk what the visitor is actually seeing. */
@@ -126,13 +125,17 @@ export function Lightbox<T extends Piece>({
       </div>
 
       <figure className="lb-figure">
-        <Image
+        {/* Plain <img> for the same reason as Plate: srcSet is the only thing
+            standing between a phone and a 2400px photograph. */}
+        <img
           src={piece.src}
+          srcSet={srcSetFor(piece)}
           alt={piece.alt}
           width={piece.width}
           height={piece.height}
           sizes="90vw"
           className="lb-img"
+          decoding="async"
         />
         <figcaption className="t-mono lb-caption">
           {caption(piece)}

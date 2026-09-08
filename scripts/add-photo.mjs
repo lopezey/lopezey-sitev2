@@ -23,6 +23,7 @@ import { readdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import process from "node:process";
 import sharp from "sharp";
+import { writeVariants } from "./variants.mjs";
 
 const MAX_EDGE = 2400;
 const QUALITY = 82;
@@ -178,6 +179,9 @@ async function processFile(source, explicitId) {
     .webp({ quality: QUALITY })
     .toFile(outPath);
 
+  // Narrower copies beside the original, so the wall can offer a real srcSet.
+  const variants = await writeVariants(outPath, info.width, QUALITY);
+
   const taken = (exif.taken ?? "").slice(0, 10).replace(/:/g, "-");
   const camera = [exif.make, exif.model]
     .filter(Boolean)
@@ -189,6 +193,7 @@ async function processFile(source, explicitId) {
     taken: /^\d{4}-\d{2}-\d{2}$/.test(taken) ? taken : "",
     width: info.width,
     height: info.height,
+    variants,
     sizeKb: Math.round(info.size / 1024),
     rotated: angle,
     shot: {
@@ -301,8 +306,9 @@ for (const file of files) {
   try {
     const r = await processFile(file, files.length === 1 ? explicitId : null);
     results.push(r);
+    const vars = r.variants.length ? `  +${r.variants.length} variants` : "";
     const rot = r.rotated ? `  rotated ${r.rotated}°` : "";
-    console.log(`  ✓ ${r.id}  ${r.width}×${r.height}  ${r.sizeKb} KB${rot}`);
+    console.log(`  ✓ ${r.id}  ${r.width}×${r.height}  ${r.sizeKb} KB${vars}${rot}`);
   } catch (error) {
     console.error(`  ✗ ${path.basename(file)}: ${error.message}`);
   }

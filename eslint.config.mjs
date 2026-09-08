@@ -16,6 +16,19 @@ const eslintConfig = defineConfig([
     ".agents/**",
     ".claude/**",
   ]),
+  // The gallery uses plain <img> on purpose. This site is `output: "export"`
+  // with `images.unoptimized`, under which next/image emits no srcSet and
+  // strips any that is handed to it — so the rule's advice is backwards here:
+  // <img> plus the widths from scripts/variants.mjs is the *lower*-bandwidth
+  // option, and the only one where `sizes` does anything at all.
+  {
+    files: [
+      "src/components/Plate.tsx",
+      "src/components/Lightbox.tsx",
+      "src/app/page.tsx",
+    ],
+    rules: { "@next/next/no-img-element": "off" },
+  },
 ]);
 
 export default eslintConfig;

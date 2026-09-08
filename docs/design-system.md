@@ -88,9 +88,32 @@ Easing is `cubic-bezier(.16, 1, .3, 1)` throughout. Durations: 200ms
 starts visible if `IntersectionObserver` is unavailable, so a failed observer
 can never leave the page blank.
 
+**Scroll-driven registration.** Where the engine supports scroll timelines
+(`@supports (animation-timeline: scroll())`), two gestures run off the main
+thread:
+
+- the nav hairline reports scroll travel from `scroll(root block)`, with the
+  blue channel scaled to 0.94 so it trails the red;
+- section headings in `.band-head` enter at `--ox: 0.19em` and pull into the
+  resting `0.055em` across `entry 15% cover 38%` on a `view(block)` timeline —
+  the press finding its registration, scrubbed by the scroll rather than timed.
+
+Both are written with animation **longhands**. The `animation` shorthand resets
+`animation-duration` to `0s`, and a scroll-driven animation needs the initial
+`auto` for its duration to mean "the length of the timeline"; with the
+shorthand it silently sits on its first frame. `Nav.tsx` keeps its scroll
+listener as the fallback and stands down when `CSS.supports` reports the
+timeline, so Firefox still gets the hairline and nobody pays for it twice.
+
+Hover and focus are treated as one state throughout — `.plate:focus-within`
+alongside `.plate:hover`, and so on. The split is the whole feedback language,
+so a keyboard must not get less of it than a mouse.
+
 Under `prefers-reduced-motion: reduce` every split collapses to `--ox: 0` with
-`text-shadow: none`, transforms are removed, and reveals become a plain
-opacity change.
+`text-shadow: none`, transforms are removed, reveals become a plain opacity
+change, and the heading gesture is switched off. The scroll hairline is
+deliberately left running: it reports the visitor's own scrolling, the way a
+scrollbar does, rather than moving on its own.
 
 ## Layout
 
@@ -148,3 +171,30 @@ load-bearing:
 The toggle renders **both** labels (`.when-light` / `.when-dark`) and lets CSS
 pick one. That keeps the control correct before hydration and leaves React
 nothing to mismatch on.
+
+## Images
+
+The site is `output: "export"` with `images.unoptimized`, under which
+next/image emits no `srcSet` and deletes any that is passed to it (see
+`get-img-props.js`). So every gallery image is a plain `<img>`, and the widths
+are generated at ingest time where sharp is already open.
+
+`scripts/variants.mjs` writes `name-640.webp` and friends beside each original
+for every ladder step narrower than it; `srcSetFor()` in `src/lib/wall.ts`
+builds the matching `srcSet`. Nothing about variants is recorded in the
+manifests — both sides derive the filename the same way, and the two ladders
+agreeing is the contract. `npm run variants` rebuilds them all.
+
+## Gallery URLs
+
+Filters and the open plate live in the query string: `?year=2025`,
+`?plate=red-glove`, in that order. Filters `replaceState` (choosing one is not
+a navigation); opening a plate `pushState`s, so Back closes it; paging inside
+the lightbox rewrites that one entry rather than stacking thirteen. A `plate`
+that its own filters would hide wins — the filters are dropped rather than
+serving a dead link.
+
+This is read from `location.search` in an effect, not with `useSearchParams`:
+that hook forces everything below the nearest Suspense boundary to be
+client-rendered, which would take all thirteen drawings out of the exported
+HTML. The wall is the page's content, so it stays prerendered.

@@ -1,4 +1,13 @@
+import type { Metadata } from "next";
 import Link from "next/link";
+
+// Without this the page inherits the site title and, previously, the root
+// canonical — a 404 announcing itself as the home page.
+export const metadata: Metadata = {
+  title: "Out of register",
+  description: "That page does not exist.",
+  robots: { index: false, follow: true },
+};
 
 export default function NotFound() {
   return (

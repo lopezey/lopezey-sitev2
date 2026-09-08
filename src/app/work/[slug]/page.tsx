@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Reveal } from "@/components/Reveal";
 import { adjacentProjects, getProject, projects } from "@/content/projects";
+import { pageMetadata } from "@/lib/metadata";
 
 /**
  * Static export cannot generate pages on demand, so the slug set is closed at
@@ -23,16 +24,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const project = getProject(slug);
   if (!project) return {};
 
-  return {
-    title: project.title,
-    description: project.tagline,
-    alternates: { canonical: `/work/${project.slug}/` },
-    openGraph: {
-      title: project.title,
-      description: project.tagline,
-      images: project.cover ? [{ url: project.cover.src }] : undefined,
-    },
-  };
+  return pageMetadata(project.title, project.tagline, `/work/${project.slug}/`);
 }
 
 export default async function ProjectPage({ params }: Props) {

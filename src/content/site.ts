@@ -66,5 +66,5 @@ export const site = {
     github: "https://github.com/lopezey",
     itch: "https://citradox.itch.io/",
   },
-  url: "https://website-eg3.pages.dev",
+  url: "https://lopezey.com",
 } as const;

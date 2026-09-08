@@ -1,12 +1,12 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 import { ArtWall } from "@/components/ArtWall";
 import { drawings } from "@/content/art";
 
-export const metadata: Metadata = {
-  title: "Drawings",
-  description: "Character work and digital painting by Eder.",
-  alternates: { canonical: "/art/" },
-};
+export const metadata = pageMetadata(
+  "Drawings",
+  "Character work and digital painting by Eder.",
+  "/art/",
+);
 
 export default function ArtPage() {
   return (

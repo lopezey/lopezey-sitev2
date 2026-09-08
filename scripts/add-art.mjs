@@ -17,6 +17,7 @@ import { readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import process from "node:process";
 import sharp from "sharp";
+import { writeVariants } from "./variants.mjs";
 
 const MAX_EDGE = 1800;
 const QUALITY = 82;
@@ -93,6 +94,14 @@ try {
   fail(`Could not process ${source}\n    ${error.message}`);
 }
 
+// Narrower copies beside the original, so the wall can offer a real srcSet.
+let variants = [];
+try {
+  variants = await writeVariants(outPath, info.width, QUALITY);
+} catch (error) {
+  fail(`Could not write responsive variants: ${error.message}`);
+}
+
 // --- manifest --------------------------------------------------------------
 
 const entry = `  {
@@ -140,6 +149,7 @@ const sizeKb = Math.round(info.size / 1024);
 
 console.log(`
   ✓ ${rel}  ${info.width}×${info.height}  ${sizeKb} KB
+  ✓ ${variants.length ? `variants at ${variants.join(", ")}px` : "no variants — already small"}
   ✓ ${action} "${id}" in src/content/art.ts
 
   Still to fill in, in src/content/art.ts:

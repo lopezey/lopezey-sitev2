@@ -1,4 +1,4 @@
-import Image from "next/image";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { Reveal } from "@/components/Reveal";
 import { caption, drawings } from "@/content/art";
@@ -6,11 +6,16 @@ import { photos } from "@/content/photos";
 import { projects } from "@/content/projects";
 import { site } from "@/content/site";
 import { formatDate } from "@/lib/date";
+import { srcSetFor } from "@/lib/wall";
 
 /** A short, deliberately uneven pull from the gallery for the teaser strip. */
 const teaser = ["red-glove", "offset", "hillside", "witch-cat"]
   .map((id) => drawings.find((d) => d.id === id))
   .filter((d): d is NonNullable<typeof d> => Boolean(d));
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
 
 export default function Home() {
   return (
@@ -37,7 +42,7 @@ export default function Home() {
           <Reveal delay={420}>
             <div className="hero-actions">
               <Link href="/work/" className="btn btn-solid t-mono">
-                Work
+                View my work
               </Link>
               <Link href="/art/" className="btn t-mono">
                 Drawings
@@ -118,16 +123,26 @@ export default function Home() {
             </Link>
           </div>
 
-          <ul className="teaser-strip">
+          {/* A scroll container of its own: keyboard users need to be able to
+              focus it and use the arrow keys, which only Chrome grants for
+              free. */}
+          <ul
+            className="teaser-strip"
+            tabIndex={0}
+            aria-label="Selected drawings"
+          >
             {teaser.map((d, i) => (
               <Reveal as="li" key={d.id} variant="image" delay={i * 90}>
-                <Link href="/art/" className="teaser-plate">
-                  <Image
+                <Link href={`/art/?plate=${d.id}`} className="teaser-plate">
+                  <img
                     src={d.src}
+                    srcSet={srcSetFor(d)}
                     alt={d.alt}
                     width={d.width}
                     height={d.height}
                     sizes="(max-width: 700px) 72vw, 24vw"
+                    loading="lazy"
+                    decoding="async"
                   />
                   <span className="t-mono plate-caption">{caption(d)}</span>
                 </Link>
@@ -156,17 +171,28 @@ export default function Home() {
           <ul className="sheet">
             {photos.map((p, i) => (
               <Reveal as="li" key={p.id} variant="image" delay={i * 55}>
-                <Link href="/photos/" className="sheet-cell">
+                {/* The frame number is the proof-sheet idiom and stays visible,
+                    but it is a terrible name for a link. The photograph's own
+                    description is the accessible name instead. */}
+                <Link
+                  href={`/photos/?plate=${p.id}`}
+                  className="sheet-cell"
+                  aria-label={`Frame ${String(i + 1).padStart(2, "0")}: ${p.alt}`}
+                >
                   <span className="sheet-frame">
-                    <Image
+                    {/* The frame is a fixed 3:2 window; the image fills it
+                        from CSS rather than through next/image's fill, which
+                        buys nothing once optimization is off. */}
+                    <img
                       src={p.src}
-                      alt={p.alt}
-                      fill
+                      srcSet={srcSetFor(p)}
+                      alt=""
                       sizes="(max-width: 48rem) 45vw, 18vw"
-                      style={{ objectFit: "cover" }}
+                      loading="lazy"
+                      decoding="async"
                     />
                   </span>
-                  <span className="t-mono sheet-index">
+                  <span className="t-mono sheet-index" aria-hidden="true">
                     {String(i + 1).padStart(2, "0")}
                   </span>
                 </Link>

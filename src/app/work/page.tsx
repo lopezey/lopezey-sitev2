@@ -1,14 +1,14 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 import Image from "next/image";
 import Link from "next/link";
 import { Reveal } from "@/components/Reveal";
 import { projects } from "@/content/projects";
 
-export const metadata: Metadata = {
-  title: "Work",
-  description: "Games and sites I've built: Cribbage!, Folly, Grim Lucius.",
-  alternates: { canonical: "/work/" },
-};
+export const metadata = pageMetadata(
+  "Work",
+  "Games and sites I've built: Cribbage!, Folly, Grim Lucius.",
+  "/work/",
+);
 
 export default function WorkIndex() {
   return (
@@ -39,7 +39,7 @@ export default function WorkIndex() {
                     <div
                       className={`proj-cover${
                         p.cover.width < p.cover.height
-                          ? " proj-cover-portrait"
+                          ? "proj-cover-portrait"
                           : ""
                       }`}
                     >
@@ -54,7 +54,10 @@ export default function WorkIndex() {
                     </div>
                   ) : (
                     /* No screenshot yet — set the name instead of faking one. */
-                    <div className="proj-cover proj-cover-type" aria-hidden="true">
+                    <div
+                      className="proj-cover proj-cover-type"
+                      aria-hidden="true"
+                    >
                       <span className="t-head split split-on">{p.title}</span>
                     </div>
                   )}
