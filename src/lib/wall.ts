@@ -38,7 +38,7 @@ export type FilterAxis<T extends Piece> = {
  * in the manifests: `/art/foo.webp` has `/art/foo-640.webp` beside it for
  * every ladder step narrower than the original.
  */
-export const WIDTH_LADDER = [640, 1000, 1400, 2000];
+export const WIDTH_LADDER = [400, 640, 800, 1000, 1400, 2000];
 
 /** `foo.webp` at 640 → `foo-640.webp`. The one naming rule, in one place. */
 export function variantSrc(src: string, width: number) {

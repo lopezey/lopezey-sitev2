@@ -28,7 +28,7 @@ directions.
 | `--muted` | `#5f5d66` | `#9b98a3` |
 | `--rule` | ink @ 14% | ink @ 18% |
 | `--rule-strong` | ink @ 32% | ink @ 38% |
-| `--accent-r` | `#e01b24` | `#ff3b45` |
+| `--accent-r` | `#d51a23` | `#ff3b45` |
 | `--accent-b` | `#1b4fe0` | `#4d7dff` |
 | `--cyan` | `#28c8e8` | `#28c8e8` |
 

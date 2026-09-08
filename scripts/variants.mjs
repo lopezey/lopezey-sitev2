@@ -14,7 +14,7 @@ import { readdir, unlink } from "node:fs/promises";
 import path from "node:path";
 import sharp from "sharp";
 
-export const WIDTH_LADDER = [640, 1000, 1400, 2000];
+export const WIDTH_LADDER = [400, 640, 800, 1000, 1400, 2000];
 
 /** Matches `name-640.webp` so a variant is never mistaken for an original. */
 export const VARIANT_RE = /-(\d+)\.webp$/;
