@@ -86,6 +86,58 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: "shapes",
+    title: "Shapes",
+    tagline:
+      "A twin-stick roguelike where you are a polygon and the number of sides you have is the whole character sheet. Solo, or two people in one run over a relay I wrote.",
+    year: 2026,
+    role: "Solo",
+    status: "In progress",
+    stack: ["Godot", "GDScript", "Cloudflare Workers", "TypeScript"],
+    links: {},
+    cover: {
+      src: "/work/shapes.webp",
+      alt: "Shapes in play: a white triangle and a hexagon outlined on a dim blue arena floor, with the player's sides, armour, damage and speed listed in the top left and a minimap top right.",
+      width: 1152,
+      height: 648,
+    },
+    body: [
+      {
+        heading: "The idea",
+        body: [
+          "You play a polygon, and the side count is the character sheet. A triangle is fast, fragile, and hits for very little. A decagon has more than three times the health and damage, moves slower, and is a much larger target. Every combat stat in the game is derived from that one number, so growing a side is the main reward in a run and it is never free.",
+          "Armour follows the same rule instead of being a flat number. A tier of armour is a number of layers, and each layer absorbs one hit per side, so the same green armour is six hits on a triangle and twenty on a decagon. Growing sides makes everything you are already carrying worth more.",
+        ],
+      },
+      {
+        heading: "A run",
+        body: [
+          "Three floors, each one a grid of arenas joined by corridors and generated fresh. The layout is built by a random walk across grid neighbours, so the walk is its own spanning tree and every arena is reachable by construction rather than by a check afterwards.",
+        ],
+        list: [
+          "Five rooms before the boss, drawn from combat, treasure, shop and challenge",
+          "One weapon, one ability, one set of armour, with no backpack: picking something up swaps it and drops the old one at your feet",
+          "Passive items stack, and proc chances stack hyperbolically, so no number of copies ever reaches certainty",
+          "Elite prefixes bolted onto ordinary enemies, armoured through to splitting, always visibly marked",
+          "Three biomes told apart by the colour and reach of their light rather than by their floor tiles",
+        ],
+      },
+      {
+        heading: "Two people in one run",
+        body: [
+          "Co-op runs over a WebSocket relay I wrote as a Cloudflare Worker. Each room is a Durable Object holding a handful of sockets and forwarding frames between them without understanding any of them, which costs nothing to keep alive and leaves every rule in the game where it is already tested.",
+          "The host simulates the world and guests simulate only their own body. That is the least code that could work, since everything already written assumed one machine owned the floor. It costs a guest one round trip of lag, and the alternative was rewriting every system to stop caring who owns it.",
+        ],
+      },
+      {
+        heading: "Where it stands",
+        body: [
+          "This is what I am working on now, and nothing is public yet. The parts that are pure arithmetic run headless under unit tests: stat derivation, armour layers, the item table, and the floor layout. That last one is there because whether you can actually reach every arena is the kind of bug that is miserable to find by playing.",
+        ],
+      },
+    ],
+  },
+  {
     slug: "grim-lucius",
     title: "Grim Lucius",
     tagline:

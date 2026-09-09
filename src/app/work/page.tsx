@@ -6,7 +6,7 @@ import { projects } from "@/content/projects";
 
 export const metadata = pageMetadata(
   "Work",
-  "Games and sites I've built: Cribbage!, Folly, Grim Lucius.",
+  "Games and sites I've built: Cribbage!, Shapes, Grim Lucius.",
   "/work/",
 );
 

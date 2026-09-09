@@ -23,11 +23,11 @@ export const site = {
   headline: ["Games, and", "everything", "around them"],
 
   intro:
-    "One game on Steam, one prototype in a browser, both built solo in Godot. Web work in TypeScript and Next.js, including a frontend I owned for a team of three. Drawings and photographs further down. Those are mine alone too.",
+    "One game on Steam, a roguelike in progress, and a prototype in a browser, all built solo in Godot. Web work in TypeScript and Next.js, including a frontend I owned for a team of three. Drawings and photographs further down. Those are mine alone too.",
 
   about: [
-    "I'm Eder, and I build games and the web software around them, mostly on my own. The one that has shipped is Cribbage!, a four-player online card game with AI opponents that I built in Godot and released on Steam under Citradox, which is a studio of one.",
-    "Away from games I work in TypeScript and Next.js. Grim Lucius is an artist site that I designed and built by myself. On PetChart and a classroom gamification app I owned the frontend for a team of three, which mostly meant deciding what belonged on a screen and what did not. Folly is a real-time strategy prototype, and it is still a prototype.",
+    "I'm Eder, and I build games and the web software around them, mostly on my own. The one that has shipped is Cribbage!, a four-player online card game with AI opponents that I built in Godot and released on Steam under Citradox, which is a studio of one. What I am building now is Shapes, a roguelike where the number of sides you have decides every stat you have, and where two people can be in the same run. Folly, before it, was a real-time strategy prototype that stayed one.",
+    "Away from games I work in TypeScript and Next.js. Grim Lucius is an artist site that I designed and built by myself. On PetChart and a classroom gamification app I owned the frontend for a team of three, which mostly meant deciding what belonged on a screen and what did not.",
     "I also draw and take photographs. The drawings are mostly characters, in digital painting and line work, and the photographs are taken close to home. Nobody is waiting on either of them, which is the reason I keep making them.",
     "When I am not at a screen I am at the gym, on a climbing wall, or out fishing.",
   ],
@@ -37,7 +37,7 @@ export const site = {
    * block visibly admits how current it is.
    */
   now: {
-    updated: "2026-09-06",
+    updated: "2026-09-08",
     items: [
       {
         label: "Released",
@@ -46,10 +46,10 @@ export const site = {
         href: "/work/cribbage/",
       },
       {
-        label: "Prototype",
-        title: "Folly",
-        note: "Real-time strategy, playable in the browser.",
-        href: "/work/folly/",
+        label: "Building",
+        title: "Shapes",
+        note: "A roguelike where your side count is your character sheet.",
+        href: "/work/shapes/",
       },
       {
         label: "Lately",
