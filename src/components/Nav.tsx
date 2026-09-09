@@ -27,27 +27,34 @@ export function Nav() {
   const pathname = usePathname();
   // The travel that drives the registration hairline beside the index.
   //
-  // Only where the engine has no scroll timeline. Everywhere else the same
-  // hairline is driven from CSS off the main thread, and this listener would
-  // be a style recalc per frame for nothing. Firefox still needs it.
+  // This runs in every engine. The CSS scroll-timeline version it replaced was
+  // free, but its progress is measured against a scrollport that iOS Safari
+  // resizes mid-gesture as the address bar collapses, and the hairline snapped
+  // back to zero every time that happened. Measuring here instead means a
+  // resize is just the next frame's number. See globals.css.
   useEffect(() => {
-    if (
-      typeof CSS !== "undefined" &&
-      CSS.supports?.("animation-timeline: scroll()")
-    ) {
-      return;
-    }
-
     const el = document.documentElement;
-    const onScroll = () => {
+    let frame = 0;
+
+    const measure = () => {
+      frame = 0;
       const max = el.scrollHeight - el.clientHeight;
-      const p = max > 0 ? Math.min(1, el.scrollTop / max) : 0;
+      const p = max > 0 ? Math.min(1, Math.max(0, el.scrollTop / max)) : 0;
       el.style.setProperty("--scroll-p", String(p));
     };
-    onScroll();
+
+    // Coalesced to one write per frame: iOS fires scroll well above 60Hz
+    // during a flick, and every one of those would otherwise be a style
+    // recalc.
+    const onScroll = () => {
+      if (frame === 0) frame = requestAnimationFrame(measure);
+    };
+
+    measure();
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
     return () => {
+      if (frame !== 0) cancelAnimationFrame(frame);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
     };

@@ -834,69 +834,20 @@ a {
   }
 }
 
-/* Where the browser can drive the hairline from the scroll position itself,
-   let it: the same travel, computed off the main thread, with no scroll
-   listener and no style recalc per frame. Nav.tsx keeps its listener for
-   engines without scroll timelines and stands down where this applies. */
-@supports (animation-timeline: scroll()) {
-  /* Longhands throughout, not the `animation` shorthand: the shorthand resets
-     animation-duration to 0s, and a scroll-driven animation needs the initial
-     `auto` for its duration to mean "the length of the timeline". With 0s it
-     sits at its start frame forever. */
-  .nav-registration::before,
-  .nav-registration::after {
-    transform: scaleY(0);
-    animation-name: registration-travel;
-    animation-timing-function: linear;
-    animation-fill-mode: both;
-    animation-timeline: scroll(root block);
-  }
+/* This hairline used to be driven by `animation-timeline: scroll(root)` where
+   the engine supported it, with Nav.tsx standing down. That is off the main
+   thread and costs nothing, but the timeline's progress is scrollTop over
+   (scrollHeight - clientHeight), and on iOS Safari clientHeight changes
+   mid-gesture as the address bar collapses. The timeline goes briefly inactive
+   while that layout resolves, Safari paints the animation at its start frame,
+   and the bar visibly sweeps back from zero to where it should be, repeatedly,
+   the whole way down the page.
 
-  /* Blue trails the red by a hair — the motif, made kinetic. */
-  .nav-registration::before {
-    animation-name: registration-travel-trailing;
-  }
-
-  @keyframes registration-travel {
-    to {
-      transform: scaleY(1);
-    }
-  }
-
-  @keyframes registration-travel-trailing {
-    to {
-      transform: scaleY(0.94);
-    }
-  }
-
-  /* The strip lies flat at the top on small screens, so the same travel runs
-     along X. Distinct keyframe names rather than a redefinition: redefining a
-     @keyframes inside a media query is resolved globally by source order in
-     some engines, which would break the desktop rule. */
-  @media (max-width: 46rem) {
-    .nav-registration::before,
-    .nav-registration::after {
-      transform: scaleX(0);
-      animation-name: registration-travel-x;
-    }
-
-    .nav-registration::before {
-      animation-name: registration-travel-x-trailing;
-    }
-  }
-
-  @keyframes registration-travel-x {
-    to {
-      transform: scaleX(1);
-    }
-  }
-
-  @keyframes registration-travel-x-trailing {
-    to {
-      transform: scaleX(0.94);
-    }
-  }
-}
+   So the scroll listener in Nav.tsx now drives it everywhere. It reads the
+   scrollport fresh on every event, so a viewport that changes size under it is
+   simply the next frame's number rather than a reset. It is one rAF-coalesced
+   custom property write feeding two composited transforms, which is a fair
+   price for the same behaviour in every engine. */
 
 /* --------------------------------------------------------------------------
    Section headings arrive out of register.

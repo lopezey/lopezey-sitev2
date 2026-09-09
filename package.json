@@ -11,6 +11,7 @@
     "format": "prettier --write .",
     "art": "node scripts/add-art.mjs",
     "photo": "node scripts/add-photo.mjs",
+    "icons": "node scripts/make-icons.mjs",
     "variants": "node scripts/rebuild-variants.mjs"
   },
   "dependencies": {
