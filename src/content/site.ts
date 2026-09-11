@@ -60,7 +60,7 @@ export const site = {
     ],
   },
 
-  email: "hernandezeder2003@gmail.com",
+  email: "hello@lopezey.com",
   links: {
     citradox: "https://citradox.com/",
     github: "https://github.com/lopezey",
