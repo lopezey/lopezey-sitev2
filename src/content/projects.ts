@@ -53,10 +53,10 @@ export const projects: Project[] = [
     },
     body: [
       {
-        heading: "The problem",
+        heading: "Why Cribbage is weird",
         body: [
-          "Cribbage has an awkward shape for a digital card game. There is a shared crib both sides contribute to before anyone knows whose it is, a play phase where the running count matters, and a counting phase where the same cards are scored again under different rules. Each phase has its own legal moves and its own idea of whose turn it is.",
-          "Doing that online, for up to four people at once, means every client has to agree on all of it continuously, while players are dragging cards around.",
+          "Cribbage has an awkward shape for a digital card game. There is a shared crib everyone contributes to before the hand begins, a pegging phase where the running count matters, and then a scoring phase where the same cards mean something different again.",
+    "Putting that online made the rules only half the problem. Up to four players have to agree on which phase the game is in, whose turn it is, what each player is allowed to see, and what happens when somebody drags a card somewhere it should not go."
         ],
       },
       {
@@ -71,16 +71,9 @@ export const projects: Project[] = [
         ],
       },
       {
-        heading: "A bug that was not where I thought it was",
-        body: [
-          "Hands were scoring wrong, so I read the scoring code, and I kept reading it because I was certain that was where the problem had to be. It was not there. Once I accepted that, the real cause turned out to be somewhere else entirely and the fix was small.",
-          "What went wrong was not really about cribbage. I decided where the bug lived before I had any evidence, and then spent several days confirming that decision instead of testing it. Since I was only ever looking in one place, the information that would have corrected me was never going to turn up.",
-        ],
-      },
-      {
         heading: "Where it stands",
         body: [
-          "It is released, which changes where the interesting problems come from. They now come from watching how people actually play it, rather than from imagining how they might.",
+          "Cribbage! is out on Steam and, for once, I can call one of my games finished. I still come back when something needs fixing, but most of my time has moved on to whatever I am making next.",
         ],
       },
     ],
@@ -89,7 +82,7 @@ export const projects: Project[] = [
     slug: "shapes",
     title: "Shapes",
     tagline:
-      "A twin-stick roguelike where you are a polygon and the number of sides you have is the whole character sheet. Solo, or two people in one run over a relay I wrote.",
+      "A twin-stick roguelike where you are a polygon and the number of sides you have is your health. Solo, or two people in one run over a relay I wrote.",
     year: 2026,
     role: "Solo",
     status: "In progress",
@@ -106,33 +99,32 @@ export const projects: Project[] = [
         heading: "The idea",
         body: [
           "You play a polygon, and the side count is the character sheet. A triangle is fast, fragile, and hits for very little. A decagon has more than three times the health and damage, moves slower, and is a much larger target. Every combat stat in the game is derived from that one number, so growing a side is the main reward in a run and it is never free.",
-          "Armour follows the same rule instead of being a flat number. A tier of armour is a number of layers, and each layer absorbs one hit per side, so the same green armour is six hits on a triangle and twenty on a decagon. Growing sides makes everything you are already carrying worth more.",
         ],
       },
       {
         heading: "A run",
         body: [
-          "Three floors, each one a grid of arenas joined by corridors and generated fresh. The layout is built by a random walk across grid neighbours, so the walk is its own spanning tree and every arena is reachable by construction rather than by a check afterwards.",
+          "Ten stages, each one a grid of arenas joined by corridors and generated fresh. The layout is built by a random walk across grid neighbours, so the walk is its own spanning tree and every arena is reachable by construction rather than by a check afterwards.",
         ],
         list: [
           "Five rooms before the boss, drawn from combat, treasure, shop and challenge",
           "One weapon, one ability, one set of armour, with no backpack: picking something up swaps it and drops the old one at your feet",
           "Passive items stack, and proc chances stack hyperbolically, so no number of copies ever reaches certainty",
           "Elite prefixes bolted onto ordinary enemies, armoured through to splitting, always visibly marked",
-          "Three biomes told apart by the colour and reach of their light rather than by their floor tiles",
+          "Ten biomes told apart by the colour and reach of their light rather than by their floor tiles",
         ],
       },
       {
         heading: "Two people in one run",
         body: [
-          "Co-op runs over a WebSocket relay I wrote as a Cloudflare Worker. Each room is a Durable Object holding a handful of sockets and forwarding frames between them without understanding any of them, which costs nothing to keep alive and leaves every rule in the game where it is already tested.",
-          "The host simulates the world and guests simulate only their own body. That is the least code that could work, since everything already written assumed one machine owned the floor. It costs a guest one round trip of lag, and the alternative was rewriting every system to stop caring who owns it.",
+          "Co-op can run through Steam or through a WebSocket relay I wrote for Cloudflare Workers. Both feed into the same multiplayer layer, so the game does not need a separate set of rules depending on how the two players connected.",
+    "The host owns the world: enemies, damage, rooms and floor progression all come from there, while each player owns their own movement. Joining late, changing floors, losing a connection and leaving a run all turned out to matter just as much as getting two polygons to move around on the same screen."
         ],
       },
       {
         heading: "Where it stands",
         body: [
-          "This is what I am working on now, and nothing is public yet. The parts that are pure arithmetic run headless under unit tests: stat derivation, armour layers, the item table, and the floor layout. That last one is there because whether you can actually reach every arena is the kind of bug that is miserable to find by playing.",
+          "This is what I am working on now, and nothing is public yet. The parts that are pure arithmetic run headless under unit tests: stat derivation, armour layers, the item table, and the floor layout.",
         ],
       },
     ],
@@ -141,7 +133,7 @@ export const projects: Project[] = [
     slug: "grim-lucius",
     title: "Grim Lucius",
     tagline:
-      "An artist site for a musician with five albums out, where the discography, the videos and every release are one click away from Spotify or Apple Music.",
+      "A website I designed and built for musician Grim Lucius, bringing his music, videos and releases together in one place.",
     year: 2026,
     role: "Solo: design and build",
     status: "Live",
@@ -160,9 +152,9 @@ export const projects: Project[] = [
     },
     body: [
       {
-        heading: "The problem",
+        heading: "The site",
         body: [
-          "A site for a musician with five albums really has one job, which is to move someone from landing on the page to pressing play somewhere else without making them hunt for it. Every extra click between the homepage and a streaming service is another chance for that person to leave.",
+          "I designed and built this site for Grim Lucius around his music and artwork. The goal was to keep everything in one place without putting much between someone finding an album and actually listening to it.",
         ],
       },
       {
@@ -180,7 +172,7 @@ export const projects: Project[] = [
       {
         heading: "Why it's here",
         body: [
-          "Most of what I build is an engine problem, where the difficulty is in the simulation. This one was a problem of type and hierarchy instead. The visitor has usually already decided what they want before they arrive, so the work was in getting out of their way rather than in persuading them.",
+          "Most of the things on this site are projects I made for myself. This one was different because I was building around somebody else's work. The design needed to feel like it belonged to Grim Lucius, while still making the music, albums and videos easy to find.",
         ],
       },
     ],
@@ -189,7 +181,7 @@ export const projects: Project[] = [
     slug: "folly",
     title: "Folly",
     tagline:
-      "A short real-time strategy prototype with two heroes, an island that is generated fresh each run, and an opponent that rebuilds what you take from it.",
+      "A short real-time strategy prototype with two heroes, a freshly generated island, and an opponent that keeps rebuilding what you take from it.",
     year: 2026,
     role: "Solo",
     status: "Prototype",
@@ -208,22 +200,22 @@ export const projects: Project[] = [
       {
         heading: "The idea",
         body: [
-          "Most real-time strategy asks for a long attention span, because a match takes a long time to resolve. Folly compresses that into a short run with two heroes and one island that is generated fresh each time. The opponent rebuilds what you take from it rather than sitting still once it has been beaten, so the pressure does not stop when you win a fight.",
+          "Folly was an attempt to make a real-time strategy game that could be played in a short sitting. You control two heroes on an island that is generated fresh each run, while the opponent keeps rebuilding instead of staying defeated once you clear an area.",
         ],
       },
       {
         heading: "Where it stands",
         body: [
-          "It is still a prototype rather than a release. It runs in a browser, which makes it cheap to put in front of someone and watch what they do in the first minute.",
+          "It stayed a prototype. There is enough there to play with, and it still runs in a browser, but I moved on before it became a full game.",
         ],
       },
     ],
   },
   {
-    slug: "petchart",
+      slug: "petchart",
     title: "PetChart",
     tagline:
-      "A health record for pets that keeps vaccinations, medications, flea and tick treatments and vet appointments in one place, and sends reminder emails before the date rather than after it.",
+      "A pet health-record app for keeping vaccinations, medications, treatments and appointments in one place.",
     year: 2025,
     role: "Team of three: I worked on the frontend and UI",
     status: "Coursework",
@@ -239,28 +231,28 @@ export const projects: Project[] = [
     },
     body: [
       {
-        heading: "The problem",
+        heading: "The project",
         body: [
-          "Pet paperwork ends up spread across a folder, a text thread, and whatever the vet handed you on the way out. The part that actually matters is a date in the future, such as a booster coming due or a treatment about to lapse, and that is the part a folder is worst at, because a folder can only tell you what has already happened.",
+          "PetChart was a three-person class project for keeping a pet's health information in one place. We built records for vaccinations, medications, treatments and appointments, along with reminders for upcoming care.",
         ],
       },
       {
         heading: "What we built",
         body: [
-          "We built a record for each pet and a reminder system that runs on scheduled jobs, so the reminders do not depend on anyone remembering to open the app.",
+          "Each pet has its own health record, and scheduled jobs handle reminders without requiring someone to remember to open the app.",
         ],
         list: [
-          "Pets with species, breed, weight, microchip and a full medical history",
+          "Pet profiles with species, breed, weight, microchip information and medical history",
           "Vaccinations, medications and flea and tick treatments tracked per pet",
-          "Appointment scheduling with status: scheduled, completed, canceled, missed",
-          "Reminder emails sent twice a day by scheduled jobs, for appointments, vaccinations and treatments",
-          "Sign-in with Google, so there is no password to hold onto",
+          "Appointment scheduling with scheduled, completed, canceled and missed states",
+          "Email reminders for upcoming appointments, vaccinations and treatments",
+          "Google sign-in through NextAuth",
         ],
       },
       {
         heading: "My part",
         body: [
-          "I worked on the frontend, which covered the dashboard, the record and scheduling screens, and the flow between them. Most of the decisions there were about how much medical detail belongs on a card, since a card stops being scannable once it holds enough to be complete.",
+          "I worked on the frontend and UI, including the dashboard, record screens, scheduling screens and the flow between them. A lot of that work came down to deciding how much information should be visible at once without making the interface feel like a medical form.",
         ],
       },
     ],
@@ -269,7 +261,7 @@ export const projects: Project[] = [
     slug: "gamification",
     title: "Elementary Gamification App",
     tagline:
-      "An iPad app that turns elementary homework into experience points and levels, with a rewards store that the teacher controls.",
+      "A classroom app that turns assignments into XP, levels and rewards, with separate student and teacher sides.",
     year: 2026,
     role: "Team of three: I worked on the frontend and UI",
     status: "Coursework",
@@ -290,27 +282,27 @@ export const projects: Project[] = [
     },
     body: [
       {
-        heading: "The idea",
+        heading: "The project",
         body: [
-          "Homework has no feedback loop worth caring about when you are eight years old, because the result arrives days later and means very little by the time it does. The app adds one, so that finishing work earns experience, experience earns levels, and levels earn things a child actually wants, such as an avatar or a reward the teacher has put up for trade.",
-          "What keeps it honest is that the teacher approves completions, so points are awarded by a person rather than by a checkbox the student ticks themselves.",
+          "This was a three-person class project built around giving elementary-school assignments a game-like progression system. Completing work earns XP, XP leads to levels, and students can work toward rewards created by their teacher.",
+          "Teachers approve completed assignments before the XP is awarded, so the progression system still sits on top of an actual classroom workflow.",
         ],
       },
       {
-        heading: "How it is built",
+        heading: "Two sides of the same app",
         body: [
-          "It is built in two halves. The first is a React Native app made with Expo, split into separate student and teacher flows, and the second is a Python Flask API sitting over PostgreSQL through SQLAlchemy.",
+          "The frontend is a React Native app built with Expo and TypeScript, connected to a Flask API backed by PostgreSQL and SQLAlchemy.",
         ],
         list: [
-          "Students: assignments, a rewards store, and a profile showing level, XP progress, score and class rank",
-          "Teachers: create assignments, review and approve submissions, manage rewards, and see the class leaderboard",
-          "Built for iPad and iPhone, with touch handling done for the classroom rather than the desktop",
+          "Students: assignments, rewards and a profile showing level, XP, score and class rank",
+          "Teachers: assignment creation, submission approval, reward management and a class leaderboard",
+          "Separate navigation and interfaces for student and teacher accounts",
         ],
       },
       {
         heading: "My part",
         body: [
-          "I worked on the frontend, which covered the student and teacher screens, the tab structure that keeps the two roles apart, and the profile and leaderboard pages. The two roles behave like separate apps behind one login, since a student never sees the approval queue and a teacher never sees a rewards store they can spend from.",
+          "I worked on the frontend and UI. The student and teacher sides share the same application, but they do not really behave like the same application. Students need to see their work and progression; teachers need the controls behind it. Most of my work was figuring out where that boundary should be and keeping each side focused on what that person actually needs.",
         ],
       },
     ],

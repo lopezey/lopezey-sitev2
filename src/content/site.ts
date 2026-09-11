@@ -14,7 +14,7 @@ export const site = {
    */
   role: "Software engineer, games and web",
   description:
-    "I’m Eder, a software engineer making games and web apps. Explore my projects, drawings, and photography.",
+    "lopezey webzone",
 
   /** The stack, set small above the headline. */
   eyebrow: "Godot · TypeScript · Next.js",
@@ -23,13 +23,13 @@ export const site = {
   headline: ["Games, and", "everything", "around them"],
 
   intro:
-    "One game on Steam, a roguelike in progress, and a prototype in a browser, all built solo in Godot. Web work in TypeScript and Next.js, including a frontend I owned for a team of three. Drawings and photographs further down. Those are mine alone too.",
+    "I make games, websites, and whatever else catches my interest. Most of my game work happens in Godot, while the web side tends to involve TypeScript and Next.js. Sometimes I draw. Sometimes I take pictures. Everything here is something I've enjoyed making.",
 
   about: [
-    "I'm Eder, and I build games and the web software around them, mostly on my own. The one that has shipped is Cribbage!, a four-player online card game with AI opponents that I built in Godot and released on Steam under Citradox, which is a studio of one. What I am building now is Shapes, a roguelike where the number of sides you have decides every stat you have, and where two people can be in the same run. Folly, before it, was a real-time strategy prototype that stayed one.",
-    "Away from games I work in TypeScript and Next.js. Grim Lucius is an artist site that I designed and built by myself. On PetChart and a classroom gamification app I owned the frontend for a team of three, which mostly meant deciding what belonged on a screen and what did not.",
-    "I also draw and take photographs. The drawings are mostly characters, in digital painting and line work, and the photographs are taken close to home. Nobody is waiting on either of them, which is the reason I keep making them.",
-    "When I am not at a screen I am at the gym, on a climbing wall, or out fishing.",
+    "I'm Eder. I make games, websites, and other things that seemed worth making. Cribbage! is the one that made it all the way to Steam: a four-player online card game I built in Godot and released under Citradox, which is currently just me.",
+    "Right now I'm working on Shapes, a roguelike built around the idea that the number of sides your character has determines what they are good at. Before that there was Folly, a real-time strategy prototype that stayed a prototype.",
+    "On the web side I usually work in TypeScript and Next.js. I've built sites on my own and worked on team projects where I handled the frontend, which mostly means deciding what should be on the screen, how it should behave, and what can be left out.",
+    "I also draw and take photographs. The drawings are mostly characters, and the photos are usually taken close to home. When I'm not at a screen, I'm usually at the gym, climbing, or fishing.",
   ],
 
   /**

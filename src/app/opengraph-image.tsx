@@ -79,17 +79,6 @@ export default function Image() {
           >
             EDER
           </div>
-          <div
-            style={{
-              fontFamily: "Archivo",
-              fontSize: 250,
-              letterSpacing: "-0.04em",
-              color: PAPER,
-              display: "flex",
-            }}
-          >
-            EDER
-          </div>
         </div>
 
         <div

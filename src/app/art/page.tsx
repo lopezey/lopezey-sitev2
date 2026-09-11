@@ -18,8 +18,8 @@ export default function ArtPage() {
           </p>
           <h1 className="t-display split split-on">Drawings</h1>
           <p className="t-prose-lg art-blurb">
-            Character work and digital painting. The only thing I make with no
-            build step, no bug tracker, and nobody to ship it to.
+            Character work, studies, and digital painting. I make these mostly because I
+            enjoy making them.
           </p>
         </div>
       </section>

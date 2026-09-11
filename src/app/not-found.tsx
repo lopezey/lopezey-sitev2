@@ -29,9 +29,6 @@ export default function NotFound() {
           <Link href="/" className="btn btn-solid t-mono">
             Back home
           </Link>
-          <Link href="/art/" className="btn t-mono">
-            The drawings
-          </Link>
         </div>
       </div>
     </section>

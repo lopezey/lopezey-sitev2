@@ -24,8 +24,9 @@ export default function PhotosPage() {
             Photographs
           </h1>
           <p className="t-prose-lg art-blurb">
-            Daylight and after dark, all of it close to home. Shot on a Canon
-            EOS Rebel T3 and left more or less as the camera saw it.
+            Photos from around home, during the day and after dark. I shoot them on an
+            old Canon EOS Rebel T3 and usually leave them pretty close to how they came
+            out of the camera.
           </p>
         </div>
       </section>
