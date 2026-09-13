@@ -104,7 +104,7 @@ export const projects: Project[] = [
       {
         heading: "A run",
         body: [
-          "Ten stages, each one a grid of arenas joined by corridors and generated fresh. The layout is built by a random walk across grid neighbours, so the walk is its own spanning tree and every arena is reachable by construction rather than by a check afterwards.",
+          "Ten stages, each one a grid of arenas joined by corridors and generated fresh. The layout is built by a random walk across grid neighbors, so the walk is its own spanning tree and every arena is reachable by construction rather than by a check afterward.",
         ],
         list: [
           "Five rooms before the boss, drawn from combat, treasure, shop and challenge",

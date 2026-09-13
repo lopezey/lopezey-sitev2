@@ -13,7 +13,7 @@ some amount of *out of register*, resolving to *in register*.
 The palette is sampled from the drawings rather than chosen: ink black, warm
 bone grounds, hot crimson, hard blue, cyan skies.
 
-## Colour
+## Color
 
 Defined on `:root` in light, overridden in two places for dark: a
 `prefers-color-scheme` block guarded by `:root:not([data-theme="light"])`, and
@@ -69,51 +69,49 @@ text-shadow:
   calc(var(--ox) * -1) 0 0 var(--accent-b);
 ```
 
-| Class | Behaviour |
+| Class | Behavior |
 |---|---|
 | `.split` | Wires up the shadow; `--ox: 0` at rest |
 | `.split-on` | Holds a permanent `0.055em` split — page titles |
 | `.split-hover` | 2px on hover/focus |
 | `.link` | 1.5px split plus an underline that draws from the left |
 | `.btn` / `.chip` | 2px on hover; `.chip[aria-pressed="true"]` stays split |
-| `.reveal` | Enters at 3px + 14px offset, settles to 0 |
-| `.reveal-img` | Images can't take a text-shadow, so they settle by transform only |
+| `.reveal` | Enters at 3px + 8px offset, settles to 0 |
+| `.reveal-img` | Images enter from 10px and settle by transform only |
 
 Easing is `cubic-bezier(.16, 1, .3, 1)` throughout. Durations: 200ms
 (controls), 240–320ms (hover), 620–720ms (reveals).
 
 ## Motion and reduced motion
 
-`Reveal.tsx` adds `.is-in` on first intersection; the CSS does the rest. It
-starts visible if `IntersectionObserver` is unavailable, so a failed observer
-can never leave the page blank.
+Motion uses four gestures, all derived from the print metaphor:
 
-**Scroll-driven registration.** Where the engine supports scroll timelines
-(`@supports (animation-timeline: scroll())`), two gestures run off the main
-thread:
+- **Register** — the wordmark, headings, filtered plates, lightbox images, and
+  footer mail begin slightly separated and settle into alignment. `Reveal.tsx`
+  adds `.is-in` on first intersection; the CSS owns the motion.
+- **Draw** — `.rule-ticked` hairlines reveal from left to right on a
+  `view(block)` timeline where supported. The complete static border is the
+  fallback.
+- **Develop** — photographs enter with lower saturation and contrast, then
+  resolve to their natural image. Contact-sheet frames use the existing Reveal
+  boundary; photo-wall plates use a view timeline.
+- **Press** — buttons, chips, cards, and action links move down by 1px while
+  active. Work titles move 4px on hover/focus while their year and status gain
+  a restrained channel split.
 
-- the nav hairline reports scroll travel from `scroll(root block)`, with the
-  blue channel scaled to 0.94 so it trails the red;
-- section headings in `.band-head` enter at `--ox: 0.19em` and pull into the
-  resting `0.055em` across `entry 15% cover 38%` on a `view(block)` timeline —
-  the press finding its registration, scrubbed by the scroll rather than timed.
+`--ease-register` is `cubic-bezier(.16, 1, .3, 1)`. Interaction motion stays
+between 90 and 240ms; registration and entrance motion stays between 620 and
+720ms. Hover and focus are treated as equivalent states throughout.
 
-Both are written with animation **longhands**. The `animation` shorthand resets
-`animation-duration` to `0s`, and a scroll-driven animation needs the initial
-`auto` for its duration to mean "the length of the timeline"; with the
-shorthand it silently sits on its first frame. `Nav.tsx` keeps its scroll
-listener as the fallback and stands down when `CSS.supports` reports the
-timeline, so Firefox still gets the hairline and nobody pays for it twice.
+The navigation hairline is deliberately different: `Nav.tsx` writes
+`--scroll-p` once per animation frame from the current scroll position. It is a
+direct representation of visitor input rather than autonomous decoration, and
+the blue channel trails the red at 0.94 scale.
 
-Hover and focus are treated as one state throughout — `.plate:focus-within`
-alongside `.plate:hover`, and so on. The split is the whole feedback language,
-so a keyboard must not get less of it than a mouse.
-
-Under `prefers-reduced-motion: reduce` every split collapses to `--ox: 0` with
-`text-shadow: none`, transforms are removed, reveals become a plain opacity
-change, and the heading gesture is switched off. The scroll hairline is
-deliberately left running: it reports the visitor's own scrolling, the way a
-scrollbar does, rather than moving on its own.
+Under `prefers-reduced-motion: reduce`, autonomous drawing rotation stops,
+decorative animations and transforms are removed, photographs show at their
+final color, and split text collapses to `--ox: 0` with no shadow. Content is
+immediately visible. The user-driven scroll hairline remains.
 
 ## Layout
 
@@ -136,6 +134,15 @@ deliberately not a second copy of the drawings reel — two identical scrollers
 back to back would read as filler, and the sheet is a photographic form that
 earns its own place.
 
+**The drawings reel** uses fixed 4:5 frames with `object-fit: contain` and a
+two-line caption reserve. That keeps its height—and therefore the Photographs
+section position—constant even when portrait and landscape work are mixed.
+The reel deals four new drawings every eight seconds while it is visible. It
+pauses while offscreen, in a hidden tab, on hover, on keyboard focus, or when
+reduced motion is requested. A deal is committed only after every candidate
+image decodes; a failed preload leaves the current set and queue untouched.
+The queue shows every unseen drawing before it refills.
+
 Note `html { overflow-x: clip }`. Setting `overflow-x: hidden` on `body` alone
 does not work: with `html` visible the spec propagates body's overflow to the
 viewport and body itself computes to visible, so the bleeding teaser strip
@@ -149,7 +156,7 @@ functions cannot be passed from a server component to a client one, each wall
 has a thin `"use client"` binder (`ArtWall`, `PhotoWall`) that imports its own
 content directly. The page components just render those.
 
-Avoid the "1px gap over a coloured container background" trick for card seams:
+Avoid the "1px gap over a colored container background" trick for card seams:
 it paints any empty trailing cell as a solid block when the item count doesn't
 fill the last row. Use `border-top` on the items instead — see `.now-grid` and
 `.spec`.
@@ -171,6 +178,10 @@ load-bearing:
 The toggle renders **both** labels (`.when-light` / `.when-dark`) and lets CSS
 pick one. That keeps the control correct before hydration and leaves React
 nothing to mismatch on.
+
+An explicit toggle also adds `theme-changing` to `<html>` for 280ms. Only the
+page chrome, structural rules, controls, and text colors transition; artwork
+and media are excluded so a theme change never looks like an image reload.
 
 ## Images
 

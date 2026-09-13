@@ -2222,7 +2222,7 @@ main {
 
 /* Portrait covers are phone screenshots. Letterbox them into the same frame
    the landscape covers occupy, so one mobile project cannot stretch its card
-   to twice the height of its neighbours. */
+   to twice the height of its neighbors. */
 .proj-cover-portrait {
   display: grid;
   place-items: center;
