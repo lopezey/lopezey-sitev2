@@ -117,7 +117,11 @@ export default async function ProjectPage({ params }: Props) {
       <div className="wrap">
         <div className="proj-body">
           {project.body.map((section, i) => (
-            <Reveal key={section.heading} delay={i * 60} className="proj-section">
+            <Reveal
+              key={section.heading}
+              delay={i * 60}
+              className="proj-section"
+            >
               <h2 className="t-sub proj-section-h">{section.heading}</h2>
               <div className="proj-section-body">
                 {section.body.map((p, j) => (

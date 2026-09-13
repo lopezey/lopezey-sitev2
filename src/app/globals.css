@@ -1,5 +1,3 @@
-@import "tailwindcss";
-
 /* ==========================================================================
    OFFSET — design tokens
    --------------------------------------------------------------------------
@@ -13,6 +11,10 @@
    ========================================================================== */
 
 :root {
+  --font-display: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-newsreader), ui-serif, Georgia, serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, "SF Mono", monospace;
+
   /* Ground and ink */
   --ground: #f4f1ea;
   --ground-raised: #fbf9f4;
@@ -24,11 +26,16 @@
   /* The two channels. These are the whole identity. */
   --accent-r: #d51a23;
   --accent-b: #1b4fe0;
-  --cyan: #28c8e8;
 
   /* Selection / focus */
   --selection-bg: #1b4fe0;
   --selection-fg: #f4f1ea;
+
+  /* Motion reads like ink finding registration, never like floating UI. */
+  --ease-register: cubic-bezier(0.16, 1, 0.3, 1);
+  --motion-press: 160ms;
+  --motion-register: 620ms;
+  --motion-enter: 720ms;
 
   color-scheme: light;
 }
@@ -45,7 +52,6 @@
 
     --accent-r: #ff3b45;
     --accent-b: #4d7dff;
-    --cyan: #28c8e8;
 
     --selection-bg: #ff3b45;
     --selection-fg: #111013;
@@ -65,32 +71,11 @@
 
   --accent-r: #ff3b45;
   --accent-b: #4d7dff;
-  --cyan: #28c8e8;
 
   --selection-bg: #ff3b45;
   --selection-fg: #111013;
 
   color-scheme: dark;
-}
-
-/* --------------------------------------------------------------------------
-   Tailwind v4 bridge. No tailwind.config.js — the theme lives here.
-   -------------------------------------------------------------------------- */
-
-@theme inline {
-  --font-display: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
-  --font-sans: var(--font-newsreader), ui-serif, Georgia, serif;
-  --font-mono: var(--font-jetbrains), ui-monospace, "SF Mono", monospace;
-
-  --color-ground: var(--ground);
-  --color-ground-raised: var(--ground-raised);
-  --color-ink: var(--ink);
-  --color-muted: var(--muted);
-  --color-rule: var(--rule);
-  --color-rule-strong: var(--rule-strong);
-  --color-accent-r: var(--accent-r);
-  --color-accent-b: var(--accent-b);
-  --color-cyan: var(--cyan);
 }
 
 /* --------------------------------------------------------------------------
@@ -111,8 +96,63 @@
    Base
    ========================================================================== */
 
-* {
+*,
+::before,
+::after {
   box-sizing: border-box;
+}
+
+body,
+h1,
+h2,
+h3,
+h4,
+p,
+figure,
+blockquote,
+dl,
+dd {
+  margin: 0;
+}
+
+button,
+input,
+optgroup,
+select,
+textarea {
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+}
+
+button,
+select {
+  text-transform: none;
+}
+
+button,
+[type="button"],
+[type="reset"],
+[type="submit"] {
+  appearance: button;
+}
+
+button:not(:disabled),
+[role="button"]:not(:disabled) {
+  cursor: pointer;
+}
+
+ol,
+ul,
+menu {
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 html {
@@ -163,6 +203,26 @@ hr {
 
 a {
   color: inherit;
+}
+
+/* A manual theme change lets the paper and ink crossfade as one surface.
+   Media is intentionally absent: artwork never fades with the chrome. */
+html.theme-changing body,
+html.theme-changing .nav::before,
+html.theme-changing .nav-imprint::before,
+html.theme-changing .nav-index::before,
+html.theme-changing .rule-ticked,
+html.theme-changing .work-list,
+html.theme-changing .work-list > li,
+html.theme-changing .filter-count,
+html.theme-changing .sheet-frame,
+html.theme-changing .proj-cover,
+html.theme-changing .spec > div,
+html.theme-changing .btn,
+html.theme-changing .chip {
+  transition-property: background-color, color, border-color;
+  transition-duration: 280ms;
+  transition-timing-function: ease;
 }
 
 /* ==========================================================================
@@ -242,7 +302,7 @@ a {
   text-shadow:
     var(--ox) 0 0 var(--accent-r),
     calc(var(--ox) * -1) 0 0 var(--accent-b);
-  transition: --ox 320ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition: --ox 320ms var(--ease-register);
 }
 
 .split-on {
@@ -258,12 +318,13 @@ a {
 /* Underline that draws itself from the left, in both channels. */
 .link {
   position: relative;
+  display: inline-block;
   text-decoration: none;
   --ox: 0px;
   text-shadow:
     var(--ox) 0 0 var(--accent-r),
     calc(var(--ox) * -1) 0 0 var(--accent-b);
-  transition: --ox 200ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition: --ox 200ms var(--ease-register);
 }
 
 .link::after {
@@ -276,7 +337,7 @@ a {
   background: currentColor;
   transform: scaleX(0);
   transform-origin: left;
-  transition: transform 320ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 320ms var(--ease-register);
 }
 
 .link:hover,
@@ -299,14 +360,14 @@ a {
 .reveal {
   --ox: 3px;
   opacity: 0;
-  transform: translateY(14px);
+  transform: translateY(8px);
   text-shadow:
     var(--ox) 0 0 var(--accent-r),
     calc(var(--ox) * -1) 0 0 var(--accent-b);
   transition:
-    opacity 620ms cubic-bezier(0.16, 1, 0.3, 1),
-    transform 620ms cubic-bezier(0.16, 1, 0.3, 1),
-    --ox 620ms cubic-bezier(0.16, 1, 0.3, 1);
+    opacity var(--motion-register) var(--ease-register),
+    transform var(--motion-register) var(--ease-register),
+    --ox var(--motion-register) var(--ease-register);
   transition-delay: var(--reveal-delay, 0ms);
 }
 
@@ -320,10 +381,10 @@ a {
    tinted layers that slide back into register. */
 .reveal-img {
   opacity: 0;
-  transform: translateY(18px) scale(1.012);
+  transform: translateY(10px) scale(1.012);
   transition:
-    opacity 720ms cubic-bezier(0.16, 1, 0.3, 1),
-    transform 720ms cubic-bezier(0.16, 1, 0.3, 1);
+    opacity var(--motion-enter) var(--ease-register),
+    transform var(--motion-enter) var(--ease-register);
   transition-delay: var(--reveal-delay, 0ms);
 }
 
@@ -343,21 +404,42 @@ a {
   padding-inline: clamp(1.25rem, 5vw, 4rem);
 }
 
-.wrap-narrow {
-  width: 100%;
-  max-width: 46rem;
-  margin-inline: auto;
-  padding-inline: clamp(1.25rem, 5vw, 4rem);
-}
-
 .section {
   padding-block: clamp(4rem, 11vw, 9rem);
+}
+
+/* Homepage bands use one shared gutter instead of stacking two section pads. */
+.home-section {
+  padding-bottom: 0;
 }
 
 /* A hairline with registration ticks at each end — the print reference. */
 .rule-ticked {
   position: relative;
   border-top: 1px solid var(--rule);
+}
+
+@supports (animation-timeline: view()) {
+  .rule-ticked {
+    border-top-color: transparent;
+    background: linear-gradient(var(--rule), var(--rule)) left top / 100% 1px
+      no-repeat;
+    animation-name: rule-draw;
+    animation-duration: auto;
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+    animation-timeline: view(block);
+    animation-range: entry 8% cover 28%;
+  }
+}
+
+@keyframes rule-draw {
+  from {
+    background-size: 0 1px;
+  }
+  to {
+    background-size: 100% 1px;
+  }
 }
 
 .rule-ticked::before,
@@ -451,6 +533,18 @@ a {
   --ox: 2px;
 }
 
+.btn:active,
+.chip:active,
+.link:active,
+.nav-toggle:active,
+.teaser-plate:active,
+.sheet-cell:active,
+.proj-card:active,
+.proj-nav-link:active {
+  transform: translateY(1px);
+  transition-duration: 90ms;
+}
+
 /* ==========================================================================
    Skip link
    ========================================================================== */
@@ -513,6 +607,7 @@ a {
 
   .reveal,
   .reveal-img {
+    opacity: 1 !important;
     transform: none !important;
   }
 
@@ -543,6 +638,28 @@ a {
      is deliberately left running here. */
   .band-head .split-on {
     animation: none !important;
+  }
+
+  .wordmark,
+  .rule-ticked,
+  .footer-mail,
+  .plate-filtered,
+  .plate-filtered .plate-caption,
+  .plate-photo .plate-btn img {
+    animation: none !important;
+  }
+
+  .plate-photo .plate-btn img,
+  .sheet-frame img {
+    filter: none !important;
+  }
+
+  .work-title,
+  .work-year,
+  .work-status {
+    --ox: 0px !important;
+    text-shadow: none !important;
+    transform: none !important;
   }
 }
 
@@ -673,6 +790,20 @@ a {
   text-transform: lowercase;
   text-decoration: none;
   --ox: 0px;
+  animation: wordmark-register var(--motion-register) var(--ease-register) both;
+}
+
+@keyframes wordmark-register {
+  from {
+    --ox: 3px;
+    opacity: 0.45;
+    transform: translateX(-5px);
+  }
+  to {
+    --ox: 0px;
+    opacity: 1;
+    transform: none;
+  }
 }
 
 /* The one mark that is always misregistered. */
@@ -738,8 +869,9 @@ a {
     var(--ox) 0 0 var(--accent-r),
     calc(var(--ox) * -1) 0 0 var(--accent-b);
   transition:
-    --ox 220ms cubic-bezier(0.16, 1, 0.3, 1),
-    color 220ms ease;
+    --ox 220ms var(--ease-register),
+    color 220ms ease,
+    transform var(--motion-press) var(--ease-register);
 }
 
 .nav-item-no {
@@ -754,11 +886,13 @@ a {
 .nav-item:focus-visible {
   color: var(--ink);
   --ox: 1.5px;
+  transform: translateX(-2px);
 }
 
 .nav-item[aria-current="page"] {
   color: var(--ink);
   --ox: 2px;
+  transform: translateX(-2px);
 }
 
 .nav-item[aria-current="page"] .nav-item-no {
@@ -1010,7 +1144,6 @@ main {
   }
 }
 
-
 /* ==========================================================================
    Footer
    ========================================================================== */
@@ -1036,6 +1169,32 @@ main {
 .footer-mail {
   text-decoration: none;
   display: inline-block;
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .footer-mail {
+      animation-name: footer-register;
+      animation-duration: auto;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: view(block);
+      animation-range: entry 10% cover 32%;
+    }
+  }
+}
+
+@keyframes footer-register {
+  from {
+    --ox: 0.19em;
+    opacity: 0.45;
+    transform: translateX(-5px);
+  }
+  to {
+    --ox: 0px;
+    opacity: 1;
+    transform: none;
+  }
 }
 
 .footer-links {
@@ -1182,6 +1341,7 @@ main {
   grid-auto-columns: minmax(15rem, 22rem);
   gap: clamp(1rem, 2.5vw, 2rem);
   overflow-x: auto;
+  scrollbar-width: none;
   scroll-snap-type: x mandatory;
   overscroll-behavior-x: contain;
   /* Bleed the strip to the viewport edge so it reads as a continuing reel. */
@@ -1189,25 +1349,141 @@ main {
   padding-inline: clamp(1.25rem, 5vw, 4rem);
 }
 
+.teaser-strip::-webkit-scrollbar {
+  display: none;
+}
+
 .teaser-strip > li {
   scroll-snap-align: start;
 }
 
+.teaser-item {
+  container-type: inline-size;
+}
+
 .teaser-plate {
+  position: relative;
   display: block;
+  min-height: calc(125cqi + 0.875rem + 3.1em);
   text-decoration: none;
   --ox: 0px;
 }
 
-.teaser-plate img {
-  width: 100%;
-  height: auto;
+.teaser-image {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--ground);
   transition: transform 480ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.teaser-plate:hover img,
-.teaser-plate:focus-visible img {
+.teaser-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: left top;
+  color: transparent;
+  font-size: 0;
+}
+
+.teaser-channel {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+
+.teaser-channel-red {
+  clip-path: inset(17% 0 55% 0);
+  filter: grayscale(1) sepia(1) saturate(12) hue-rotate(318deg) contrast(1.25);
+}
+
+.teaser-channel-blue {
+  clip-path: inset(54% 0 14% 0);
+  filter: grayscale(1) sepia(1) saturate(12) hue-rotate(165deg) contrast(1.25);
+}
+
+.teaser-plate:hover .teaser-image,
+.teaser-plate:focus-visible .teaser-image {
   transform: translateY(-4px);
+}
+
+.teaser-item.is-dealt .teaser-image-key {
+  animation: teaser-register 620ms cubic-bezier(0.16, 1, 0.3, 1)
+    var(--shuffle-delay) both;
+}
+
+.teaser-item.is-dealt .teaser-channel-red {
+  animation: teaser-channel-red 680ms steps(2, jump-none) var(--shuffle-delay)
+    both;
+}
+
+.teaser-item.is-dealt .teaser-channel-blue {
+  animation: teaser-channel-blue 680ms steps(2, jump-none) var(--shuffle-delay)
+    both;
+}
+
+@keyframes teaser-register {
+  0% {
+    opacity: 0.35;
+    transform: translateX(7px);
+    filter: contrast(1.35) saturate(1.55);
+  }
+  28% {
+    opacity: 0.85;
+    transform: translateX(-4px);
+  }
+  58% {
+    transform: translateX(2px);
+    filter: contrast(1.08) saturate(1.2);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+@keyframes teaser-channel-red {
+  0% {
+    opacity: 0.78;
+    transform: translateX(-13px);
+  }
+  42% {
+    opacity: 0.62;
+    transform: translateX(8px);
+  }
+  76% {
+    opacity: 0.24;
+    transform: translateX(-3px);
+  }
+  100% {
+    opacity: 0;
+    transform: none;
+  }
+}
+
+@keyframes teaser-channel-blue {
+  0% {
+    opacity: 0.74;
+    transform: translateX(14px);
+  }
+  38% {
+    opacity: 0.58;
+    transform: translateX(-7px);
+  }
+  72% {
+    opacity: 0.2;
+    transform: translateX(3px);
+  }
+  100% {
+    opacity: 0;
+    transform: none;
+  }
 }
 
 .teaser-plate:hover,
@@ -1217,12 +1493,21 @@ main {
 
 .plate-caption {
   display: block;
+  min-height: calc(2 * 1.55em);
   margin-top: 0.875rem;
   color: var(--muted);
   text-shadow:
     var(--ox) 0 0 var(--accent-r),
     calc(var(--ox) * -1) 0 0 var(--accent-b);
   transition: --ox 240ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.teaser-plate .plate-caption {
+  position: absolute;
+  top: calc(var(--image-end) + 0.875rem);
+  inset-inline-start: 0;
+  width: 100%;
+  margin-top: 0;
 }
 
 /* ==========================================================================
@@ -1246,8 +1531,6 @@ main {
   gap: 0.35rem 1.5rem;
   padding: clamp(1.5rem, 3.5vw, 2.5rem) 0;
   text-decoration: none;
-  --ox: 0px;
-  transition: --ox 240ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 /* Grid children default to min-width:auto, which lets a long word push past
@@ -1256,26 +1539,43 @@ main {
   min-width: 0;
 }
 
-.work-row:hover,
-.work-row:focus-visible {
-  --ox: 2.5px;
-}
-
 .work-year,
 .work-status {
+  --ox: 0px;
   color: var(--muted);
   padding-top: 0.5rem;
+  text-shadow:
+    var(--ox) 0 0 var(--accent-r),
+    calc(var(--ox) * -1) 0 0 var(--accent-b);
+  transition: --ox 220ms var(--ease-register);
 }
 
 /* Smaller than a standalone .t-head: this one shares a row with three other
    columns, and a single long word ("GAMIFICATION") set at the full display
    size is wider than its track and collides with the tagline. */
 .work-title {
+  --ox: 0px;
   font-size: clamp(1.5rem, 2.6vw, 2.125rem);
   overflow-wrap: break-word;
   text-shadow:
     var(--ox) 0 0 var(--accent-r),
     calc(var(--ox) * -1) 0 0 var(--accent-b);
+  transition:
+    transform 220ms var(--ease-register),
+    --ox 220ms var(--ease-register);
+}
+
+.work-row:hover .work-title,
+.work-row:focus-visible .work-title {
+  --ox: 2px;
+  transform: translateX(4px);
+}
+
+.work-row:hover .work-year,
+.work-row:hover .work-status,
+.work-row:focus-visible .work-year,
+.work-row:focus-visible .work-status {
+  --ox: 1.5px;
 }
 
 .work-tagline {
@@ -1369,7 +1669,9 @@ main {
 }
 
 .filter-count {
+  min-width: 18ch;
   color: var(--muted);
+  font-variant-numeric: tabular-nums;
   margin: 1.5rem 0 0;
   padding-bottom: clamp(2.5rem, 6vw, 4.5rem);
   border-bottom: 1px solid var(--rule);
@@ -1404,6 +1706,37 @@ main {
   grid-column: 1 / -1;
 }
 
+.plate-filtered {
+  animation: plate-register var(--motion-register) var(--ease-register)
+    var(--filter-delay, 0ms) both;
+}
+
+.plate-filtered .plate-caption {
+  animation: caption-register var(--motion-register) var(--ease-register)
+    var(--filter-delay, 0ms) both;
+}
+
+@keyframes plate-register {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    --ox: 0px;
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes caption-register {
+  from {
+    --ox: 2px;
+  }
+  to {
+    --ox: 0px;
+  }
+}
+
 .plate-btn {
   display: block;
   width: 100%;
@@ -1411,6 +1744,7 @@ main {
   border: 0;
   background: none;
   cursor: zoom-in;
+  overflow: hidden;
   --ox: 0px;
 }
 
@@ -1418,13 +1752,39 @@ main {
   width: 100%;
   height: auto;
   transition:
-    transform 620ms cubic-bezier(0.16, 1, 0.3, 1),
-    filter 620ms cubic-bezier(0.16, 1, 0.3, 1);
+    transform var(--motion-register) var(--ease-register),
+    filter var(--motion-register) var(--ease-register);
 }
 
 .plate-btn:hover img,
 .plate-btn:focus-visible img {
   transform: scale(1.014);
+}
+
+.plate-drawing .plate-btn:hover img,
+.plate-drawing .plate-btn:focus-visible img {
+  filter: drop-shadow(1px 0 0 var(--accent-r))
+    drop-shadow(-1px 0 0 var(--accent-b));
+}
+
+@supports (animation-timeline: view()) {
+  .plate-photo .plate-btn img {
+    animation-name: photo-develop;
+    animation-duration: auto;
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+    animation-timeline: view(block);
+    animation-range: entry 5% cover 26%;
+  }
+}
+
+@keyframes photo-develop {
+  from {
+    filter: saturate(0.45) contrast(0.82);
+  }
+  to {
+    filter: none;
+  }
 }
 
 .plate figcaption {
@@ -1473,6 +1833,26 @@ main {
   }
 }
 
+@media (max-width: 46rem) {
+  .teaser-strip {
+    margin-inline-start: 0;
+    margin-inline-end: calc(clamp(1.25rem, 5vw, 4rem) * -1);
+    padding-inline-start: 0;
+    padding-inline-end: clamp(1.25rem, 5vw, 4rem);
+    scroll-padding-inline-start: 0;
+  }
+
+  /* The desktop exhibition rhythm must never escape a phone-sized sheet. */
+  .gallery {
+    display: block;
+  }
+
+  .plate {
+    width: 100%;
+    margin-inline: 0;
+  }
+}
+
 /* ==========================================================================
    Lightbox
    ========================================================================== */
@@ -1487,7 +1867,13 @@ main {
   padding: clamp(1rem, 3vw, 2rem);
   background: color-mix(in srgb, var(--ground) 96%, transparent);
   backdrop-filter: blur(18px) saturate(120%);
-  animation: lb-in 240ms cubic-bezier(0.16, 1, 0.3, 1);
+  animation: lb-in 240ms var(--ease-register);
+  transition: opacity 180ms ease;
+}
+
+.lb.is-closing {
+  opacity: 0;
+  pointer-events: none;
 }
 
 @keyframes lb-in {
@@ -1520,6 +1906,36 @@ main {
   align-items: center;
   justify-content: center;
   gap: 1rem;
+}
+
+.lb-figure.lb-next {
+  animation: lb-next 280ms var(--ease-register) both;
+}
+
+.lb-figure.lb-previous {
+  animation: lb-previous 280ms var(--ease-register) both;
+}
+
+@keyframes lb-next {
+  from {
+    opacity: 0.35;
+    transform: translateX(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes lb-previous {
+  from {
+    opacity: 0.35;
+    transform: translateX(-12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 /* Constrained by height as well as width so tall drawings stay fully visible. */
@@ -1727,6 +2143,11 @@ main {
   gap: 0.5rem;
   text-decoration: none;
   color: var(--muted);
+  transition: transform 90ms var(--ease-register);
+}
+
+.proj-nav-link:active {
+  transform: translateY(1px);
 }
 
 .proj-nav-link .t-sub {
@@ -1782,12 +2203,19 @@ main {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 620ms cubic-bezier(0.16, 1, 0.3, 1);
+  filter: saturate(0.45) contrast(0.82);
+  transition:
+    transform var(--motion-register) var(--ease-register),
+    filter var(--motion-enter) var(--ease-register);
+}
+
+.reveal-img.is-in .sheet-frame img {
+  filter: none;
 }
 
 .sheet-cell:hover .sheet-frame img,
 .sheet-cell:focus-visible .sheet-frame img {
-  transform: scale(1.05);
+  transform: scale(1.025);
 }
 
 .sheet-cell:hover,
@@ -1833,7 +2261,7 @@ main {
 
 /* Portrait covers are phone screenshots. Letterbox them into the same frame
    the landscape covers occupy, so one mobile project cannot stretch its card
-   to twice the height of its neighbours. */
+   to twice the height of its neighbors. */
 .proj-cover-portrait {
   display: grid;
   place-items: center;

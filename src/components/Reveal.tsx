@@ -54,7 +54,11 @@ export function Reveal({
     <Tag
       ref={ref as never}
       className={`${base} ${shown ? "is-in" : ""} ${className}`.trim()}
-      style={delay ? ({ "--reveal-delay": `${delay}ms` } as React.CSSProperties) : undefined}
+      style={
+        delay
+          ? ({ "--reveal-delay": `${delay}ms` } as React.CSSProperties)
+          : undefined
+      }
     >
       {children}
     </Tag>

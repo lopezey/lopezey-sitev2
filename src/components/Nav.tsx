@@ -65,7 +65,9 @@ export function Nav() {
   const onWordmark = (e: React.MouseEvent) => {
     if (pathname !== "/") return;
     e.preventDefault();
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
     window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
   };
 
@@ -89,7 +91,7 @@ export function Nav() {
           onClick={onWordmark}
           aria-label={pathname === "/" ? "Back to top" : "Home"}
         >
-          eder<span className="wordmark-dot">.</span>
+          lopezey<span className="wordmark-dot">.</span>
         </Link>
         <span className="nav-slug t-mono" aria-hidden="true">
           Plate{" "}

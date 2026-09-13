@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Reveal } from "@/components/Reveal";
 import { projects } from "@/content/projects";
+import { workCoverClass, workCoverLoading } from "@/lib/work-card";
 
 export const metadata = pageMetadata(
   "Work",
@@ -36,20 +37,14 @@ export default function WorkIndex() {
                     /* A portrait cover is a phone screenshot. Letterboxing it
                        into the same frame as the landscape ones keeps the grid
                        even and reads as "this one is a mobile app". */
-                    <div
-                      className={`proj-cover${
-                        p.cover.width < p.cover.height
-                          ? "proj-cover-portrait"
-                          : ""
-                      }`}
-                    >
+                    <div className={workCoverClass(p.cover)}>
                       <Image
                         src={p.cover.src}
                         alt={p.cover.alt}
                         width={p.cover.width}
                         height={p.cover.height}
                         sizes="(max-width: 56rem) 92vw, 46vw"
-                        loading={i === 0 ? "eager" : "lazy"}
+                        loading={workCoverLoading(i)}
                       />
                     </div>
                   ) : (

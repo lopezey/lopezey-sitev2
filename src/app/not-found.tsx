@@ -16,12 +16,18 @@ export default function NotFound() {
         <p className="t-mono" style={{ color: "var(--muted)" }}>
           Error 404
         </p>
-        <h1 className="t-display split split-on" style={{ marginTop: "1.5rem" }}>
+        <h1
+          className="t-display split split-on"
+          style={{ marginTop: "1.5rem" }}
+        >
           Out of
           <br />
           register
         </h1>
-        <p className="t-prose-lg" style={{ color: "var(--muted)", marginTop: "2rem" }}>
+        <p
+          className="t-prose-lg"
+          style={{ color: "var(--muted)", marginTop: "2rem" }}
+        >
           That page does not exist. It may have moved, or it may never have been
           here at all.
         </p>

@@ -13,7 +13,7 @@ export function pageMetadata(
       url: "/opengraph-image",
       width: 1200,
       height: 630,
-      alt: `${site.name}, ${site.role}`,
+      alt: site.name,
     },
   ];
   return {
@@ -22,7 +22,6 @@ export function pageMetadata(
     alternates: { canonical: path },
     openGraph: {
       type: "website",
-      siteName: site.name,
       title: socialTitle,
       description,
       url: path,

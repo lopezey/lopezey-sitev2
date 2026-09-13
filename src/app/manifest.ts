@@ -1,16 +1,12 @@
 import type { MetadataRoute } from "next";
 import { site } from "@/content/site";
+import { themeGround } from "@/lib/theme";
 
 /**
- * Exists for one reason: without it, adding the site to an Android home screen
- * produces a generated letter tile rather than the mark. The PNGs it points at
- * are written by `npm run icons` from src/app/icon.svg.
+ * Without this, adding the site to an Android home screen produces a generated
+ * letter tile rather than the mark. The PNGs are written by `npm run icons`.
+ * `minimal-ui` keeps browser navigation available on a portfolio site.
  *
- * `minimal-ui` rather than `standalone`. A portfolio is a set of pages someone
- * arrives at from a link and leaves by another one, and stripping the back
- * button off that is a trap, not a feature.
- */
-/**
  * A manifest is a route handler, and under `output: export` a route handler
  * has to say it is static or the build refuses to collect it.
  */
@@ -26,8 +22,8 @@ export default function manifest(): MetadataRoute.Manifest {
     // The paper the mark is printed on, which is also the light theme's
     // ground. The splash a launcher draws from this should look like the site
     // opening rather than like a different app.
-    background_color: "#f4f1ea",
-    theme_color: "#f4f1ea",
+    background_color: themeGround.light,
+    theme_color: themeGround.light,
     icons: [
       {
         src: "/icon-192.png",

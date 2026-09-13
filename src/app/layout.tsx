@@ -3,6 +3,7 @@ import { Archivo, JetBrains_Mono, Newsreader } from "next/font/google";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { site } from "@/content/site";
+import { themeGround } from "@/lib/theme";
 import "./globals.css";
 
 /**
@@ -35,14 +36,13 @@ const jetbrains = JetBrains_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} · ${site.role}`,
+    default: site.name,
     template: `%s · ${site.name}`,
   },
   description: site.description,
   openGraph: {
     type: "website",
-    siteName: site.name,
-    title: `${site.name} · ${site.role}`,
+    title: site.name,
     description: site.description,
     url: site.url,
   },
@@ -50,7 +50,7 @@ export const metadata: Metadata = {
   // without this a shared link renders as a small-thumbnail card.
   twitter: {
     card: "summary_large_image",
-    title: `${site.name} · ${site.role}`,
+    title: site.name,
     description: site.description,
   },
   // No `alternates` here on purpose. A canonical set on the layout is
@@ -65,8 +65,8 @@ export const metadata: Metadata = {
  */
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f4f1ea" },
-    { media: "(prefers-color-scheme: dark)", color: "#111013" },
+    { media: "(prefers-color-scheme: light)", color: themeGround.light },
+    { media: "(prefers-color-scheme: dark)", color: themeGround.dark },
   ],
 };
 

@@ -1,6 +1,6 @@
 # Personal website checks
 
-Reviewed September 8, 2026. This is a static Next.js export for Cloudflare Pages.
+Reviewed September 13, 2026. This is a static Next.js export for Cloudflare Pages.
 
 ## Implemented
 
@@ -32,18 +32,20 @@ npm run check:site
 
 Browser checks covered ten routes, including an unknown URL, at 320, 390, 768, and 1440 pixels in both light and dark themes: 80 combinations, with no detected text overflow, contrast failures, missing images, or JavaScript errors. Gallery keyboard navigation, Escape, focus restoration, and content visibility with JavaScript disabled also passed. These are targeted checks, not a complete WCAG audit.
 
-Final build, lint, and export checks passed. The export check covered 12 HTML files and 502 local link/asset references. Independent review also verified the dimensions and aspect ratios of all 92 image variants.
+The final build, lint, and export checks passed at the date above. The export
+validator prints current page and asset totals on every run instead of keeping
+counts here that become stale as work is added.
 
 ### Mobile speed sample
 
 Measured against the production export with gzip responses in headless Edge: 390 × 844 viewport, 2× pixel density, cold cache, 150 ms latency, 1.6 Mbps download, and 4× CPU slowdown. These are local lab observations, not Lighthouse scores or real-user Core Web Vitals.
 
-| Page | First contentful paint | Largest contentful paint | Layout shift score |
-| --- | --- | --- | --- |
-| Home | 1.11 s | 2.80 s | 0.008 |
-| Drawings | 1.02 s | 1.02 s | <0.001 |
-| Photographs | 0.99 s | 3.95 s | 0.003 |
-| Work | 0.99 s | 3.65 s | <0.001 |
+| Page        | First contentful paint | Largest contentful paint | Layout shift score |
+| ----------- | ---------------------- | ------------------------ | ------------------ |
+| Home        | 1.11 s                 | 2.80 s                   | 0.008              |
+| Drawings    | 1.02 s                 | 1.02 s                   | <0.001             |
+| Photographs | 0.99 s                 | 3.95 s                   | 0.003              |
+| Work        | 0.99 s                 | 3.65 s                   | <0.001             |
 
 Adding the intermediate image sizes reduced the photo page's sampled transferred resources from 826 KB to 713 KB and its largest-content paint from 4.63 s to 3.95 s under the same simulated conditions. The largest photo requested by this phone dropped from 295,568 to 222,154 bytes. Image-heavy pages still have room to improve on slow connections; these measurements do not establish a production performance pass.
 

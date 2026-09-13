@@ -2,13 +2,20 @@
   "name": "lopezey-site",
   "version": "0.1.0",
   "private": true,
+  "type": "module",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start",
+    "start": "serve -n --no-port-switching out",
+    "test": "node --test src/lib/deal.test.mjs src/lib/motion.test.mjs src/lib/responsive-image.test.mjs src/lib/slug.test.mjs src/lib/styles.test.mjs src/lib/wall-url.test.mjs src/lib/work-card.test.mjs scripts/sync-agent-skills.test.mjs",
+    "typecheck": "tsc --noEmit --noUnusedLocals --noUnusedParameters",
     "lint": "eslint",
     "check:site": "node scripts/check-site.mjs",
-    "format": "prettier --write .",
+    "format": "prettier --write src scripts config *.json *.md *.mjs *.ts docs",
+    "format:check": "prettier --check src scripts config *.json *.md *.mjs *.ts docs",
+    "verify": "npm test && npm run lint && npm run typecheck && npm run format:check && npm run build && npm run check:site",
+    "skills:sync": "node scripts/sync-agent-skills.mjs",
+    "postinstall": "npm run skills:sync",
     "art": "node scripts/add-art.mjs",
     "photo": "node scripts/add-photo.mjs",
     "icons": "node scripts/make-icons.mjs",
@@ -20,16 +27,14 @@
     "react-dom": "19.2.8"
   },
   "devDependencies": {
-    "@tailwindcss/postcss": "^4",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.3.4",
     "prettier": "^3.9.6",
-    "prettier-plugin-tailwindcss": "^0.8.1",
     "sharp": "^0.35.4",
-    "tailwindcss": "^4",
+    "serve": "^14.2.5",
     "typescript": "^5"
   }
 }
