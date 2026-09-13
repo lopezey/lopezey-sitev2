@@ -1,6 +1,7 @@
 "use client";
 
-import { useCallback, useEffect, useRef } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { wrappedIndex } from "@/lib/motion";
 import { srcSetFor, type Piece } from "@/lib/wall";
 
 type Props<T extends Piece> = {
@@ -21,6 +22,9 @@ export function Lightbox<T extends Piece>({
 }: Props<T>) {
   const dialogRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
+  const closeTimerRef = useRef<number | undefined>(undefined);
+  const [direction, setDirection] = useState<"previous" | "next">("next");
+  const [closing, setClosing] = useState(false);
   // Where focus was before we opened, so it can be handed back on close.
   const returnFocusRef = useRef<HTMLElement | null>(null);
 
@@ -29,11 +33,48 @@ export function Lightbox<T extends Piece>({
 
   const go = useCallback(
     (delta: number) => {
-      if (count === 0) return;
-      onIndex((index + delta + count) % count);
+      if (count === 0 || closing) return;
+      setDirection(delta < 0 ? "previous" : "next");
+      onIndex(wrappedIndex(index, delta, count));
     },
-    [count, index, onIndex],
+    [closing, count, index, onIndex],
   );
+
+  const requestClose = useCallback(() => {
+    if (closing) return;
+    const reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+    if (reducedMotion) {
+      onClose();
+      return;
+    }
+
+    setClosing(true);
+    closeTimerRef.current = window.setTimeout(onClose, 180);
+  }, [closing, onClose]);
+
+  useEffect(
+    () => () => window.clearTimeout(closeTimerRef.current),
+    [],
+  );
+
+  useEffect(() => {
+    if (count < 2) return;
+
+    for (const neighborIndex of [
+      wrappedIndex(index, -1, count),
+      wrappedIndex(index, 1, count),
+    ]) {
+      const neighbor = items[neighborIndex];
+      if (!neighbor) continue;
+      const image = new Image();
+      const srcSet = srcSetFor(neighbor);
+      image.sizes = "90vw";
+      if (srcSet) image.srcset = srcSet;
+      image.src = neighbor.src;
+    }
+  }, [count, index, items]);
 
   // Remember the trigger, move focus in, and lock the page behind the overlay.
   useEffect(() => {
@@ -60,7 +101,7 @@ export function Lightbox<T extends Piece>({
     function onKey(e: KeyboardEvent) {
       if (e.key === "Escape") {
         e.preventDefault();
-        onClose();
+        requestClose();
         return;
       }
       if (e.key === "ArrowLeft") {
@@ -94,20 +135,22 @@ export function Lightbox<T extends Piece>({
 
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
-  }, [go, onClose]);
+  }, [go, requestClose]);
 
   if (!piece) return null;
 
   return (
     <div
-      className="lb"
+      className={["lb", closing ? "is-closing" : ""]
+        .filter(Boolean)
+        .join(" ")}
       role="dialog"
       aria-modal="true"
       aria-label="Image viewer"
       ref={dialogRef}
       // Clicking the backdrop closes; clicks inside the figure don't bubble here.
       onClick={(e) => {
-        if (e.target === e.currentTarget) onClose();
+        if (e.target === e.currentTarget) requestClose();
       }}
     >
       <div className="lb-bar">
@@ -118,13 +161,16 @@ export function Lightbox<T extends Piece>({
           type="button"
           ref={closeRef}
           className="chip t-mono"
-          onClick={onClose}
+          onClick={requestClose}
         >
           Close
         </button>
       </div>
 
-      <figure className="lb-figure">
+      <figure
+        key={piece.id}
+        className={["lb-figure", `lb-${direction}`].join(" ")}
+      >
         {/* Plain <img> for the same reason as Plate: srcSet is the only thing
             standing between a phone and a 2400px photograph. */}
         <img
