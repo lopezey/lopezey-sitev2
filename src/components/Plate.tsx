@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { srcSetFor, type Piece } from "@/lib/wall";
 
 type Props<T extends Piece> = {
@@ -7,6 +8,8 @@ type Props<T extends Piece> = {
   caption: string;
   onOpen: (index: number) => void;
   eager?: boolean;
+  revision?: number;
+  kind?: "drawing" | "photo";
 };
 
 /**
@@ -27,9 +30,23 @@ export function Plate<T extends Piece>({
   caption,
   onOpen,
   eager = false,
+  revision = 0,
+  kind = "drawing",
 }: Props<T>) {
   return (
-    <figure className={`plate plate-${index % 6}`}>
+    <figure
+      className={[
+        "plate",
+        `plate-${index % 6}`,
+        `plate-${kind}`,
+        revision > 0 ? "plate-filtered" : "",
+      ]
+        .filter(Boolean)
+        .join(" ")}
+      style={
+        { "--filter-delay": `${(index % 6) * 45}ms` } as CSSProperties
+      }
+    >
       <button
         type="button"
         className="plate-btn"

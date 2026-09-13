@@ -10,6 +10,7 @@ export function PhotoWall() {
       pieces={photos}
       caption={photoCaption}
       axes={photoAxes}
+      kind="photo"
       noun={{ one: "photograph", many: "photographs" }}
     />
   );

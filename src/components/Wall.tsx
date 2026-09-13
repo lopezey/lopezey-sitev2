@@ -12,6 +12,7 @@ type Props<T extends Piece> = {
   axes?: FilterAxis<T>[];
   /** "piece" / "photograph" — used in the live count. */
   noun?: { one: string; many: string };
+  kind?: "drawing" | "photo";
 };
 
 /** Per-axis selection, as option indices. `null` means "no filter on this axis". */
@@ -34,11 +35,13 @@ export function Wall<T extends Piece>({
   caption,
   axes = [],
   noun = { one: "piece", many: "pieces" },
+  kind = "drawing",
 }: Props<T>) {
   const [selected, setSelected] = useState<Selection>(() =>
     axes.map(() => null),
   );
   const [openId, setOpenId] = useState<string | null>(null);
+  const [filterRevision, setFilterRevision] = useState(0);
   // Whether the currently open plate has a history entry of its own to go back
   // to. Closing should then rewind rather than push a second entry.
   const pushedRef = useRef(false);
@@ -121,6 +124,7 @@ export function Wall<T extends Piece>({
     const next = selected.map((v, i) => (i === axisIndex ? optionIndex : v));
     setSelected(next);
     setOpenId(null);
+    setFilterRevision((revision) => revision + 1);
     // Choosing a filter is not a navigation; it should not cost a Back press.
     writeUrl(next, null, "replace");
   }
@@ -129,6 +133,7 @@ export function Wall<T extends Piece>({
     const next = axes.map(() => null);
     setSelected(next);
     setOpenId(null);
+    setFilterRevision((revision) => revision + 1);
     writeUrl(next, null, "replace");
   }
 
@@ -214,10 +219,12 @@ export function Wall<T extends Piece>({
           </button>
         </div>
       ) : (
-        <div className="gallery">
+        <div className={`gallery gallery-${kind}`}>
           {visible.map((piece, i) => (
             <Plate
-              key={piece.id}
+              key={`${filterRevision}-${piece.id}`}
+              revision={filterRevision}
+              kind={kind}
               piece={piece}
               index={i}
               caption={caption(piece)}

@@ -581,8 +581,24 @@ a {
   }
 
   .wordmark,
-  .rule-ticked {
+  .rule-ticked,
+  .plate-filtered,
+  .plate-filtered .plate-caption,
+  .plate-photo .plate-btn img {
     animation: none !important;
+  }
+
+  .plate-photo .plate-btn img,
+  .sheet-frame img {
+    filter: none !important;
+  }
+
+  .work-title,
+  .work-year,
+  .work-status {
+    --ox: 0px !important;
+    text-shadow: none !important;
+    transform: none !important;
   }
 }
 
@@ -1415,8 +1431,6 @@ main {
   gap: 0.35rem 1.5rem;
   padding: clamp(1.5rem, 3.5vw, 2.5rem) 0;
   text-decoration: none;
-  --ox: 0px;
-  transition: --ox 240ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 /* Grid children default to min-width:auto, which lets a long word push past
@@ -1425,26 +1439,43 @@ main {
   min-width: 0;
 }
 
-.work-row:hover,
-.work-row:focus-visible {
-  --ox: 2.5px;
-}
-
 .work-year,
 .work-status {
+  --ox: 0px;
   color: var(--muted);
   padding-top: 0.5rem;
+  text-shadow:
+    var(--ox) 0 0 var(--accent-r),
+    calc(var(--ox) * -1) 0 0 var(--accent-b);
+  transition: --ox 220ms var(--ease-register);
 }
 
 /* Smaller than a standalone .t-head: this one shares a row with three other
    columns, and a single long word ("GAMIFICATION") set at the full display
    size is wider than its track and collides with the tagline. */
 .work-title {
+  --ox: 0px;
   font-size: clamp(1.5rem, 2.6vw, 2.125rem);
   overflow-wrap: break-word;
   text-shadow:
     var(--ox) 0 0 var(--accent-r),
     calc(var(--ox) * -1) 0 0 var(--accent-b);
+  transition:
+    transform 220ms var(--ease-register),
+    --ox 220ms var(--ease-register);
+}
+
+.work-row:hover .work-title,
+.work-row:focus-visible .work-title {
+  --ox: 2px;
+  transform: translateX(4px);
+}
+
+.work-row:hover .work-year,
+.work-row:hover .work-status,
+.work-row:focus-visible .work-year,
+.work-row:focus-visible .work-status {
+  --ox: 1.5px;
 }
 
 .work-tagline {
@@ -1538,7 +1569,9 @@ main {
 }
 
 .filter-count {
+  min-width: 18ch;
   color: var(--muted);
+  font-variant-numeric: tabular-nums;
   margin: 1.5rem 0 0;
   padding-bottom: clamp(2.5rem, 6vw, 4.5rem);
   border-bottom: 1px solid var(--rule);
@@ -1573,6 +1606,37 @@ main {
   grid-column: 1 / -1;
 }
 
+.plate-filtered {
+  animation: plate-register var(--motion-register) var(--ease-register)
+    var(--filter-delay, 0ms) both;
+}
+
+.plate-filtered .plate-caption {
+  animation: caption-register var(--motion-register) var(--ease-register)
+    var(--filter-delay, 0ms) both;
+}
+
+@keyframes plate-register {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    --ox: 0px;
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes caption-register {
+  from {
+    --ox: 2px;
+  }
+  to {
+    --ox: 0px;
+  }
+}
+
 .plate-btn {
   display: block;
   width: 100%;
@@ -1580,6 +1644,7 @@ main {
   border: 0;
   background: none;
   cursor: zoom-in;
+  overflow: hidden;
   --ox: 0px;
 }
 
@@ -1587,13 +1652,40 @@ main {
   width: 100%;
   height: auto;
   transition:
-    transform 620ms cubic-bezier(0.16, 1, 0.3, 1),
-    filter 620ms cubic-bezier(0.16, 1, 0.3, 1);
+    transform var(--motion-register) var(--ease-register),
+    filter var(--motion-register) var(--ease-register);
 }
 
 .plate-btn:hover img,
 .plate-btn:focus-visible img {
   transform: scale(1.014);
+}
+
+.plate-drawing .plate-btn:hover img,
+.plate-drawing .plate-btn:focus-visible img {
+  filter:
+    drop-shadow(1px 0 0 var(--accent-r))
+    drop-shadow(-1px 0 0 var(--accent-b));
+}
+
+@supports (animation-timeline: view()) {
+  .plate-photo .plate-btn img {
+    animation-name: photo-develop;
+    animation-duration: auto;
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+    animation-timeline: view(block);
+    animation-range: entry 5% cover 26%;
+  }
+}
+
+@keyframes photo-develop {
+  from {
+    filter: saturate(0.45) contrast(0.82);
+  }
+  to {
+    filter: none;
+  }
 }
 
 .plate figcaption {
@@ -1916,6 +2008,11 @@ main {
   gap: 0.5rem;
   text-decoration: none;
   color: var(--muted);
+  transition: transform 90ms var(--ease-register);
+}
+
+.proj-nav-link:active {
+  transform: translateY(1px);
 }
 
 .proj-nav-link .t-sub {
@@ -1971,12 +2068,19 @@ main {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 620ms cubic-bezier(0.16, 1, 0.3, 1);
+  filter: saturate(0.45) contrast(0.82);
+  transition:
+    transform var(--motion-register) var(--ease-register),
+    filter var(--motion-enter) var(--ease-register);
+}
+
+.reveal-img.is-in .sheet-frame img {
+  filter: none;
 }
 
 .sheet-cell:hover .sheet-frame img,
 .sheet-cell:focus-visible .sheet-frame img {
-  transform: scale(1.05);
+  transform: scale(1.025);
 }
 
 .sheet-cell:hover,
