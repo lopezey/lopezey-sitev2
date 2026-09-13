@@ -27,7 +27,9 @@ for (const dir of DIRS) {
   try {
     originals = await originalsIn(dir);
   } catch {
-    console.log(`  · ${path.relative(process.cwd(), dir)} — not present, skipped`);
+    console.log(
+      `  · ${path.relative(process.cwd(), dir)} — not present, skipped`,
+    );
     continue;
   }
 

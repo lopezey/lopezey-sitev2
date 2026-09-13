@@ -1,23 +1,3 @@
-/** Deals a new set without repeating anything currently on the table. */
-export function dealNext<T extends { id: string }>(
-  items: T[],
-  count: number,
-  currentIds: string[],
-  random = Math.random,
-): T[] {
-  const current = new Set(currentIds);
-  const unseen = items.filter((item) => !current.has(item.id));
-  const pool = [...(unseen.length >= count ? unseen : items)];
-  const dealt: T[] = [];
-
-  while (dealt.length < count && pool.length > 0) {
-    const index = Math.floor(random() * pool.length);
-    dealt.push(...pool.splice(index, 1));
-  }
-
-  return dealt;
-}
-
 function shuffled<T>(items: T[], random: () => number): T[] {
   const result = [...items];
 

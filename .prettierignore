@@ -1,0 +1,7 @@
+.agents/
+.claude/
+.next/
+out/
+public/
+assets/
+package-lock.json

@@ -1,36 +1,57 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# lopezey.com
 
-## Getting Started
+Personal portfolio for games, web work, drawings, and photography. It is a
+Next.js 16 App Router project exported as static files and deployed to
+Cloudflare Pages.
 
-First, run the development server:
+## Local development
 
-```bash
+Use the Node version in `.nvmrc`, then install and run the development server:
+
+```sh
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open <http://localhost:3000>. Shared agent skills are canonical in
+`.agents/skills`; `npm install` copies them into `.claude/skills` for Claude
+Code while preserving Claude-only skills.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Content
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Site copy and gallery manifests live in `src/content`. Artwork and photographs
+should be added through the ingestion scripts so dimensions and responsive
+WebP variants stay synchronized:
 
-## Learn More
+```sh
+npm run art -- path/to/drawing.png --year 2026
+npm run photo -- path/to/photo.CR2
+npm run variants
+npm run icons
+```
 
-To learn more about Next.js, take a look at the following resources:
+The scripts print any descriptions or metadata that still need to be filled
+in. Projects and their detail pages are defined in `src/content/projects.ts`.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Verification
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```sh
+npm run verify
+```
 
-## Deploy on Vercel
+This runs unit tests, ESLint, strict TypeScript checks, formatting checks, the
+static build, and exported-site validation. To preview the production export:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```sh
+npm run build
+npm start
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Deployment
+
+Deploy the generated `out/` directory to Cloudflare Pages. The project has no
+server runtime, database, API routes, Server Actions, middleware, or ISR.
+Cloudflare reads response headers from `public/_headers`.
+
+Design and operational notes live in `docs/design-system.md` and
+`docs/site-checklist.md`.

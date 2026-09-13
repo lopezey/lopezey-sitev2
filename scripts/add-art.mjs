@@ -18,6 +18,7 @@ import path from "node:path";
 import process from "node:process";
 import sharp from "sharp";
 import { writeVariants } from "./variants.mjs";
+import { slugifyFilename } from "../src/lib/slug.ts";
 
 const MAX_EDGE = 1800;
 const QUALITY = 82;
@@ -45,14 +46,6 @@ function parseArgs(argv) {
   return { source: positional[0], flags };
 }
 
-function slugify(input) {
-  return input
-    .toLowerCase()
-    .replace(/\.[^.]+$/, "")
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-|-$/g, "");
-}
-
 const { source, flags } = parseArgs(process.argv.slice(2));
 
 if (!source) {
@@ -61,7 +54,7 @@ if (!source) {
   );
 }
 
-const id = slugify(flags.id ?? path.basename(source));
+const id = slugifyFilename(flags.id ?? path.basename(source));
 if (!id) fail(`Could not derive a usable id from "${source}".`);
 
 const year = Number(flags.year ?? new Date().getFullYear());
@@ -75,7 +68,8 @@ let info;
 try {
   const image = sharp(source);
   const meta = await image.metadata();
-  if (!meta.width || !meta.height) fail(`Could not read dimensions of ${source}.`);
+  if (!meta.width || !meta.height)
+    fail(`Could not read dimensions of ${source}.`);
 
   const longEdge = Math.max(meta.width, meta.height);
 
@@ -83,8 +77,10 @@ try {
     // withoutEnlargement: pieces already under the cap keep their native size
     // rather than being upscaled into softness.
     .resize({
-      width: meta.width >= meta.height ? Math.min(longEdge, MAX_EDGE) : undefined,
-      height: meta.height > meta.width ? Math.min(longEdge, MAX_EDGE) : undefined,
+      width:
+        meta.width >= meta.height ? Math.min(longEdge, MAX_EDGE) : undefined,
+      height:
+        meta.height > meta.width ? Math.min(longEdge, MAX_EDGE) : undefined,
       withoutEnlargement: true,
       fit: "inside",
     })

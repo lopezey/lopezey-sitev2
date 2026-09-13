@@ -38,7 +38,7 @@ export type FilterAxis<T extends Piece> = {
  * in the manifests: `/art/foo.webp` has `/art/foo-640.webp` beside it for
  * every ladder step narrower than the original.
  */
-export const WIDTH_LADDER = [400, 640, 800, 1000, 1400, 2000];
+export const WIDTH_LADDER = imageVariants.widths;
 
 /** `foo.webp` at 640 → `foo-640.webp`. The one naming rule, in one place. */
 export function variantSrc(src: string, width: number) {
@@ -57,22 +57,15 @@ export function variantSrc(src: string, width: number) {
  * almost nothing is worse than no second file.
  */
 export function srcSetFor(piece: Piece) {
-  const steps = WIDTH_LADDER.filter((w) => w < piece.width * 0.85);
+  const steps = WIDTH_LADDER.filter(
+    (width) => width < piece.width * imageVariants.nearDuplicateRatio,
+  );
   if (steps.length === 0) return undefined;
 
   return [
     ...steps.map((w) => `${variantSrc(piece.src, w)} ${w}w`),
     `${piece.src} ${piece.width}w`,
   ].join(", ");
-}
-
-/** Lowercase, spaces and slashes to hyphens. Good enough for years and media. */
-export function slugify(value: string) {
-  return value
-    .toLowerCase()
-    .trim()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-|-$/g, "");
 }
 
 /**
@@ -101,3 +94,5 @@ export function axisFrom<T extends Piece, V extends string | number>(
     })),
   };
 }
+import imageVariants from "../../config/image-variants.json" with { type: "json" };
+import { slugify } from "./slug.ts";

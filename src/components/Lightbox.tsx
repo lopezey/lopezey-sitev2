@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { wrappedIndex } from "@/lib/motion";
+import { preloadImage } from "@/lib/preload-image";
 import { srcSetFor, type Piece } from "@/lib/wall";
 
 type Props<T extends Piece> = {
@@ -54,10 +55,7 @@ export function Lightbox<T extends Piece>({
     closeTimerRef.current = window.setTimeout(onClose, 180);
   }, [closing, onClose]);
 
-  useEffect(
-    () => () => window.clearTimeout(closeTimerRef.current),
-    [],
-  );
+  useEffect(() => () => window.clearTimeout(closeTimerRef.current), []);
 
   useEffect(() => {
     if (count < 2) return;
@@ -68,11 +66,7 @@ export function Lightbox<T extends Piece>({
     ]) {
       const neighbor = items[neighborIndex];
       if (!neighbor) continue;
-      const image = new Image();
-      const srcSet = srcSetFor(neighbor);
-      image.sizes = "90vw";
-      if (srcSet) image.srcset = srcSet;
-      image.src = neighbor.src;
+      preloadImage(neighbor, "90vw");
     }
   }, [count, index, items]);
 
@@ -141,9 +135,7 @@ export function Lightbox<T extends Piece>({
 
   return (
     <div
-      className={["lb", closing ? "is-closing" : ""]
-        .filter(Boolean)
-        .join(" ")}
+      className={["lb", closing ? "is-closing" : ""].filter(Boolean).join(" ")}
       role="dialog"
       aria-modal="true"
       aria-label="Image viewer"
@@ -183,9 +175,7 @@ export function Lightbox<T extends Piece>({
           className="lb-img"
           decoding="async"
         />
-        <figcaption className="t-mono lb-caption">
-          {caption(piece)}
-        </figcaption>
+        <figcaption className="t-mono lb-caption">{caption(piece)}</figcaption>
       </figure>
 
       {count > 1 && (

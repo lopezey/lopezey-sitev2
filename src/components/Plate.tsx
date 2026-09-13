@@ -43,9 +43,7 @@ export function Plate<T extends Piece>({
       ]
         .filter(Boolean)
         .join(" ")}
-      style={
-        { "--filter-delay": `${(index % 6) * 45}ms` } as CSSProperties
-      }
+      style={{ "--filter-delay": `${(index % 6) * 45}ms` } as CSSProperties}
     >
       <button
         type="button"

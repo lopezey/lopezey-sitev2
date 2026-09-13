@@ -45,12 +45,12 @@ The existing palette and type system remain unchanged:
 Four named gestures will cover the site. New one-off animations should use one
 of these rather than inventing a fifth visual language.
 
-| Gesture | Meaning | Typical duration |
-| --- | --- | --- |
-| Register | Red/blue channels converge into the key image or text | 520–720ms |
-| Draw | A structural rule grows from left to right | 480–620ms |
-| Develop | A photograph moves from low contrast into its finished exposure | 620–760ms |
-| Press | A control responds to hover, focus, or activation | 90–240ms |
+| Gesture  | Meaning                                                         | Typical duration |
+| -------- | --------------------------------------------------------------- | ---------------- |
+| Register | Red/blue channels converge into the key image or text           | 520–720ms        |
+| Draw     | A structural rule grows from left to right                      | 480–620ms        |
+| Develop  | A photograph moves from low contrast into its finished exposure | 620–760ms        |
+| Press    | A control responds to hover, focus, or activation               | 90–240ms         |
 
 The shared easing remains `cubic-bezier(0.16, 1, 0.3, 1)`. Staggers within a
 group stay between 45ms and 90ms. No animation may change layout properties
@@ -214,5 +214,4 @@ Implementation is complete only when all of the following pass:
 8. The theme remains correct before hydration and after repeated toggles.
 9. There is no horizontal page overflow at desktop or mobile sizes.
 10. Lint, the production build, the exported-site checker, and `git diff
-    --check` all pass.
-
+--check` all pass.

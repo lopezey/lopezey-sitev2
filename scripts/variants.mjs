@@ -13,8 +13,9 @@
 import { readdir, unlink } from "node:fs/promises";
 import path from "node:path";
 import sharp from "sharp";
+import imageVariants from "../config/image-variants.json" with { type: "json" };
 
-export const WIDTH_LADDER = [400, 640, 800, 1000, 1400, 2000];
+export const WIDTH_LADDER = imageVariants.widths;
 
 /** Matches `name-640.webp` so a variant is never mistaken for an original. */
 export const VARIANT_RE = /-(\d+)\.webp$/;
@@ -28,7 +29,9 @@ export const VARIANT_RE = /-(\d+)\.webp$/;
 export async function writeVariants(sourcePath, width, quality = 82) {
   const dir = path.dirname(sourcePath);
   const base = path.basename(sourcePath, ".webp");
-  const steps = WIDTH_LADDER.filter((w) => w < width * 0.85);
+  const steps = WIDTH_LADDER.filter(
+    (candidate) => candidate < width * imageVariants.nearDuplicateRatio,
+  );
 
   for (const w of steps) {
     await sharp(sourcePath)

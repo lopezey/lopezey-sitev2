@@ -1,13 +1,9 @@
 "use client";
 
 import { useCallback, useEffect, useLayoutEffect, useRef } from "react";
+import { themeGround } from "@/lib/theme";
 
 type Theme = "light" | "dark";
-
-const GROUND: Record<Theme, string> = {
-  light: "#f4f1ea",
-  dark: "#111013",
-};
 
 /**
  * useLayoutEffect warns when React renders this on the server during the
@@ -33,10 +29,14 @@ function resolved(): Theme {
 function syncMetaThemeColor(theme: Theme) {
   document
     .querySelectorAll('meta[name="theme-color"]')
-    .forEach((el) => el.setAttribute("content", GROUND[theme]));
+    .forEach((el) => el.setAttribute("content", themeGround[theme]));
 }
 
-export function ThemeToggle({ className = "chip t-mono" }: { className?: string }) {
+export function ThemeToggle({
+  className = "chip t-mono",
+}: {
+  className?: string;
+}) {
   const transitionTimerRef = useRef<number | undefined>(undefined);
   // The inline script in the root layout already set data-theme before paint.
   // Re-applying here covers React Strict Mode's dev-only remount, which resets
@@ -53,10 +53,7 @@ export function ThemeToggle({ className = "chip t-mono" }: { className?: string 
     syncMetaThemeColor(resolved());
   }, []);
 
-  useEffect(
-    () => () => window.clearTimeout(transitionTimerRef.current),
-    [],
-  );
+  useEffect(() => () => window.clearTimeout(transitionTimerRef.current), []);
 
   const toggle = useCallback(() => {
     const next: Theme = resolved() === "dark" ? "light" : "dark";

@@ -22,15 +22,7 @@ export type Project = {
   body: ProjectSection[];
 };
 
-/**
- * Covers live in public/work/ as webp.
- *
- * TODO(eder): the hard facts here (platforms, AI difficulties, player counts,
- * feature lists, links) come from citradox.com and are safe. The narrative
- * sections are drafted in your voice from what the old site said — read them
- * before this is public, especially anything describing how something was
- * built or why. Two specifics I could not verify are flagged inline.
- */
+/** Covers live in public/work/ as webp. */
 export const projects: Project[] = [
   {
     slug: "cribbage",
@@ -56,7 +48,7 @@ export const projects: Project[] = [
         heading: "Why Cribbage is weird",
         body: [
           "Cribbage has an awkward shape for a digital card game. There is a shared crib everyone contributes to before the hand begins, a pegging phase where the running count matters, and then a scoring phase where the same cards mean something different again.",
-    "Putting that online made the rules only half the problem. Up to four players have to agree on which phase the game is in, whose turn it is, what each player is allowed to see, and what happens when somebody drags a card somewhere it should not go."
+          "Putting that online made the rules only half the problem. Up to four players have to agree on which phase the game is in, whose turn it is, what each player is allowed to see, and what happens when somebody drags a card somewhere it should not go.",
         ],
       },
       {
@@ -118,7 +110,7 @@ export const projects: Project[] = [
         heading: "Two people in one run",
         body: [
           "Co-op can run through Steam or through a WebSocket relay I wrote for Cloudflare Workers. Both feed into the same multiplayer layer, so the game does not need a separate set of rules depending on how the two players connected.",
-    "The host owns the world: enemies, damage, rooms and floor progression all come from there, while each player owns their own movement. Joining late, changing floors, losing a connection and leaving a run all turned out to matter just as much as getting two polygons to move around on the same screen."
+          "The host owns the world: enemies, damage, rooms and floor progression all come from there, while each player owns their own movement. Joining late, changing floors, losing a connection and leaving a run all turned out to matter just as much as getting two polygons to move around on the same screen.",
         ],
       },
       {
@@ -212,7 +204,7 @@ export const projects: Project[] = [
     ],
   },
   {
-      slug: "petchart",
+    slug: "petchart",
     title: "PetChart",
     tagline:
       "A pet health-record app for keeping vaccinations, medications, treatments and appointments in one place.",

@@ -1,6 +1,7 @@
 import { ImageResponse } from "next/og";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
+import { themeAccent } from "@/lib/theme";
 
 export const alt = "lopezey";
 export const size = { width: 1200, height: 630 };
@@ -15,8 +16,8 @@ const display = await readFile(
 
 const INK = "#111013";
 const PAPER = "#f0ede6";
-const RED = "#ff3b45";
-const BLUE = "#4d7dff";
+const RED = themeAccent.dark.red;
+const BLUE = themeAccent.dark.blue;
 
 const wordStyle = {
   position: "absolute" as const,

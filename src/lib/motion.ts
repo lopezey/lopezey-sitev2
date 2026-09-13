@@ -7,10 +7,7 @@ export type RotationState = {
 
 export function shouldRotate(state: RotationState) {
   return (
-    state.visible &&
-    !state.paused &&
-    !state.hidden &&
-    !state.reducedMotion
+    state.visible && !state.paused && !state.hidden && !state.reducedMotion
   );
 }
 

@@ -24,6 +24,7 @@ import path from "node:path";
 import process from "node:process";
 import sharp from "sharp";
 import { writeVariants } from "./variants.mjs";
+import { slugifyFilename } from "../src/lib/slug.ts";
 
 const MAX_EDGE = 2400;
 const QUALITY = 82;
@@ -34,14 +35,6 @@ const RAW_EXT = new Set([".cr2", ".cr3", ".jpg", ".jpeg", ".tif", ".tiff"]);
 function fail(message) {
   console.error(`\n  ✗ ${message}\n`);
   process.exit(1);
-}
-
-function slugify(input) {
-  return input
-    .toLowerCase()
-    .replace(/\.[^.]+$/, "")
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-|-$/g, "");
 }
 
 // --- TIFF/EXIF ---------------------------------------------------------------
@@ -86,7 +79,9 @@ function readExif(buf) {
 
       if (type === 2 && valueOffset + n <= buf.length) {
         // ASCII, NUL-terminated.
-        out[name] = buf.toString("ascii", valueOffset, valueOffset + n - 1).trim();
+        out[name] = buf
+          .toString("ascii", valueOffset, valueOffset + n - 1)
+          .trim();
       } else if (type === 3) {
         out[name] = u16(e + 8);
       } else if (type === 4) {
@@ -110,7 +105,9 @@ function rotationFor(orientation) {
 
 function formatExposure(seconds) {
   if (!seconds) return "";
-  return seconds < 1 ? `1/${Math.round(1 / seconds)}s` : `${+seconds.toFixed(1)}s`;
+  return seconds < 1
+    ? `1/${Math.round(1 / seconds)}s`
+    : `${+seconds.toFixed(1)}s`;
 }
 
 /**
@@ -122,7 +119,7 @@ function formatExposure(seconds) {
  */
 async function extractPreview(buf) {
   const candidates = [];
-  for (let i = buf.indexOf("\xff\xd8\xff", 0, "binary"); i >= 0; ) {
+  for (let i = buf.indexOf("\xff\xd8\xff", 0, "binary"); i >= 0;) {
     const end = buf.indexOf("\xff\xd9", i + 3, "binary");
     if (end > 0) candidates.push({ start: i, end: end + 2, size: end + 2 - i });
     i = buf.indexOf("\xff\xd8\xff", i + 3, "binary");
@@ -167,7 +164,7 @@ async function processFile(source, explicitId) {
     }
   }
 
-  const id = slugify(explicitId ?? path.basename(source));
+  const id = slugifyFilename(explicitId ?? path.basename(source));
   if (!id) throw new Error(`Could not derive an id from "${source}".`);
 
   const angle = rotationFor(exif.orientation);
@@ -175,7 +172,12 @@ async function processFile(source, explicitId) {
 
   const info = await sharp(input)
     .rotate(angle)
-    .resize({ width: MAX_EDGE, height: MAX_EDGE, fit: "inside", withoutEnlargement: true })
+    .resize({
+      width: MAX_EDGE,
+      height: MAX_EDGE,
+      fit: "inside",
+      withoutEnlargement: true,
+    })
     .webp({ quality: QUALITY })
     .toFile(outPath);
 
@@ -308,7 +310,9 @@ for (const file of files) {
     results.push(r);
     const vars = r.variants.length ? `  +${r.variants.length} variants` : "";
     const rot = r.rotated ? `  rotated ${r.rotated}°` : "";
-    console.log(`  ✓ ${r.id}  ${r.width}×${r.height}  ${r.sizeKb} KB${vars}${rot}`);
+    console.log(
+      `  ✓ ${r.id}  ${r.width}×${r.height}  ${r.sizeKb} KB${vars}${rot}`,
+    );
   } catch (error) {
     console.error(`  ✗ ${path.basename(file)}: ${error.message}`);
   }

@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Lightbox } from "./Lightbox";
 import { Plate } from "./Plate";
 import type { FilterAxis, Piece } from "@/lib/wall";
+import { buildWallUrl, parseWallUrl, type WallSelection } from "@/lib/wall-url";
 
 type Props<T extends Piece> = {
   pieces: T[];
@@ -16,8 +17,6 @@ type Props<T extends Piece> = {
 };
 
 /** Per-axis selection, as option indices. `null` means "no filter on this axis". */
-type Selection = (number | null)[];
-
 /**
  * The exhibition wall: filter chips, the six-position plate rhythm, and the
  * lightbox.
@@ -37,7 +36,7 @@ export function Wall<T extends Piece>({
   noun = { one: "piece", many: "pieces" },
   kind = "drawing",
 }: Props<T>) {
-  const [selected, setSelected] = useState<Selection>(() =>
+  const [selected, setSelected] = useState<WallSelection>(() =>
     axes.map(() => null),
   );
   const [openId, setOpenId] = useState<string | null>(null);
@@ -47,43 +46,15 @@ export function Wall<T extends Piece>({
   const pushedRef = useRef(false);
 
   /** URL → state. The single parser, used on mount and on every popstate. */
-  const readUrl = useCallback(() => {
-    const params = new URLSearchParams(window.location.search);
-    const nextSelected: Selection = axes.map((axis) => {
-      const slug = params.get(axis.key);
-      if (slug === null) return null;
-      const i = axis.options.findIndex((o) => o.slug === slug);
-      return i === -1 ? null : i;
-    });
-
-    const plate = params.get("plate");
-    const piece = plate ? pieces.find((p) => p.id === plate) : undefined;
-
-    // A linked plate outranks the filters it arrived with: if the two
-    // disagree, show the plate and drop the filters rather than 404 the link.
-    if (piece) {
-      const hidden = axes.some((axis, i) => {
-        const choice = nextSelected[i];
-        return choice !== null && !axis.options[choice].match(piece);
-      });
-      if (hidden) return { selected: axes.map(() => null), openId: piece.id };
-    }
-
-    return { selected: nextSelected, openId: piece ? piece.id : null };
-  }, [axes, pieces]);
+  const readUrl = useCallback(
+    () => parseWallUrl(window.location.search, axes, pieces),
+    [axes, pieces],
+  );
 
   /** state → URL. Keeps params in axis order so links are stable. */
   const writeUrl = useCallback(
-    (next: Selection, plate: string | null, mode: "push" | "replace") => {
-      const params = new URLSearchParams();
-      axes.forEach((axis, i) => {
-        const choice = next[i];
-        if (choice !== null) params.set(axis.key, axis.options[choice].slug);
-      });
-      if (plate) params.set("plate", plate);
-
-      const query = params.toString();
-      const url = `${window.location.pathname}${query ? `?${query}` : ""}`;
+    (next: WallSelection, plate: string | null, mode: "push" | "replace") => {
+      const url = buildWallUrl(window.location.pathname, next, plate, axes);
       if (mode === "push") window.history.pushState(null, "", url);
       else window.history.replaceState(null, "", url);
     },

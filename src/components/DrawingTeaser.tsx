@@ -5,6 +5,7 @@ import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { caption, drawings, type Drawing } from "@/content/art";
 import { dealFromQueue } from "@/lib/deal";
 import { shouldRotate } from "@/lib/motion";
+import { preloadImage } from "@/lib/preload-image";
 import { srcSetFor } from "@/lib/wall";
 
 const initialIds = ["red-glove", "offset", "hillside", "witch-cat"];
@@ -14,11 +15,7 @@ const teaserSizes = "(max-width: 700px) 72vw, 24vw";
 async function preloadDrawings(nextDrawings: Drawing[]) {
   const results = await Promise.all(
     nextDrawings.map(async (drawing) => {
-      const image = new Image();
-      const srcSet = srcSetFor(drawing);
-      image.sizes = teaserSizes;
-      if (srcSet) image.srcset = srcSet;
-      image.src = drawing.src;
+      const image = preloadImage(drawing, teaserSizes);
 
       try {
         await image.decode();
@@ -179,51 +176,51 @@ export function DrawingTeaser() {
                 } as CSSProperties
               }
             >
-            <Link href={`/art/?plate=${drawing.id}`} className="teaser-plate">
-              <span className="teaser-image">
-                {/* The static export needs the hand-built srcSet that next/image
+              <Link href={`/art/?plate=${drawing.id}`} className="teaser-plate">
+                <span className="teaser-image">
+                  {/* The static export needs the hand-built srcSet that next/image
                     removes when optimization is disabled. */}
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  className="teaser-image-key"
-                  src={drawing.src}
-                  srcSet={srcSetFor(drawing)}
-                  alt={drawing.alt}
-                  width={drawing.width}
-                  height={drawing.height}
-                  sizes={teaserSizes}
-                  loading="lazy"
-                  decoding="async"
-                />
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  className="teaser-channel teaser-channel-red"
-                  src={drawing.src}
-                  srcSet={srcSetFor(drawing)}
-                  alt=""
-                  aria-hidden="true"
-                  width={drawing.width}
-                  height={drawing.height}
-                  sizes={teaserSizes}
-                  loading="lazy"
-                  decoding="async"
-                />
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  className="teaser-channel teaser-channel-blue"
-                  src={drawing.src}
-                  srcSet={srcSetFor(drawing)}
-                  alt=""
-                  aria-hidden="true"
-                  width={drawing.width}
-                  height={drawing.height}
-                  sizes={teaserSizes}
-                  loading="lazy"
-                  decoding="async"
-                />
-              </span>
-              <span className="t-mono plate-caption">{caption(drawing)}</span>
-            </Link>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    className="teaser-image-key"
+                    src={drawing.src}
+                    srcSet={srcSetFor(drawing)}
+                    alt={drawing.alt}
+                    width={drawing.width}
+                    height={drawing.height}
+                    sizes={teaserSizes}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    className="teaser-channel teaser-channel-red"
+                    src={drawing.src}
+                    srcSet={srcSetFor(drawing)}
+                    alt=""
+                    aria-hidden="true"
+                    width={drawing.width}
+                    height={drawing.height}
+                    sizes={teaserSizes}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    className="teaser-channel teaser-channel-blue"
+                    src={drawing.src}
+                    srcSet={srcSetFor(drawing)}
+                    alt=""
+                    aria-hidden="true"
+                    width={drawing.width}
+                    height={drawing.height}
+                    sizes={teaserSizes}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </span>
+                <span className="t-mono plate-caption">{caption(drawing)}</span>
+              </Link>
             </li>
           );
         })}

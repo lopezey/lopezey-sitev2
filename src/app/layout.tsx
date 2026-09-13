@@ -3,6 +3,7 @@ import { Archivo, JetBrains_Mono, Newsreader } from "next/font/google";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { site } from "@/content/site";
+import { themeGround } from "@/lib/theme";
 import "./globals.css";
 
 /**
@@ -64,8 +65,8 @@ export const metadata: Metadata = {
  */
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f4f1ea" },
-    { media: "(prefers-color-scheme: dark)", color: "#111013" },
+    { media: "(prefers-color-scheme: light)", color: themeGround.light },
+    { media: "(prefers-color-scheme: dark)", color: themeGround.dark },
   ],
 };
 

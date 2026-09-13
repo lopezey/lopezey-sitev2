@@ -65,7 +65,9 @@ export function Nav() {
   const onWordmark = (e: React.MouseEvent) => {
     if (pathname !== "/") return;
     e.preventDefault();
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
     window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
   };
 

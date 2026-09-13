@@ -22,12 +22,13 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import process from "node:process";
 import sharp from "sharp";
+import { lightGroundRgb } from "../src/lib/theme.ts";
 
 const root = process.cwd();
 const SOURCE = path.join(root, "src", "app", "icon.svg");
 
 /** The sheet the mark is printed on. Matches --ground in the light theme. */
-const PAPER = { r: 244, g: 241, b: 234, alpha: 1 };
+const PAPER = lightGroundRgb;
 
 async function square(size) {
   return (
@@ -75,11 +76,7 @@ function ico(images) {
     offset += data.length;
   }
 
-  return Buffer.concat([
-    header,
-    ...entries,
-    ...images.map((i) => i.data),
-  ]);
+  return Buffer.concat([header, ...entries, ...images.map((i) => i.data)]);
 }
 
 async function write(file, data) {
@@ -98,7 +95,10 @@ async function main() {
   // 180 is the size iOS asks for. It squares and rounds the corners itself,
   // and it does not honour transparency, which is why everything above
   // flattens onto the paper colour.
-  await write(path.join(root, "src", "app", "apple-icon.png"), await square(180));
+  await write(
+    path.join(root, "src", "app", "apple-icon.png"),
+    await square(180),
+  );
 
   await write(
     path.join(root, "src", "app", "favicon.ico"),

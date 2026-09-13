@@ -8,7 +8,7 @@ CSS is right and this file is stale.
 Two of Eder's own drawings — `offset.webp` and `green-hair.webp` — use RGB
 channel misregistration: a red ghost and a blue ghost flanking a black line.
 The site takes that as its identity. Every emphasis, hover, focus and reveal is
-some amount of *out of register*, resolving to *in register*.
+some amount of _out of register_, resolving to _in register_.
 
 The palette is sampled from the drawings rather than chosen: ink black, warm
 bone grounds, hot crimson, hard blue, cyan skies.
@@ -20,35 +20,31 @@ Defined on `:root` in light, overridden in two places for dark: a
 a `:root[data-theme="dark"]` block so an explicit choice wins in both
 directions.
 
-| Token | Light | Dark |
-|---|---|---|
-| `--ground` | `#f4f1ea` | `#111013` |
+| Token             | Light     | Dark      |
+| ----------------- | --------- | --------- |
+| `--ground`        | `#f4f1ea` | `#111013` |
 | `--ground-raised` | `#fbf9f4` | `#191820` |
-| `--ink` | `#141317` | `#f0ede6` |
-| `--muted` | `#5f5d66` | `#9b98a3` |
-| `--rule` | ink @ 14% | ink @ 18% |
-| `--rule-strong` | ink @ 32% | ink @ 38% |
-| `--accent-r` | `#d51a23` | `#ff3b45` |
-| `--accent-b` | `#1b4fe0` | `#4d7dff` |
-| `--cyan` | `#28c8e8` | `#28c8e8` |
+| `--ink`           | `#141317` | `#f0ede6` |
+| `--muted`         | `#5f5d66` | `#9b98a3` |
+| `--rule`          | ink @ 14% | ink @ 18% |
+| `--rule-strong`   | ink @ 32% | ink @ 38% |
+| `--accent-r`      | `#d51a23` | `#ff3b45` |
+| `--accent-b`      | `#1b4fe0` | `#4d7dff` |
 
 Light is the native mode: most paintings sit on bone grounds and meet the page
 without a card around them. Note that a few pieces (`witch-cat`, `offset`) have
 pure-white grounds, so they read as a white plate on bone — deliberate, and
 consistent with the printed-matter reference.
 
-`--cyan` is defined and reserved but currently unused in the UI; it exists so a
-third channel is available without re-deriving it.
-
 ## Type
 
 Three faces, one job each, all self-hosted at build time by `next/font/google`.
 
-| Face | Variable | Used for |
-|---|---|---|
-| Archivo (with `wdth` axis) | `--font-archivo` | `.t-display`, `.t-head`, `.t-sub`, wordmark |
-| Newsreader | `--font-newsreader` | body prose |
-| JetBrains Mono | `--font-jetbrains` | `.t-mono` — labels, years, mediums, filters |
+| Face                       | Variable            | Used for                                    |
+| -------------------------- | ------------------- | ------------------------------------------- |
+| Archivo (with `wdth` axis) | `--font-archivo`    | `.t-display`, `.t-head`, `.t-sub`, wordmark |
+| Newsreader                 | `--font-newsreader` | body prose                                  |
+| JetBrains Mono             | `--font-jetbrains`  | `.t-mono` — labels, years, mediums, filters |
 
 Archivo **must** request `axes: ["wdth"]`. Without it only the weight axis
 ships and the `font-stretch: 125%` in `.t-display` silently does nothing.
@@ -60,7 +56,7 @@ Classes: `.t-display` (clamp 2.75→6.5rem, uppercase, stretch 125%), `.t-head`,
 ## The offset
 
 `--ox` is a registered custom property (`@property`, `<length>`). Registration
-is what makes it *transitionable* — an unregistered custom property would jump
+is what makes it _transitionable_ — an unregistered custom property would jump
 between values instead of animating. Every split reads this one variable:
 
 ```css
@@ -69,15 +65,15 @@ text-shadow:
   calc(var(--ox) * -1) 0 0 var(--accent-b);
 ```
 
-| Class | Behavior |
-|---|---|
-| `.split` | Wires up the shadow; `--ox: 0` at rest |
-| `.split-on` | Holds a permanent `0.055em` split — page titles |
-| `.split-hover` | 2px on hover/focus |
-| `.link` | 1.5px split plus an underline that draws from the left |
+| Class            | Behavior                                               |
+| ---------------- | ------------------------------------------------------ |
+| `.split`         | Wires up the shadow; `--ox: 0` at rest                 |
+| `.split-on`      | Holds a permanent `0.055em` split — page titles        |
+| `.split-hover`   | 2px on hover/focus                                     |
+| `.link`          | 1.5px split plus an underline that draws from the left |
 | `.btn` / `.chip` | 2px on hover; `.chip[aria-pressed="true"]` stays split |
-| `.reveal` | Enters at 3px + 8px offset, settles to 0 |
-| `.reveal-img` | Images enter from 10px and settle by transform only |
+| `.reveal`        | Enters at 3px + 8px offset, settles to 0               |
+| `.reveal-img`    | Images enter from 10px and settle by transform only    |
 
 Easing is `cubic-bezier(.16, 1, .3, 1)` throughout. Durations: 200ms
 (controls), 240–320ms (hover), 620–720ms (reveals).
@@ -115,11 +111,11 @@ immediately visible. The user-driven scroll hairline remains.
 
 ## Layout
 
-`.wrap` (78rem) and `.wrap-narrow` (46rem); `.section` for vertical rhythm.
+`.wrap` (78rem) contains page content; `.section` supplies vertical rhythm.
 `.rule-ticked` is a hairline with a registration tick at each end.
 
 **The wall** (`.gallery`) is a 12-column grid with a six-position rhythm —
-`.plate-0` … `.plate-5` — applied from the index within the *filtered* list.
+`.plate-0` … `.plate-5` — applied from the index within the _filtered_ list.
 Composition therefore survives filtering rather than being attached to any
 particular piece. Below 48rem every plate is full width.
 
@@ -194,10 +190,10 @@ next/image emits no `srcSet` and deletes any that is passed to it (see
 are generated at ingest time where sharp is already open.
 
 `scripts/variants.mjs` writes `name-640.webp` and friends beside each original
-for every ladder step narrower than it; `srcSetFor()` in `src/lib/wall.ts`
-builds the matching `srcSet`. Nothing about variants is recorded in the
-manifests — both sides derive the filename the same way, and the two ladders
-agreeing is the contract. `npm run variants` rebuilds them all.
+for every configured ladder step narrower than it; `srcSetFor()` in
+`src/lib/wall.ts` builds the matching `srcSet`. Both read widths and the
+near-duplicate threshold from `config/image-variants.json`. `npm run variants`
+rebuilds every derivative.
 
 ## Gallery URLs
 

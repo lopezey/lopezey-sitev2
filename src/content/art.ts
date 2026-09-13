@@ -40,7 +40,7 @@ export function caption(d: Drawing): string {
  * arranged to keep the gallery from settling into two separate blocks.
  */
 export const drawings: Drawing[] = [
-   {
+  {
     id: "freiren",
     title: "Frieren",
     year: 2026,
@@ -80,7 +80,7 @@ export const drawings: Drawing[] = [
     width: 1800,
     height: 1800,
   },
-    {
+  {
     id: "witch-cat",
     title: "Rem",
     year: 2026,
@@ -100,7 +100,7 @@ export const drawings: Drawing[] = [
     width: 300,
     height: 300,
   },
-    {
+  {
     id: "asuka",
     title: "Asuka",
     year: 2026,
@@ -110,7 +110,7 @@ export const drawings: Drawing[] = [
     width: 1800,
     height: 1800,
   },
-    {
+  {
     id: "hillside",
     title: "yoru",
     year: 2025,
