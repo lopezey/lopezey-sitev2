@@ -160,14 +160,25 @@ export function DrawingTeaser() {
       </div>
 
       <ul className="teaser-strip" tabIndex={0} aria-label="Selected drawings">
-        {selected.map((drawing, index) => (
-          <li
-            key={`${shuffleRound}-${drawing.id}`}
-            className={["teaser-item", shuffleRound ? "is-dealt" : ""]
-              .filter(Boolean)
-              .join(" ")}
-            style={{ "--shuffle-delay": `${index * 65}ms` } as CSSProperties}
-          >
+        {selected.map((drawing, index) => {
+          const imageEnd = Math.min(
+            125,
+            (drawing.height / drawing.width) * 100,
+          );
+
+          return (
+            <li
+              key={`${shuffleRound}-${drawing.id}`}
+              className={["teaser-item", shuffleRound ? "is-dealt" : ""]
+                .filter(Boolean)
+                .join(" ")}
+              style={
+                {
+                  "--image-end": `${imageEnd}cqi`,
+                  "--shuffle-delay": `${index * 65}ms`,
+                } as CSSProperties
+              }
+            >
             <Link href={`/art/?plate=${drawing.id}`} className="teaser-plate">
               <span className="teaser-image">
                 {/* The static export needs the hand-built srcSet that next/image
@@ -213,8 +224,9 @@ export function DrawingTeaser() {
               </span>
               <span className="t-mono plate-caption">{caption(drawing)}</span>
             </Link>
-          </li>
-        ))}
+            </li>
+          );
+        })}
       </ul>
     </div>
   );

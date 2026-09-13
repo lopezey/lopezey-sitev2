@@ -134,9 +134,12 @@ deliberately not a second copy of the drawings reel — two identical scrollers
 back to back would read as filler, and the sheet is a photographic form that
 earns its own place.
 
-**The drawings reel** uses fixed 4:5 frames with `object-fit: contain` and a
-two-line caption reserve. That keeps its height—and therefore the Photographs
-section position—constant even when portrait and landscape work are mixed.
+**The drawings reel** uses fixed 4:5 reservations with `object-fit: contain`
+and a two-line caption reserve. Each caption is positioned 14px below the
+visible artwork using its source aspect ratio; any unused reservation falls
+below the caption and blends into the page. That keeps the reel height—and
+therefore the Photographs section position—constant even when portrait and
+landscape work are mixed.
 The reel deals four new drawings every eight seconds while it is visible. It
 pauses while offscreen, in a hidden tab, on hover, on keyboard focus, or when
 reduced motion is requested. A deal is committed only after every candidate

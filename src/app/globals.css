@@ -1331,8 +1331,14 @@ main {
   scroll-snap-align: start;
 }
 
+.teaser-item {
+  container-type: inline-size;
+}
+
 .teaser-plate {
+  position: relative;
   display: block;
+  min-height: calc(125cqi + 0.875rem + 3.1em);
   text-decoration: none;
   --ox: 0px;
 }
@@ -1468,6 +1474,14 @@ main {
     var(--ox) 0 0 var(--accent-r),
     calc(var(--ox) * -1) 0 0 var(--accent-b);
   transition: --ox 240ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.teaser-plate .plate-caption {
+  position: absolute;
+  top: calc(var(--image-end) + 0.875rem);
+  inset-inline-start: 0;
+  width: 100%;
+  margin-top: 0;
 }
 
 /* ==========================================================================
