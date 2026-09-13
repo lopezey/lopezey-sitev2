@@ -847,7 +847,7 @@ a {
    scrollport fresh on every event, so a viewport that changes size under it is
    simply the next frame's number rather than a reset. It is one rAF-coalesced
    custom property write feeding two composited transforms, which is a fair
-   price for the same behaviour in every engine. */
+   price for the same behavior in every engine. */
 
 /* --------------------------------------------------------------------------
    Section headings arrive out of register.

@@ -36,33 +36,23 @@ export function caption(d: Drawing): string {
  * quality 82. Add new work with `npm run art -- <file>`, which writes the
  * entry below for you.
  *
- * Order is exhibition order. Painted work and line art alternate so the
- * gallery does not settle into two separate blocks.
+ * Newest work appears first. Within each year, painted work and line art are
+ * arranged to keep the gallery from settling into two separate blocks.
  */
 export const drawings: Drawing[] = [
-  {
-    id: "witch-cat",
-    title: "Rem", // ← your title here; empty shows "Untitled"
+   {
+    id: "freiren",
+    title: "Frieren",
     year: 2026,
     medium: "Digital",
-    src: "/art/witch-cat.webp",
-    alt: "A small black cat with glowing pale blue eyes, wearing a purple wizard hat and cloak, with large purple ears.",
-    width: 1800,
-    height: 1800,
-  },
-  {
-    id: "guitar",
-    title: "", // ← your title here; empty shows "Untitled"
-    year: 2025,
-    medium: "Line art",
-    src: "/art/guitar.webp",
-    alt: "Loose multicolored line drawing of a figure playing an acoustic guitar, doubled and offset over stacked pale green, yellow and white rectangles.",
+    src: "/art/freiren.webp",
+    alt: "Close-up portrait of Frieren, a white-haired elf with green eyes and a white and gold robe, against a textured green background.",
     width: 1800,
     height: 1800,
   },
   {
     id: "red-glove",
-    title: "Mina", // ← your title here; empty shows "Untitled"
+    title: "Mina",
     year: 2026,
     medium: "Digital",
     src: "/art/red-glove.webp",
@@ -71,18 +61,58 @@ export const drawings: Drawing[] = [
     height: 1800,
   },
   {
-    id: "beam-kick",
-    title: "", // ← your title here; empty shows "Untitled"
+    id: "mirrored",
+    title: "Mirrored",
     year: 2026,
-    medium: "Line art",
-    src: "/art/beam-kick.webp",
-    alt: "Line drawing of a figure in glasses thrusting one arm toward the viewer in steep foreshortening, cut across by yellow, green and red beams on a pale green ground.",
-    width: 1284,
-    height: 1284,
+    medium: "Digital",
+    src: "/art/mirrored.webp",
+    alt: "Two figures in school uniforms mirrored against a violet background, one inverted above the other, with chromatic fringing and red spatter.",
+    width: 1273,
+    height: 1800,
   },
   {
+    id: "green-hair",
+    title: "A.B.A.",
+    year: 2026,
+    medium: "Digital",
+    src: "/art/green-hair.webp",
+    alt: "Close crop of a green-haired character in a white headband against a flat blue background, with a hand-lettered sign behind them.",
+    width: 1800,
+    height: 1800,
+  },
+    {
+    id: "witch-cat",
+    title: "Rem",
+    year: 2026,
+    medium: "Digital",
+    src: "/art/witch-cat.webp",
+    alt: "A small black cat with glowing pale blue eyes, wearing a purple wizard hat and cloak, with large purple ears.",
+    width: 1800,
+    height: 1800,
+  },
+  {
+    id: "party-monster",
+    title: "Lil' Helper",
+    year: 2026,
+    medium: "Digital",
+    src: "/art/party-monster.webp",
+    alt: "A tiny scruffy blue creature with two big pale eyes and a striped party hat, drawn at small scale with heavy color fringing.",
+    width: 300,
+    height: 300,
+  },
+    {
+    id: "asuka",
+    title: "Asuka",
+    year: 2026,
+    medium: "Digital",
+    src: "/art/asuka.webp",
+    alt: "An orange-haired character in a red plugsuit grinning widely and pointing at her own cheek, against a dark gray background.",
+    width: 1800,
+    height: 1800,
+  },
+    {
     id: "hillside",
-    title: "Hillside", // ← your title here; empty shows "Untitled"
+    title: "yoru",
     year: 2025,
     medium: "Digital",
     src: "/art/hillside.webp",
@@ -92,7 +122,7 @@ export const drawings: Drawing[] = [
   },
   {
     id: "freckles",
-    title: "", // ← your title here; empty shows "Untitled"
+    title: "",
     year: 2025,
     medium: "Line art",
     src: "/art/freckles.webp",
@@ -101,18 +131,18 @@ export const drawings: Drawing[] = [
     height: 1800,
   },
   {
-    id: "mirrored",
-    title: "", // ← your title here; empty shows "Untitled"
-    year: 2026,
-    medium: "Digital",
-    src: "/art/mirrored.webp",
-    alt: "Two figures in school uniforms mirrored against a violet background, one inverted above the other, with chromatic fringing and red spatter.",
-    width: 1273,
-    height: 1800,
+    id: "beam-kick",
+    title: "",
+    year: 2025,
+    medium: "Line art",
+    src: "/art/beam-kick.webp",
+    alt: "Line drawing of a figure in glasses thrusting one arm toward the viewer in steep foreshortening, cut across by yellow, green and red beams on a pale green ground.",
+    width: 1284,
+    height: 1284,
   },
   {
     id: "peace-sign",
-    title: "", // ← your title here; empty shows "Untitled"
+    title: "",
     year: 2025,
     medium: "Line art",
     src: "/art/peace-sign.webp",
@@ -121,54 +151,24 @@ export const drawings: Drawing[] = [
     height: 1284,
   },
   {
-    id: "green-hair",
-    title: "A.B.A.", // ← your title here; empty shows "Untitled"
-    year: 2026,
-    medium: "Digital",
-    src: "/art/green-hair.webp",
-    alt: "Close crop of a green-haired character in a white headband against a flat blue background, with a hand-lettered sign behind them.",
+    id: "guitar",
+    title: "party",
+    year: 2025,
+    medium: "Line art",
+    src: "/art/guitar.webp",
+    alt: "Loose multicolored line drawing of a figure playing an acoustic guitar, doubled and offset over stacked pale green, yellow and white rectangles.",
     width: 1800,
     height: 1800,
   },
   {
     id: "offset",
-    title: "", // ← your title here; empty shows "Untitled"
+    title: "mood",
     year: 2024,
     medium: "Line art",
     src: "/art/offset.webp",
     alt: "Line drawing of a bespectacled figure with bobbed hair resting their chin on clasped hands, the linework tripled and offset in red, black and blue.",
     width: 1284,
     height: 1528,
-  },
-  {
-    id: "elf",
-    title: "Frieren", // ← your title here; empty shows "Untitled"
-    year: 2026,
-    medium: "Digital",
-    src: "/art/elf.webp",
-    alt: "A pale, long-eared elf with white hair and green eyes in a white and gold robe, against a soft green background.",
-    width: 1284,
-    height: 1276,
-  },
-  {
-    id: "asuka",
-    title: "Asuka", // ← your title here; empty shows "Untitled"
-    year: 2026,
-    medium: "Digital",
-    src: "/art/asuka.webp",
-    alt: "An orange-haired character in a red plugsuit grinning widely and pointing at her own cheek, against a dark gray background.",
-    width: 1800,
-    height: 1800,
-  },
-  {
-    id: "party-monster",
-    title: "Lil' Helper", // ← your title here; empty shows "Untitled"
-    year: 2026,
-    medium: "Digital",
-    src: "/art/party-monster.webp",
-    alt: "A tiny scruffy blue creature with two big pale eyes and a striped party hat, drawn at small scale with heavy color fringing.",
-    width: 300,
-    height: 300,
   },
 ];
 
@@ -177,8 +177,16 @@ export const drawings: Drawing[] = [
  * ever narrows to a single value, so the filters never offer a lone choice.
  */
 export const artAxes = [
-  axisFrom<Drawing, number>("Year", drawings, (d) => d.year, (a, b) => b - a),
-  axisFrom<Drawing, string>("Medium", drawings, (d) => d.medium, (a, b) =>
-    a.localeCompare(b),
+  axisFrom<Drawing, number>(
+    "Year",
+    drawings,
+    (d) => d.year,
+    (a, b) => b - a,
+  ),
+  axisFrom<Drawing, string>(
+    "Medium",
+    drawings,
+    (d) => d.medium,
+    (a, b) => a.localeCompare(b),
   ),
 ].filter((axis) => axis !== null);

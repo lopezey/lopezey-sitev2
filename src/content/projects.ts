@@ -90,7 +90,7 @@ export const projects: Project[] = [
     links: {},
     cover: {
       src: "/work/shapes.webp",
-      alt: "Shapes in play: a white triangle and a hexagon outlined on a dim blue arena floor, with the player's sides, armour, damage and speed listed in the top left and a minimap top right.",
+      alt: "Shapes in play: a white triangle and a hexagon outlined on a dim blue arena floor, with the player's sides, armor, damage and speed listed in the top left and a minimap top right.",
       width: 1152,
       height: 648,
     },
@@ -108,10 +108,10 @@ export const projects: Project[] = [
         ],
         list: [
           "Five rooms before the boss, drawn from combat, treasure, shop and challenge",
-          "One weapon, one ability, one set of armour, with no backpack: picking something up swaps it and drops the old one at your feet",
+          "One weapon, one ability, one set of armor, with no backpack: picking something up swaps it and drops the old one at your feet",
           "Passive items stack, and proc chances stack hyperbolically, so no number of copies ever reaches certainty",
-          "Elite prefixes bolted onto ordinary enemies, armoured through to splitting, always visibly marked",
-          "Ten biomes told apart by the colour and reach of their light rather than by their floor tiles",
+          "Elite prefixes bolted onto ordinary enemies, armored through to splitting, always visibly marked",
+          "Ten biomes told apart by the color and reach of their light rather than by their floor tiles",
         ],
       },
       {
@@ -124,7 +124,7 @@ export const projects: Project[] = [
       {
         heading: "Where it stands",
         body: [
-          "This is what I am working on now, and nothing is public yet. The parts that are pure arithmetic run headless under unit tests: stat derivation, armour layers, the item table, and the floor layout.",
+          "This is what I am working on now, and nothing is public yet. The parts that are pure arithmetic run headless under unit tests: stat derivation, armor layers, the item table, and the floor layout.",
         ],
       },
     ],
