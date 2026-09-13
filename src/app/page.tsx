@@ -1,17 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { DrawingTeaser } from "@/components/DrawingTeaser";
 import { Reveal } from "@/components/Reveal";
-import { caption, drawings } from "@/content/art";
 import { photos } from "@/content/photos";
 import { projects } from "@/content/projects";
 import { site } from "@/content/site";
 import { formatDate } from "@/lib/date";
 import { srcSetFor } from "@/lib/wall";
-
-/** A short, deliberately uneven pull from the gallery for the teaser strip. */
-const teaser = ["red-glove", "offset", "hillside", "witch-cat"]
-  .map((id) => drawings.find((d) => d.id === id))
-  .filter((d): d is NonNullable<typeof d> => Boolean(d));
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -56,7 +51,7 @@ export default function Home() {
       </section>
 
       {/* ---- Now -------------------------------------------------------- */}
-      <section className="section" aria-labelledby="now-h">
+      <section className="section home-section" aria-labelledby="now-h">
         <div className="wrap">
           <div className="rule-ticked" />
           <div className="band-head">
@@ -83,7 +78,7 @@ export default function Home() {
       </section>
 
       {/* ---- Work ------------------------------------------------------- */}
-      <section className="section" aria-labelledby="work-h">
+      <section className="section home-section" aria-labelledby="work-h">
         <div className="wrap">
           <div className="rule-ticked" />
           <div className="band-head">
@@ -111,44 +106,10 @@ export default function Home() {
       </section>
 
       {/* ---- Drawings: a generous, scrollable reel ----------------------- */}
-      <section className="section" aria-labelledby="art-h">
+      <section className="section home-section" aria-labelledby="art-h">
         <div className="wrap">
           <div className="rule-ticked" />
-          <div className="band-head">
-            <h2 id="art-h" className="t-head split split-on">
-              Drawings
-            </h2>
-            <Link href="/art/" className="link t-mono">
-              All {drawings.length} pieces
-            </Link>
-          </div>
-
-          {/* A scroll container of its own: keyboard users need to be able to
-              focus it and use the arrow keys, which only Chrome grants for
-              free. */}
-          <ul
-            className="teaser-strip"
-            tabIndex={0}
-            aria-label="Selected drawings"
-          >
-            {teaser.map((d, i) => (
-              <Reveal as="li" key={d.id} variant="image" delay={i * 90}>
-                <Link href={`/art/?plate=${d.id}`} className="teaser-plate">
-                  <img
-                    src={d.src}
-                    srcSet={srcSetFor(d)}
-                    alt={d.alt}
-                    width={d.width}
-                    height={d.height}
-                    sizes="(max-width: 700px) 72vw, 24vw"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                  <span className="t-mono plate-caption">{caption(d)}</span>
-                </Link>
-              </Reveal>
-            ))}
-          </ul>
+          <DrawingTeaser />
         </div>
       </section>
 
@@ -156,7 +117,7 @@ export default function Home() {
           Deliberately not a second reel. Uniform cropped frames with frame
           numbers borrow the proof-sheet idiom, which suits photographs and
           keeps the two visual sections from reading as the same block twice. */}
-      <section className="section" aria-labelledby="photo-h">
+      <section className="section home-section" aria-labelledby="photo-h">
         <div className="wrap">
           <div className="rule-ticked" />
           <div className="band-head">
@@ -203,7 +164,11 @@ export default function Home() {
       </section>
 
       {/* ---- About ------------------------------------------------------ */}
-      <section className="section" id="about" aria-labelledby="about-h">
+      <section
+        className="section home-section"
+        id="about"
+        aria-labelledby="about-h"
+      >
         <div className="wrap">
           <div className="rule-ticked" />
           <div className="band-head">

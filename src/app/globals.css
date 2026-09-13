@@ -354,6 +354,11 @@ a {
   padding-block: clamp(4rem, 11vw, 9rem);
 }
 
+/* Homepage bands use one shared gutter instead of stacking two section pads. */
+.home-section {
+  padding-bottom: 0;
+}
+
 /* A hairline with registration ticks at each end — the print reference. */
 .rule-ticked {
   position: relative;
@@ -1010,7 +1015,6 @@ main {
   }
 }
 
-
 /* ==========================================================================
    Footer
    ========================================================================== */
@@ -1182,11 +1186,16 @@ main {
   grid-auto-columns: minmax(15rem, 22rem);
   gap: clamp(1rem, 2.5vw, 2rem);
   overflow-x: auto;
+  scrollbar-width: none;
   scroll-snap-type: x mandatory;
   overscroll-behavior-x: contain;
   /* Bleed the strip to the viewport edge so it reads as a continuing reel. */
   margin-inline: calc(clamp(1.25rem, 5vw, 4rem) * -1);
   padding-inline: clamp(1.25rem, 5vw, 4rem);
+}
+
+.teaser-strip::-webkit-scrollbar {
+  display: none;
 }
 
 .teaser-strip > li {
@@ -1199,15 +1208,118 @@ main {
   --ox: 0px;
 }
 
-.teaser-plate img {
-  width: 100%;
-  height: auto;
+.teaser-image {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--rule);
   transition: transform 480ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.teaser-plate:hover img,
-.teaser-plate:focus-visible img {
+.teaser-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  color: transparent;
+  font-size: 0;
+}
+
+.teaser-channel {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+
+.teaser-channel-red {
+  clip-path: inset(17% 0 55% 0);
+  filter: grayscale(1) sepia(1) saturate(12) hue-rotate(318deg) contrast(1.25);
+}
+
+.teaser-channel-blue {
+  clip-path: inset(54% 0 14% 0);
+  filter: grayscale(1) sepia(1) saturate(12) hue-rotate(165deg) contrast(1.25);
+}
+
+.teaser-plate:hover .teaser-image,
+.teaser-plate:focus-visible .teaser-image {
   transform: translateY(-4px);
+}
+
+.teaser-item.is-dealt .teaser-image-key {
+  animation: teaser-register 620ms cubic-bezier(0.16, 1, 0.3, 1)
+    var(--shuffle-delay) both;
+}
+
+.teaser-item.is-dealt .teaser-channel-red {
+  animation: teaser-channel-red 680ms steps(2, jump-none) var(--shuffle-delay)
+    both;
+}
+
+.teaser-item.is-dealt .teaser-channel-blue {
+  animation: teaser-channel-blue 680ms steps(2, jump-none) var(--shuffle-delay)
+    both;
+}
+
+@keyframes teaser-register {
+  0% {
+    opacity: 0.35;
+    transform: translateX(7px);
+    filter: contrast(1.35) saturate(1.55);
+  }
+  28% {
+    opacity: 0.85;
+    transform: translateX(-4px);
+  }
+  58% {
+    transform: translateX(2px);
+    filter: contrast(1.08) saturate(1.2);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+@keyframes teaser-channel-red {
+  0% {
+    opacity: 0.78;
+    transform: translateX(-13px);
+  }
+  42% {
+    opacity: 0.62;
+    transform: translateX(8px);
+  }
+  76% {
+    opacity: 0.24;
+    transform: translateX(-3px);
+  }
+  100% {
+    opacity: 0;
+    transform: none;
+  }
+}
+
+@keyframes teaser-channel-blue {
+  0% {
+    opacity: 0.74;
+    transform: translateX(14px);
+  }
+  38% {
+    opacity: 0.58;
+    transform: translateX(-7px);
+  }
+  72% {
+    opacity: 0.2;
+    transform: translateX(3px);
+  }
+  100% {
+    opacity: 0;
+    transform: none;
+  }
 }
 
 .teaser-plate:hover,
@@ -1470,6 +1582,26 @@ main {
 
   .plate-5 {
     grid-column: 4 / span 6;
+  }
+}
+
+@media (max-width: 46rem) {
+  .teaser-strip {
+    margin-inline-start: 0;
+    margin-inline-end: calc(clamp(1.25rem, 5vw, 4rem) * -1);
+    padding-inline-start: 0;
+    padding-inline-end: clamp(1.25rem, 5vw, 4rem);
+    scroll-padding-inline-start: 0;
+  }
+
+  /* The desktop exhibition rhythm must never escape a phone-sized sheet. */
+  .gallery {
+    display: block;
+  }
+
+  .plate {
+    width: 100%;
+    margin-inline: 0;
   }
 }
 

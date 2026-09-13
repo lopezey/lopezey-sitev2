@@ -1,6 +1,7 @@
 import { pageMetadata } from "@/lib/metadata";
 import { PhotoWall } from "@/components/PhotoWall";
 import { photos, photoYear } from "@/content/photos";
+import { yearSpan } from "@/lib/date";
 
 export const metadata = pageMetadata(
   "Photographs",
@@ -9,16 +10,14 @@ export const metadata = pageMetadata(
 );
 
 export default function PhotosPage() {
-  const years = [...new Set(photos.map(photoYear))].sort((a, b) => a - b);
-  const span =
-    years.length > 1 ? `${years[0]}–${years[years.length - 1]}` : `${years[0]}`;
+  const years = yearSpan(photos.map(photoYear));
 
   return (
     <>
       <section className="art-head">
         <div className="wrap">
           <p className="t-mono art-eyebrow">
-            {photos.length} photographs · {span}
+            {photos.length} photographs · {years}
           </p>
           <h1 className="t-display t-display-long split split-on">
             Photographs

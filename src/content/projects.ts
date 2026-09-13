@@ -307,7 +307,7 @@ export const projects: Project[] = [
       },
     ],
   },
-];
+].sort((a, b) => b.year - a.year);
 
 export function getProject(slug: string) {
   return projects.find((p) => p.slug === slug);

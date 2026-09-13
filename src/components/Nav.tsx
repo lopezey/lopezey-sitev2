@@ -89,7 +89,7 @@ export function Nav() {
           onClick={onWordmark}
           aria-label={pathname === "/" ? "Back to top" : "Home"}
         >
-          eder<span className="wordmark-dot">.</span>
+          lopezey<span className="wordmark-dot">.</span>
         </Link>
         <span className="nav-slug t-mono" aria-hidden="true">
           Plate{" "}

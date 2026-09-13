@@ -4,7 +4,7 @@
  * before this goes public and rewrite anything that isn't how you'd say it.
  */
 export const site = {
-  name: "Eder",
+  name: "lopezey",
   // TODO(eder): add your surname if you want it on the site.
   fullName: "Eder",
   /**
