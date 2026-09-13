@@ -171,6 +171,26 @@ a {
   color: inherit;
 }
 
+/* A manual theme change lets the paper and ink crossfade as one surface.
+   Media is intentionally absent: artwork never fades with the chrome. */
+html.theme-changing body,
+html.theme-changing .nav::before,
+html.theme-changing .nav-imprint::before,
+html.theme-changing .nav-index::before,
+html.theme-changing .rule-ticked,
+html.theme-changing .work-list,
+html.theme-changing .work-list > li,
+html.theme-changing .filter-count,
+html.theme-changing .sheet-frame,
+html.theme-changing .proj-cover,
+html.theme-changing .spec > div,
+html.theme-changing .btn,
+html.theme-changing .chip {
+  transition-property: background-color, color, border-color;
+  transition-duration: 280ms;
+  transition-timing-function: ease;
+}
+
 /* ==========================================================================
    Type scale
    ========================================================================== */
@@ -264,6 +284,7 @@ a {
 /* Underline that draws itself from the left, in both channels. */
 .link {
   position: relative;
+  display: inline-block;
   text-decoration: none;
   --ox: 0px;
   text-shadow:
@@ -485,6 +506,18 @@ a {
   --ox: 2px;
 }
 
+.btn:active,
+.chip:active,
+.link:active,
+.nav-toggle:active,
+.teaser-plate:active,
+.sheet-cell:active,
+.proj-card:active,
+.proj-nav-link:active {
+  transform: translateY(1px);
+  transition-duration: 90ms;
+}
+
 /* ==========================================================================
    Skip link
    ========================================================================== */
@@ -582,6 +615,7 @@ a {
 
   .wordmark,
   .rule-ticked,
+  .footer-mail,
   .plate-filtered,
   .plate-filtered .plate-caption,
   .plate-photo .plate-btn img {
@@ -1109,6 +1143,32 @@ main {
 .footer-mail {
   text-decoration: none;
   display: inline-block;
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .footer-mail {
+      animation-name: footer-register;
+      animation-duration: auto;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: view(block);
+      animation-range: entry 10% cover 32%;
+    }
+  }
+}
+
+@keyframes footer-register {
+  from {
+    --ox: 0.19em;
+    opacity: 0.45;
+    transform: translateX(-5px);
+  }
+  to {
+    --ox: 0px;
+    opacity: 1;
+    transform: none;
+  }
 }
 
 .footer-links {

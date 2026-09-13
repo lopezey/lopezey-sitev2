@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useLayoutEffect } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef } from "react";
 
 type Theme = "light" | "dark";
 
@@ -37,6 +37,7 @@ function syncMetaThemeColor(theme: Theme) {
 }
 
 export function ThemeToggle({ className = "chip t-mono" }: { className?: string }) {
+  const transitionTimerRef = useRef<number | undefined>(undefined);
   // The inline script in the root layout already set data-theme before paint.
   // Re-applying here covers React Strict Mode's dev-only remount, which resets
   // <html> to just its JSX-managed attributes and would otherwise wipe it.
@@ -52,15 +53,27 @@ export function ThemeToggle({ className = "chip t-mono" }: { className?: string 
     syncMetaThemeColor(resolved());
   }, []);
 
+  useEffect(
+    () => () => window.clearTimeout(transitionTimerRef.current),
+    [],
+  );
+
   const toggle = useCallback(() => {
     const next: Theme = resolved() === "dark" ? "light" : "dark";
-    document.documentElement.setAttribute("data-theme", next);
+    const root = document.documentElement;
+    window.clearTimeout(transitionTimerRef.current);
+    root.classList.add("theme-changing");
+    root.setAttribute("data-theme", next);
     syncMetaThemeColor(next);
     try {
       localStorage.setItem("theme", next);
     } catch {
       /* Choice won't survive a reload, but this visit is still correct. */
     }
+    transitionTimerRef.current = window.setTimeout(
+      () => root.classList.remove("theme-changing"),
+      280,
+    );
   }, []);
 
   return (
