@@ -1211,6 +1211,7 @@ main {
 .teaser-image {
   position: relative;
   display: block;
+  aspect-ratio: 4 / 5;
   overflow: hidden;
   isolation: isolate;
   background: var(--rule);
@@ -1220,7 +1221,9 @@ main {
 .teaser-image img {
   display: block;
   width: 100%;
-  height: auto;
+  height: 100%;
+  object-fit: contain;
+  object-position: left top;
   color: transparent;
   font-size: 0;
 }
@@ -1329,6 +1332,7 @@ main {
 
 .plate-caption {
   display: block;
+  min-height: calc(2 * 1.55em);
   margin-top: 0.875rem;
   color: var(--muted);
   text-shadow:

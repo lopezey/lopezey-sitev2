@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { caption, drawings, type Drawing } from "@/content/art";
 import { dealFromQueue } from "@/lib/deal";
+import { shouldRotate } from "@/lib/motion";
 import { srcSetFor } from "@/lib/wall";
 
 const initialIds = ["red-glove", "offset", "hillside", "witch-cat"];
@@ -11,7 +12,7 @@ const rotationInterval = 8_000;
 const teaserSizes = "(max-width: 700px) 72vw, 24vw";
 
 async function preloadDrawings(nextDrawings: Drawing[]) {
-  await Promise.all(
+  const results = await Promise.all(
     nextDrawings.map(async (drawing) => {
       const image = new Image();
       const srcSet = srcSetFor(drawing);
@@ -21,11 +22,14 @@ async function preloadDrawings(nextDrawings: Drawing[]) {
 
       try {
         await image.decode();
+        return true;
       } catch {
-        // The real <img> remains the fallback if a preload is interrupted.
+        return false;
       }
     }),
   );
+
+  return results.every(Boolean);
 }
 
 export function DrawingTeaser() {
@@ -49,9 +53,17 @@ export function DrawingTeaser() {
     let mounted = true;
     let cycleTimer: number | undefined;
     let observer: IntersectionObserver | undefined;
+    const reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
 
     function canRotate() {
-      return activeRef.current && !pausedRef.current && !document.hidden;
+      return shouldRotate({
+        visible: activeRef.current,
+        paused: pausedRef.current,
+        hidden: document.hidden,
+        reducedMotion,
+      });
     }
 
     async function rotate() {
@@ -59,9 +71,9 @@ export function DrawingTeaser() {
       loadingRef.current = true;
 
       const next = dealFromQueue(drawings, 4, idsRef.current, queueRef.current);
-      await preloadDrawings(next.dealt);
+      const loaded = await preloadDrawings(next.dealt);
 
-      if (!mounted || !canRotate()) {
+      if (!mounted || !canRotate() || !loaded) {
         loadingRef.current = false;
         return;
       }
@@ -77,11 +89,13 @@ export function DrawingTeaser() {
     function syncCycle() {
       window.clearInterval(cycleTimer);
       cycleTimer = undefined;
-      if (!activeRef.current || document.hidden) return;
+      if (reducedMotion || !activeRef.current || document.hidden) return;
       cycleTimer = window.setInterval(() => void rotate(), rotationInterval);
     }
 
-    if (!root || !("IntersectionObserver" in window)) {
+    if (reducedMotion) {
+      return;
+    } else if (!root || !("IntersectionObserver" in window)) {
       activeRef.current = true;
       void rotate();
       syncCycle();
