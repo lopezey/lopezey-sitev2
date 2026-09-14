@@ -34,10 +34,10 @@
 - Produces `workCoverClass(cover)` coverage for portrait and landscape covers.
 - Produces `npm test`, `npm run typecheck`, `npm run format:check`, and `npm run verify`.
 
-- [ ] Add a test that expects `"proj-cover proj-cover-portrait"` for a portrait cover and `"proj-cover"` for a landscape cover.
-- [ ] Run it and confirm it fails because `workCoverClass` does not exist.
-- [ ] Add verification scripts and scope Prettier away from generated output and vendored skills.
-- [ ] Run the existing standalone tests through `npm test`.
+- [x] Add a test that expects `"proj-cover proj-cover-portrait"` for a portrait cover and `"proj-cover"` for a landscape cover.
+- [x] Run it and confirm it fails because `workCoverClass` does not exist.
+- [x] Add verification scripts and scope Prettier away from generated output and vendored skills.
+- [x] Run the existing standalone tests through `npm test`.
 
 ### Task 2: Fix work-card class composition and remove dead runtime code
 
@@ -56,10 +56,10 @@
 - Produces `workCoverClass(cover: { width: number; height: number }): string`.
 - Removes `dealNext`, `site.fullName`, `.wrap-narrow`, `--cyan`, and unused JavaScript typechecking configuration.
 
-- [ ] Implement `workCoverClass` minimally and use it on the work index.
-- [ ] Run the new regression test and confirm it passes.
-- [ ] Remove confirmed unreferenced code, CSS, configuration, and font asset.
-- [ ] Run lint and TypeScript checks.
+- [x] Implement `workCoverClass` minimally and use it on the work index.
+- [x] Run the new regression test and confirm it passes.
+- [x] Remove confirmed unreferenced code, CSS, configuration, and font asset.
+- [x] Run lint and TypeScript checks.
 
 ### Task 3: Consolidate image and URL contracts
 
@@ -82,11 +82,11 @@
 - `buildWallUrl(pathname, selection, plate, axes)` returns a stable relative URL.
 - `preloadImage(piece, sizes, decode)` prepares the responsive image and optionally waits for decode.
 
-- [ ] Add failing URL-codec tests for valid filters, invalid filters, conflicting plate/filter links, and stable query ordering.
-- [ ] Add the shared variant configuration and update both consumers.
-- [ ] Implement and integrate the pure URL codec until its tests pass.
-- [ ] Consolidate duplicate browser image-preload setup without changing teaser decode gating.
-- [ ] Run all unit tests.
+- [x] Add failing URL-codec tests for valid filters, invalid filters, conflicting plate/filter links, and stable query ordering.
+- [x] Add the shared variant configuration and update both consumers.
+- [x] Implement and integrate the pure URL codec until its tests pass.
+- [x] Consolidate duplicate browser image-preload setup without changing teaser decode gating.
+- [x] Run all unit tests.
 
 ### Task 4: Remove the unused Tailwind pipeline
 
@@ -102,10 +102,10 @@
 
 - The global stylesheet owns an explicit minimal reset; no Tailwind processing remains.
 
-- [ ] Record the base-element behavior currently supplied by Tailwind preflight.
-- [ ] Replace the Tailwind import and theme bridge with the minimal reset required by existing components.
-- [ ] Remove Tailwind and its Prettier/PostCSS plugins from dependencies and configuration.
-- [ ] Build and inspect all primary routes at desktop and mobile widths.
+- [x] Record the base-element behavior currently supplied by Tailwind preflight.
+- [x] Replace the Tailwind import and theme bridge with the minimal reset required by existing components.
+- [x] Remove Tailwind and its Prettier/PostCSS plugins from dependencies and configuration.
+- [x] Build and inspect all primary routes at desktop and mobile widths.
 
 ### Task 5: Deduplicate repository tooling and refresh documentation
 
@@ -124,11 +124,11 @@
 
 - `npm run skills:sync` copies canonical `.agents/skills` into the ignored `.claude/skills` path for Claude discovery.
 
-- [ ] Add a deterministic sync script and ignore local Claude settings/generated skill copies.
-- [ ] Remove only byte-identical tracked Claude copies; retain Claude-only skills and launcher configuration.
-- [ ] Replace boilerplate README content with actual setup, content, preview, verification, and deployment instructions.
-- [ ] Remove stale design-token/layout references and identify dated audit counts as snapshots.
-- [ ] Remove the completed execution plan while retaining its concise design specification.
+- [x] Add a deterministic sync script and ignore local Claude settings/generated skill copies.
+- [x] Remove only byte-identical tracked Claude copies; retain Claude-only skills and launcher configuration.
+- [x] Replace boilerplate README content with actual setup, content, preview, verification, and deployment instructions.
+- [x] Remove stale design-token/layout references and identify dated audit counts as snapshots.
+- [x] Remove the completed execution plan while retaining its concise design specification.
 
 ### Task 6: Final verification
 
@@ -140,7 +140,7 @@
 
 - `npm run verify` is the complete quality gate.
 
-- [ ] Run `npm run skills:sync` and verify both skill directories contain the shared skills.
-- [ ] Run `npm run format`, then confirm `npm run format:check` is clean.
-- [ ] Run `npm run verify` and inspect its complete output.
-- [ ] Inspect Git status and diff to confirm user content edits were preserved and no generated build output is tracked.
+- [x] Run `npm run skills:sync` and verify both skill directories contain the shared skills.
+- [x] Run `npm run format`, then confirm `npm run format:check` is clean.
+- [x] Run `npm run verify` and inspect its complete output.
+- [x] Inspect Git status and diff to confirm user content edits were preserved and no generated build output is tracked.

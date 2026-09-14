@@ -130,23 +130,22 @@ deliberately not a second copy of the drawings reel — two identical scrollers
 back to back would read as filler, and the sheet is a photographic form that
 earns its own place.
 
-**The drawings reel** uses fixed 4:5 reservations with `object-fit: contain`
-and a two-line caption reserve. Each caption is positioned 14px below the
-visible artwork using its source aspect ratio; any unused reservation falls
-below the caption and blends into the page. That keeps the reel height—and
-therefore the Photographs section position—constant even when portrait and
-landscape work are mixed.
-The reel deals four new drawings every eight seconds while it is visible. It
+**The drawings teaser** is a responsive grid: four columns above 64rem and two
+columns at narrower widths. All four active drawings remain visible without a
+hidden horizontal scroller. Each item uses a fixed 4:5 reservation with
+`object-fit: contain` and a two-line caption reserve. Each caption is positioned
+14px below the visible artwork using its source aspect ratio; any unused
+reservation falls below the caption and blends into the page. That keeps each
+grid row stable when portrait and landscape work are mixed.
+The teaser deals four new drawings every eight seconds while it is visible. It
 pauses while offscreen, in a hidden tab, on hover, on keyboard focus, or when
 reduced motion is requested. A deal is committed only after every candidate
 image decodes; a failed preload leaves the current set and queue untouched.
 The queue shows every unseen drawing before it refills.
 
-Note `html { overflow-x: clip }`. Setting `overflow-x: hidden` on `body` alone
-does not work: with `html` visible the spec propagates body's overflow to the
-viewport and body itself computes to visible, so the bleeding teaser strip
-still widened the document. `clip` rather than `hidden` because `hidden` on an
-ancestor would break the sticky nav.
+Note `html { overflow-x: clip }`. `clip` rather than `hidden` is retained as a
+defensive guard for offset channel effects because a scrolling ancestor would
+break the sticky navigation.
 
 Axes are built with `axisFrom`, which returns `null` when a grouping yields
 fewer than two values — that is what keeps the photo wall from showing a lone
