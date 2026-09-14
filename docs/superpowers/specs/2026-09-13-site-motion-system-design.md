@@ -75,12 +75,12 @@ ground shows through unused space. Captions receive a fixed two-line reserve.
 Together, the image frame and caption reserve make the reel's block height
 constant across every shuffled set and viewport.
 
-The current responsive behavior remains:
+The responsive behavior is:
 
-- Desktop shows four cards across when space permits.
-- Mobile aligns the first card with the section heading and leaves the next
-  card partially visible as a swipe cue.
-- The reel may scroll horizontally, but its scrollbar stays hidden.
+- Desktop shows all four active cards in one row.
+- At 64rem and below, the cards form a two-column grid so all four remain
+  visible without relying on a hidden horizontal scroller.
+- The grid aligns with the section heading at every width.
 - New images preload and decode before replacing the current set, so alt text
   or broken-image UI never flashes visually.
 

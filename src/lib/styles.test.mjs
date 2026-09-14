@@ -12,6 +12,8 @@ const drawingTeaser = await readFile(
 
 const teaserFrame = css.match(/\.teaser-image\s*\{(?<rules>[^}]+)\}/)?.groups
   ?.rules;
+const teaserStrip = css.match(/\.teaser-strip\s*\{(?<rules>[^}]+)\}/)?.groups
+  ?.rules;
 
 assert.ok(teaserFrame, "the drawing teaser frame should be styled");
 assert.match(
@@ -39,3 +41,26 @@ assert.match(
 );
 
 console.log("drawing teaser caption placement: ok");
+
+assert.match(
+  css,
+  /\.teaser-strip\s*\{[^}]*grid-template-columns:\s*repeat\(4,\s*minmax\(0,\s*1fr\)\)/s,
+  "the desktop drawing teaser should fit all four active drawings",
+);
+assert.doesNotMatch(
+  teaserStrip,
+  /overflow-x:\s*auto/,
+  "the drawing grid should not depend on hidden horizontal scrolling",
+);
+assert.doesNotMatch(
+  css,
+  /\.teaser-strip\s*\{[^}]*(?:margin-inline-(?:start|end)|padding-inline-(?:start|end)|scroll-padding-inline-start):/s,
+  "the drawing grid should not retain the old viewport-bleed offsets",
+);
+assert.match(
+  css,
+  /@media\s*\(max-width:\s*64rem\)[\s\S]*?\.teaser-strip\s*\{[^}]*grid-template-columns:\s*repeat\(2,\s*minmax\(0,\s*1fr\)\)/,
+  "the drawing teaser should become a two-column grid on narrower screens",
+);
+
+console.log("drawing teaser responsive grid: ok");

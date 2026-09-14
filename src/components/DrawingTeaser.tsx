@@ -10,7 +10,7 @@ import { srcSetFor } from "@/lib/wall";
 
 const initialIds = ["red-glove", "offset", "hillside", "witch-cat"];
 const rotationInterval = 8_000;
-const teaserSizes = "(max-width: 700px) 72vw, 24vw";
+const teaserSizes = "(max-width: 1024px) 46vw, 24vw";
 
 async function preloadDrawings(nextDrawings: Drawing[]) {
   const results = await Promise.all(
