@@ -41,6 +41,16 @@ export function caption(d: Drawing): string {
  */
 export const drawings: Drawing[] = [
   {
+  id: "vampnation",
+  title: "vampirenation",
+  year: 2026,
+  medium: "Digital",
+  src: "/art/vampnation.webp",
+  alt: "Portrait of a red-eyed vampire with short dark hair, small fangs, a black outfit, and a red pendant against a bright red background.",
+  width: 1800,
+  height: 1800,
+},
+  {
     id: "freiren",
     title: "Frieren",
     year: 2026,
