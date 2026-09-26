@@ -40,7 +40,17 @@ export function caption(d: Drawing): string {
  * arranged to keep the gallery from settling into two separate blocks.
  */
 export const drawings: Drawing[] = [
-  {
+{
+    id: "pocket",
+    title: "pocket", // optional — empty shows "Untitled"
+    year: 2026,
+    medium: "Digital",
+    src: "/art/pocket.webp",
+    alt: "Digital illustration of a character with messy black hair, pale skin, and a distant expression looking to the side. They wear a dark blue-gray coat with a popped collar, a red scarf draped around their neck, and a black necktie against a textured green background.",
+    width: 1800,
+    height: 1800,
+  }, 
+{
   id: "vampnation",
   title: "vampirenation",
   year: 2026,
