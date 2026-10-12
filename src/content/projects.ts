@@ -71,6 +71,53 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: "party-motion",
+    title: "Party Motion",
+    tagline:
+      "A party game built for the web, with a relay server I wrote to let two people play together in one run.",
+    year: 2026,
+    role: "Team of three: I worked on the gameplay and multiplayer relay",
+    status: "In progress",
+    stack: ["Godot", "GDScript", "Cloudflare Workers", "TypeScript"],
+    links: {},
+    cover: {
+      src: "/work/party-motion.webp",
+      alt: "",
+      width: 1152,
+      height: 648,
+    },
+    body: [
+      {
+        heading: "The idea",
+        body: [
+          "",
+        ],
+      },
+      {
+        heading: "A run",
+        body: [
+          "",
+        ],
+        list: [
+          "",
+        ],
+      },
+      {
+        heading: "Two people in one run",
+        body: [
+          "",
+          "",
+        ],
+      },
+      {
+        heading: "Where it stands",
+        body: [
+          "",
+        ],
+      },
+    ],
+  },
+  {
     slug: "shapes",
     title: "Shapes",
     tagline:

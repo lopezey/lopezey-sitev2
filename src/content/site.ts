@@ -39,9 +39,9 @@ export const site = {
       },
       {
         label: "Building",
-        title: "Shapes",
-        note: "A roguelike where your side count is your character sheet.",
-        href: "/work/shapes/",
+        title: "Party Motion",
+        note: "A party game built for the web. It's a work in progress.",
+        href: "/work/party-motion/",
       },
       {
         label: "Lately",
