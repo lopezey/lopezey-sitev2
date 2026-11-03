@@ -40,6 +40,26 @@ export function caption(d: Drawing): string {
  * arranged to keep the gallery from settling into two separate blocks.
  */
 export const drawings: Drawing[] = [
+  {
+    id: "applejack",
+    title: "Applejack",
+    year: 2026,
+    medium: "Digital",
+    src: "/art/applejack.webp",
+    alt: "Painted portrait of Applejack, an orange pony with a blonde mane, green eyes, and a brown cowboy hat.",
+    width: 1800,
+    height: 1800,
+  },
+  {
+    id: "asa",
+    title: "Asa",
+    year: 2026,
+    medium: "Digital",
+    src: "/art/asa.webp",
+    alt: "Animated portrait of Asa, with long dark hair and blunt bangs against a white background.",
+    width: 480,
+    height: 480,
+  },
 {
     id: "pocket",
     title: "pocket", // optional — empty shows "Untitled"
