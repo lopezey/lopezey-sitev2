@@ -103,14 +103,29 @@ export default async function ProjectPage({ params }: Props) {
               : ""
           }`}
         >
-          <Image
-            src={project.cover.src}
-            alt={project.cover.alt}
-            width={project.cover.width}
-            height={project.cover.height}
-            sizes="100vw"
-            loading="eager"
-          />
+          {project.preview ? (
+            <video
+              aria-label={project.preview.label}
+              src={project.preview.src}
+              poster={project.cover.src}
+              width={project.cover.width}
+              height={project.cover.height}
+              controls
+              loop
+              muted
+              playsInline
+              preload="none"
+            />
+          ) : (
+            <Image
+              src={project.cover.src}
+              alt={project.cover.alt}
+              width={project.cover.width}
+              height={project.cover.height}
+              sizes="100vw"
+              loading="eager"
+            />
+          )}
         </Reveal>
       )}
 

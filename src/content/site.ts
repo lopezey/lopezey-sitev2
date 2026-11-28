@@ -19,7 +19,7 @@ export const site = {
 
   about: [
     "I'm Eder. I make games, websites, and other things that seemed worth making. Cribbage! is the one that made it all the way to Steam. It's a four-player online card game I built in Godot and released under Citradox, which is currently just me.",
-    "Right now I'm working on Shapes, a roguelike built around the idea that the number of sides your character has determines what they are good at.",
+    "Right now I'm working on an isometric action roguelite about a raccoon trying to get its home back.",
     "On the web side I usually work in TypeScript and Next.js. I've built sites on my own and worked on team projects where I handled the frontend, which mostly means deciding what should be on the screen, how it should behave, and what can be left out.",
     "I also draw and take photographs. The drawings are mostly characters, and the photos are usually taken close to home. When I'm not at a screen, I'm usually at the gym, climbing, or fishing.",
   ],
@@ -29,7 +29,7 @@ export const site = {
    * block visibly admits how current it is.
    */
   now: {
-    updated: "2026-09-08",
+    updated: "2026-11-27",
     items: [
       {
         label: "Released",
@@ -39,9 +39,9 @@ export const site = {
       },
       {
         label: "Building",
-        title: "Shapes",
-        note: "A roguelike where your side count is your character sheet.",
-        href: "/work/shapes/",
+        title: "Untitled Roguelite",
+        note: "An isometric action roguelite inspired by games like Hades and Risk of Rain.",
+        href: "/work/untitled-roguelite/",
       },
       {
         label: "Lately",

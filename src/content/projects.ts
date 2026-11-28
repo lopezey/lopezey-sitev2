@@ -19,6 +19,7 @@ export type Project = {
    * screenshot exists.
    */
   cover?: { src: string; alt: string; width: number; height: number };
+  preview?: { src: string; label: string };
   body: ProjectSection[];
 };
 
@@ -71,52 +72,36 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: "shapes",
-    title: "Shapes",
+    slug: "untitled-roguelite",
+    title: "Untitled Roguelite",
     tagline:
-      "A twin-stick roguelike where you are a polygon and the number of sides you have is your health. Solo, or two people in one run over a relay I wrote.",
+      "An isometric action roguelite inspired by games like Hades and Risk of Rain.",
     year: 2026,
-    role: "Solo",
+    role: "Game development",
     status: "In progress",
-    stack: ["Godot", "GDScript", "Cloudflare Workers", "TypeScript"],
+    stack: ["Godot", "GDScript"],
     links: {},
     cover: {
-      src: "/work/shapes.webp",
-      alt: "Shapes in play: a white triangle and a hexagon outlined on a dim blue arena floor, with the player's sides, armor, damage and speed listed in the top left and a minimap top right.",
-      width: 1152,
-      height: 648,
+      src: "/work/untitled-roguelite.webp",
+      alt: "A raccoon strikes the red Spider Queen in a pixelated forest clearing.",
+      width: 1600,
+      height: 960,
+    },
+    preview: {
+      src: "/work/untitled-roguelite-preview.mp4",
+      label: "Gameplay clip of the raccoon fighting the Spider Queen",
     },
     body: [
       {
-        heading: "The idea",
+        heading: "A run through the wilds",
         body: [
-          "You play a polygon, and the side count is the character sheet. A triangle is fast, fragile, and hits for very little. A decagon has more than three times the health and damage, moves slower, and is a much larger target. Every combat stat in the game is derived from that one number, so growing a side is the main reward in a run and it is never free.",
+          "Each run sends you through a new, randomly generated, set of maps. You can search camps and ruins for loot or head for the lair, where a guardian stands between you and the next trail. The longer you stay out, the tougher the creatures get.",
         ],
       },
       {
-        heading: "A run",
+        heading: "Fighting as the raccoon",
         body: [
-          "Ten stages, each one a grid of arenas joined by corridors and generated fresh. The layout is built by a random walk across grid neighbors, so the walk is its own spanning tree and every arena is reachable by construction rather than by a check afterward.",
-        ],
-        list: [
-          "Five rooms before the boss, drawn from combat, treasure, shop and challenge",
-          "One weapon, one ability, one set of armor, with no backpack: picking something up swaps it and drops the old one at your feet",
-          "Passive items stack, and proc chances stack hyperbolically, so no number of copies ever reaches certainty",
-          "Elite prefixes bolted onto ordinary enemies, armored through to splitting, always visibly marked",
-          "Ten biomes told apart by the color and reach of their light rather than by their floor tiles",
-        ],
-      },
-      {
-        heading: "Two people in one run",
-        body: [
-          "Co-op can run through Steam or through a WebSocket relay I wrote for Cloudflare Workers. Both feed into the same multiplayer layer, so the game does not need a separate set of rules depending on how the two players connected.",
-          "The host owns the world: enemies, damage, rooms and floor progression all come from there, while each player owns their own movement. Joining late, changing floors, losing a connection and leaving a run all turned out to matter just as much as getting two polygons to move around on the same screen.",
-        ],
-      },
-      {
-        heading: "Where it stands",
-        body: [
-          "This is what I am working on now, and nothing is public yet. The parts that are pure arithmetic run headless under unit tests: stat derivation, armor layers, the item table, and the floor layout.",
+          "The raccoon can roll through an attack and come out of it with a lunge, sweep enemies away with its tail, or vanish in a puff of smoke and get the first hit in. I’m building it in Godot with 3D models rendered in a pixel-art style.",
         ],
       },
     ],

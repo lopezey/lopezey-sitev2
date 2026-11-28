@@ -2042,7 +2042,9 @@ main {
   padding-top: clamp(2.5rem, 6vw, 4rem);
 }
 
-.proj-hero img {
+.proj-hero img,
+.proj-hero video {
+  display: block;
   width: 100%;
   height: auto;
   border: 1px solid var(--rule);

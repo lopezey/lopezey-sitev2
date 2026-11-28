@@ -7,7 +7,7 @@ import { workCoverClass, workCoverLoading } from "@/lib/work-card";
 
 export const metadata = pageMetadata(
   "Work",
-  "Games and sites I've built: Cribbage!, Shapes, Grim Lucius.",
+  "Games and sites I've built, plus the roguelite I'm working on now.",
   "/work/",
 );
 
