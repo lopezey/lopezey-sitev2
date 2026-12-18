@@ -131,7 +131,7 @@ const allProjects: Project[] = [
       "An AI I built for my friends' Discord server. She hangs out in voice calls, answers when you tag her, and runs on my own hardware.",
     year: 2026,
     role: "Solo",
-    status: "In progress",
+    status: "Live",
     stack: ["TypeScript", "Node.js", "Python", "Ollama", "Whisper", "Docker"],
     links: {
       repo: "https://github.com/lopezey/asabot",
