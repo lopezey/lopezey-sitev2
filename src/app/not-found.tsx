@@ -28,8 +28,8 @@ export default function NotFound() {
           className="t-prose-lg"
           style={{ color: "var(--muted)", marginTop: "2rem" }}
         >
-          That page does not exist. It may have moved, or it may never have been
-          here at all.
+          That page doesn&apos;t exist. It may have moved, or it may never have
+          been here at all.
         </p>
         <div className="hero-actions">
           <Link href="/" className="btn btn-solid t-mono">

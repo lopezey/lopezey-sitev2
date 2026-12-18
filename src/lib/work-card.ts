@@ -1,5 +1,8 @@
 export function workCoverClass(cover: { width: number; height: number }) {
-  return ["proj-cover", cover.width < cover.height ? "proj-cover-portrait" : ""]
+  return [
+    "proj-cover",
+    cover.width <= cover.height ? "proj-cover-portrait" : "",
+  ]
     .filter(Boolean)
     .join(" ");
 }

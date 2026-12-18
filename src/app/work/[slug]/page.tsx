@@ -98,8 +98,12 @@ export default async function ProjectPage({ params }: Props) {
         <Reveal
           variant="image"
           className={`wrap proj-hero${
-            project.cover.width < project.cover.height
+            project.cover.width <= project.cover.height
               ? " proj-hero-portrait"
+              : ""
+          }${
+            project.cover.width === project.cover.height
+              ? " proj-hero-square"
               : ""
           }`}
         >

@@ -5,52 +5,24 @@ export const site = {
    * so it leads with the engineering. The hero says something else (see
    * `eyebrow`), because a visitor already has the whole page in front of them.
    */
-  role: "Software engineer, games and web",
+  role: "Software engineer, games, AI and web",
   description: "lopezey webzone",
 
   /** The stack, set small above the headline. */
-  eyebrow: "Godot · TypeScript · Next.js",
+  eyebrow: "Godot · TypeScript · Local AI",
 
   /** The home page's opening statement. Set very large, split into channels. */
-  headline: ["Games, and", "everything", "around them"],
+  headline: ["Games, bots,", "mods, and", "the rest"],
 
   intro:
-    "I make games, websites, and whatever else catches my interest. Most of my game work happens in Godot, while the web side tends to involve TypeScript and Next.js. Sometimes I draw. Sometimes I take pictures. Everything here is something I've enjoyed making.",
+    "I make games, a Discord AI, mods for the games I play, and websites. Most of it happens in Godot or TypeScript. Sometimes I draw. Sometimes I take pictures. Everything here is something I've enjoyed making.",
 
   about: [
     "I'm Eder. I make games, websites, and other things that seemed worth making. Cribbage! is the one that made it all the way to Steam. It's a four-player online card game I built in Godot and released under Citradox, which is currently just me.",
-    "Right now I'm working on an isometric action roguelite about a raccoon trying to get its home back.",
-    "On the web side I usually work in TypeScript and Next.js. I've built sites on my own and worked on team projects where I handled the frontend, which mostly means deciding what should be on the screen, how it should behave, and what can be left out.",
+    "Right now I'm working on an isometric action roguelite about a raccoon trying to get its home back, and on AsaBot, an AI for my friends' Discord server that runs on my own hardware. I've also been making mods for Your Only Move Is HUSTLE.",
+    "On the web side I usually work in TypeScript and Next.js. I've built sites on my own and worked on team projects where I handled the frontend and UI.",
     "I also draw and take photographs. The drawings are mostly characters, and the photos are usually taken close to home. When I'm not at a screen, I'm usually at the gym, climbing, or fishing.",
   ],
-
-  /**
-   * Shown on the home page. Update `updated` whenever the items change, so the
-   * block visibly admits how current it is.
-   */
-  now: {
-    updated: "2026-11-27",
-    items: [
-      {
-        label: "Released",
-        title: "Cribbage!",
-        note: "Out on Steam. Watching how people actually play it.",
-        href: "/work/cribbage/",
-      },
-      {
-        label: "Building",
-        title: "Untitled Roguelite",
-        note: "An isometric action roguelite inspired by games like Hades and Risk of Rain.",
-        href: "/work/untitled-roguelite/",
-      },
-      {
-        label: "Lately",
-        title: "Drawing",
-        note: "More than I have in a long time.",
-        href: "/art/",
-      },
-    ],
-  },
 
   email: "hello@lopezey.com",
   links: {

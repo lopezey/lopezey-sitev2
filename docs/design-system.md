@@ -156,7 +156,7 @@ content directly. The page components just render those.
 
 Avoid the "1px gap over a colored container background" trick for card seams:
 it paints any empty trailing cell as a solid block when the item count doesn't
-fill the last row. Use `border-top` on the items instead — see `.now-grid` and
+fill the last row. Use `border-top` on the items instead — see `.index-col` and
 `.spec`.
 
 ## Theming mechanics

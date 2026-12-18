@@ -4,9 +4,21 @@ export type ProjectSection = {
   list?: string[];
 };
 
+export const projectKinds = {
+  game: "Games",
+  tool: "Bots and tools",
+  mod: "Mods",
+  web: "Web and apps",
+} as const;
+
+export type ProjectKind = keyof typeof projectKinds;
+
 export type Project = {
   slug: string;
   title: string;
+  kind: ProjectKind;
+  /** One line for the home page index, where the tagline is too long. */
+  short: string;
   tagline: string;
   year: number;
   role: string;
@@ -24,12 +36,14 @@ export type Project = {
 };
 
 /** Covers live in public/work/ as webp. */
-export const projects: Project[] = [
+const allProjects: Project[] = [
   {
     slug: "cribbage",
+    kind: "game",
+    short: "Online Cribbage for up to four players, out on Steam.",
     title: "Cribbage!",
     tagline:
-      "The classic card game with four AI difficulties and online play for up to four people. It is out now on Steam.",
+      "The classic card game, with four AI difficulties and online play for up to four people. It's out now on Steam.",
     year: 2026,
     role: "Solo: design, gameplay, networking, UI",
     status: "Released",
@@ -48,8 +62,8 @@ export const projects: Project[] = [
       {
         heading: "Why Cribbage is weird",
         body: [
-          "Cribbage has an awkward shape for a digital card game. There is a shared crib everyone contributes to before the hand begins, a pegging phase where the running count matters, and then a scoring phase where the same cards mean something different again.",
-          "Putting that online made the rules only half the problem. Up to four players have to agree on which phase the game is in, whose turn it is, what each player is allowed to see, and what happens when somebody drags a card somewhere it should not go.",
+          "Cribbage is awkward to turn into a video game. Everyone puts cards into a shared crib before the hand starts, then there's pegging, where the running count matters, and then scoring, where the same cards count in a completely different way.",
+          "Online play made it a lot harder. With up to four players, everyone's game has to agree on which phase it's in, whose turn it is, what each player can see, and what happens when somebody drags a card where it shouldn't go.",
         ],
       },
       {
@@ -58,21 +72,23 @@ export const projects: Project[] = [
         list: [
           "Four AI difficulties for solo play",
           "Online play with up to three friends",
-          "A real pegging board, with somewhere to actually put the pegs",
-          "Scoring that counts a hand the way a person at a kitchen table would",
-          "Customization earned by playing rather than bought",
+          "A real pegging board",
+          "Hands get scored for you, counted the way you'd count them yourself",
+          "Customization you unlock by playing",
         ],
       },
       {
         heading: "Where it stands",
         body: [
-          "Cribbage! is out on Steam and, for once, I can call one of my games finished. I still come back when something needs fixing, but most of my time has moved on to whatever I am making next.",
+          "Cribbage! is out on Steam and, for once, I can call one of my games finished. I still fix things when they come up, but most of my time goes into whatever I'm making next.",
         ],
       },
     ],
   },
   {
     slug: "untitled-roguelite",
+    kind: "game",
+    short: "An isometric action roguelite where you play a raccoon.",
     title: "Untitled Roguelite",
     tagline:
       "An isometric action roguelite inspired by games like Hades and Risk of Rain.",
@@ -107,10 +123,117 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: "asabot",
+    kind: "tool",
+    short: "An AI for my friends' Discord that runs on my own hardware.",
+    title: "AsaBot",
+    tagline:
+      "An AI I built for my friends' Discord server. She hangs out in voice calls, answers when you tag her, and runs on my own hardware.",
+    year: 2026,
+    role: "Solo",
+    status: "In progress",
+    stack: ["TypeScript", "Node.js", "Python", "Ollama", "Whisper", "Docker"],
+    links: {
+      repo: "https://github.com/lopezey/asabot",
+    },
+    cover: {
+      src: "/work/asabot.webp",
+      alt: "The AsaBot logo: a crocheted plushie with a black bob, a black pinafore with an orange ring and white sleeves, sitting against a pale gray wall inside a circle crop.",
+      width: 800,
+      height: 800,
+    },
+    body: [
+      {
+        heading: "What she does",
+        body: [
+          "You can tag Asa in a channel, reply to her or DM her, and she remembers what you were talking about. Run /join and she'll hop into the voice channel and talk with everyone, and if you talk over her she stops and lets you finish.",
+        ],
+        list: [
+          "In voice, faster-whisper turns what you say into text, a local Ollama model writes her reply, and Kokoro reads it out in her voice",
+          "She can look at screenshots and images, and she answers voice messages out loud",
+          "She searches Bing, Google News, Steam News and Wikipedia when a question needs current info",
+          "She makes images and memes with ComfyUI, SD-Turbo or Pollinations",
+          "She reads old chat history to pick up how the group talks, down to the slang and emoji",
+          "She remembers things between sessions, and anyone can check or clear what she knows with /memory",
+        ],
+      },
+      {
+        heading: "New in December",
+        body: ["The latest round of features:"],
+        list: [
+          "Asa Wrapped, a recap of the month or year with the top talkers, everyone's signature words, the most reacted message and a few roast awards. It can post itself on the 1st of every month",
+          "Who Said It?, where she quotes a real message from the server and everyone guesses who sent it, with a leaderboard",
+          "A server butler for my Unraid box. She keeps an eye on the disks, parity checks and Docker containers, messages me when something changes, and can answer stuff like “is plex down?”",
+          "Telegram, so I can text her from my phone. It shares memory with her Discord DMs",
+        ],
+      },
+      {
+        heading: "Running her at home",
+        body: [
+          "The chat, speech and voice models all run locally. On Windows a little tray app starts and stops everything together, and on my Unraid server she's one Docker container you install from a template.",
+          "If you set the models to auto, she picks ones that fit the machine, whether that's a GPU with 12 GB of VRAM or a CPU-only mini PC.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "yomi-mods",
+    kind: "mod",
+    short: "A character select screen that shows off the fighter art.",
+    title: "YOMI Hustle Mods",
+    tagline:
+      "Mods I've made for Your Only Move Is HUSTLE. Your Only Select, my take on the character select screen, is on the Steam Workshop.",
+    year: 2026,
+    role: "Solo",
+    status: "Released",
+    stack: ["Godot", "GDScript", "Steam Workshop"],
+    links: {
+      live: "https://steamcommunity.com/sharedfiles/filedetails/?id=3857049783",
+      liveLabel: "Get it on the Workshop",
+      repo: "https://github.com/lopezey/YourOnlySelect",
+    },
+    cover: {
+      src: "/work/yomi-mods.webp",
+      alt: "Your Only Select on the character select screen: Mutant's art fills the left side and Wizard's the right, each named in large pixel letters underneath, with the roster in a narrow column between them below the match settings.",
+      width: 1600,
+      height: 900,
+    },
+    body: [
+      {
+        heading: "Your Only Select",
+        body: [
+          "I love the new character art banners, but I hated how much of them the character select screen covered up. So I made Your Only Select, which moves things around so you can see both fighters' art. It's client side, so your opponent doesn't need it to play online.",
+        ],
+        list: [
+          "The roster moves to a column in the middle, under the match settings, and search still works",
+          "Right-click a character to favorite it and pin it to the top",
+          "Collapse the match rules and you get twice as many rows of characters",
+          "Once you pick, the character's name slides in under their art in your player color",
+          "In local matches you can click a fighter's side to undo the pick",
+          "Roster columns, portrait opacity and portrait framing are all in Mod Options",
+        ],
+      },
+      {
+        heading: "For character mod authors",
+        body: [
+          "If you make character mods, you can ship your own wordmark and roster portrait by dropping PNGs next to your scene file. If you don't, the mod uses the fighter's name and their normal portrait.",
+        ],
+      },
+      {
+        heading: "Character Preload",
+        body: [
+          "My second mod, for when you have a lot of custom characters installed. While you're on the character select screen, it loads the characters you pick most in the background, so selecting one is as fast as picking a base character. Your clicks always come first, there's a memory limit in Mod Options, and it deletes character caches the game marks as broken the next time you launch.",
+        ],
+      },
+    ],
+  },
+  {
     slug: "grim-lucius",
+    kind: "web",
+    short: "A site for the musician Grim Lucius.",
     title: "Grim Lucius",
     tagline:
-      "A website I designed and built for musician Grim Lucius, bringing his music, videos and releases together in one place.",
+      "A website I designed and built for the musician Grim Lucius, with his music, videos and releases all in one place.",
     year: 2026,
     role: "Solo: design and build",
     status: "Live",
@@ -131,31 +254,33 @@ export const projects: Project[] = [
       {
         heading: "The site",
         body: [
-          "I designed and built this site for Grim Lucius around his music and artwork. The goal was to keep everything in one place without putting much between someone finding an album and actually listening to it.",
+          "I built this site for Grim Lucius around his music and artwork. I wanted everything in one place, and as few clicks as possible between finding an album and listening to it.",
         ],
       },
       {
         heading: "What I built",
         body: [
-          "A single dark editorial page built around the current release, with the discography, the videos and the follow links all one anchor away on the same page.",
+          "It's one dark page built around his latest release, with the discography, videos and follow links further down the same page.",
         ],
         list: [
-          "Discography as an accordion: five albums, each expanding to Apple Music and Spotify",
-          "A video section collecting the music videos in one place",
-          "Streaming as the primary call to action, repeated only where it is useful",
-          "Skip link and labeled controls, so it works without a mouse",
+          "A discography of five albums that each open up to Apple Music and Spotify links",
+          "A section with all his music videos",
+          "Streaming links as the main buttons",
+          "A skip link and labeled controls, so it works with just a keyboard",
         ],
       },
       {
         heading: "Why it's here",
         body: [
-          "Most of the things on this site are projects I made for myself. This one was different because I was building around somebody else's work. The design needed to feel like it belonged to Grim Lucius, while still making the music, albums and videos easy to find.",
+          "Most things on this site I made for myself. This one was built around someone else's work, so the design had to feel like his while still making the music, albums and videos easy to find.",
         ],
       },
     ],
   },
   {
     slug: "folly",
+    kind: "game",
+    short: "A small real-time strategy prototype you can play in a browser.",
     title: "Folly",
     tagline:
       "A short real-time strategy prototype with two heroes, a freshly generated island, and an opponent that keeps rebuilding what you take from it.",
@@ -177,19 +302,21 @@ export const projects: Project[] = [
       {
         heading: "The idea",
         body: [
-          "Folly was an attempt to make a real-time strategy game that could be played in a short sitting. You control two heroes on an island that is generated fresh each run, while the opponent keeps rebuilding instead of staying defeated once you clear an area.",
+          "With Folly I wanted to make a real-time strategy game you could play in one short sitting. You control two heroes on an island that's generated fresh each run, and the opponent keeps rebuilding whatever you clear out.",
         ],
       },
       {
         heading: "Where it stands",
         body: [
-          "It stayed a prototype. There is enough there to play with, and it still runs in a browser, but I moved on before it became a full game.",
+          "It stayed a prototype. There's enough there to play with, and it still runs in a browser, but I moved on before it became a full game.",
         ],
       },
     ],
   },
   {
     slug: "petchart",
+    kind: "web",
+    short: "A pet health records app I built with two classmates.",
     title: "PetChart",
     tagline:
       "A pet health-record app for keeping vaccinations, medications, treatments and appointments in one place.",
@@ -216,7 +343,7 @@ export const projects: Project[] = [
       {
         heading: "What we built",
         body: [
-          "Each pet has its own health record, and scheduled jobs handle reminders without requiring someone to remember to open the app.",
+          "Each pet has its own health record, and reminders go out on a schedule, so nobody has to remember to open the app.",
         ],
         list: [
           "Pet profiles with species, breed, weight, microchip information and medical history",
@@ -229,13 +356,15 @@ export const projects: Project[] = [
       {
         heading: "My part",
         body: [
-          "I worked on the frontend and UI, including the dashboard, record screens, scheduling screens and the flow between them. A lot of that work came down to deciding how much information should be visible at once without making the interface feel like a medical form.",
+          "I worked on the frontend and UI, including the dashboard, the record screens, the scheduling screens and how you get between them. A lot of it was figuring out how much to show at once so it didn't look like a medical form.",
         ],
       },
     ],
   },
   {
     slug: "gamification",
+    kind: "web",
+    short: "A classroom app where finished assignments earn XP.",
     title: "Elementary Gamification App",
     tagline:
       "A classroom app that turns assignments into XP, levels and rewards, with separate student and teacher sides.",
@@ -262,7 +391,7 @@ export const projects: Project[] = [
         heading: "The project",
         body: [
           "This was a three-person class project built around giving elementary-school assignments a game-like progression system. Completing work earns XP, XP leads to levels, and students can work toward rewards created by their teacher.",
-          "Teachers approve completed assignments before the XP is awarded, so the progression system still sits on top of an actual classroom workflow.",
+          "Teachers approve finished assignments before any XP is handed out.",
         ],
       },
       {
@@ -279,12 +408,14 @@ export const projects: Project[] = [
       {
         heading: "My part",
         body: [
-          "I worked on the frontend and UI. The student and teacher sides share the same application, but they do not really behave like the same application. Students need to see their work and progression; teachers need the controls behind it. Most of my work was figuring out where that boundary should be and keeping each side focused on what that person actually needs.",
+          "I worked on the frontend and UI. Students and teachers use the same app, but they need very different things from it. Students want to see their assignments and progress, and teachers need the controls behind all that. Most of my work was deciding what each side gets to see.",
         ],
       },
     ],
   },
-].sort((a, b) => b.year - a.year);
+];
+
+export const projects = allProjects.sort((a, b) => b.year - a.year);
 
 export function getProject(slug: string) {
   return projects.find((p) => p.slug === slug);

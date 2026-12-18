@@ -3,7 +3,8 @@ import Link from "next/link";
 import { DrawingTeaser } from "@/components/DrawingTeaser";
 import { Reveal } from "@/components/Reveal";
 import { photos } from "@/content/photos";
-import { projects } from "@/content/projects";
+import { log } from "@/content/log";
+import { projectKinds, projects, type ProjectKind } from "@/content/projects";
 import { site } from "@/content/site";
 import { formatDate } from "@/lib/date";
 import { srcSetFor } from "@/lib/wall";
@@ -50,34 +51,44 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ---- Now -------------------------------------------------------- */}
-      <section className="section home-section" aria-labelledby="now-h">
+      {/* ---- Log --------------------------------------------------------
+          Dated lines rather than a "Now" card: each entry admits its own
+          age, so the section cannot quietly go stale. */}
+      <section className="section home-section" aria-labelledby="log-h">
         <div className="wrap">
           <div className="rule-ticked" />
           <div className="band-head">
-            <h2 id="now-h" className="t-head split split-on">
-              Now
+            <h2 id="log-h" className="t-head split split-on">
+              Log
             </h2>
             <p className="t-mono band-meta">
-              As of {formatDate(site.now.updated)}
+              Updated {formatDate(log[0].date)}
             </p>
           </div>
 
-          <ul className="now-grid">
-            {site.now.items.map((item, i) => (
-              <Reveal as="li" key={item.title} delay={i * 80}>
-                <Link href={item.href} className="now-card">
-                  <span className="t-mono now-label">{item.label}</span>
-                  <span className="t-sub now-title">{item.title}</span>
-                  <span className="now-note">{item.note}</span>
+          <ol className="log-list">
+            {log.map((entry, i) => (
+              <Reveal
+                as="li"
+                key={`${entry.date}-${entry.project}`}
+                delay={i * 70}
+              >
+                <Link href={entry.href} className="log-row">
+                  <time className="t-mono log-date" dateTime={entry.date}>
+                    {entry.date.split("-").join(".")}
+                  </time>
+                  <span className="t-sub log-project">{entry.project}</span>
+                  <span className="log-note">{entry.note}</span>
                 </Link>
               </Reveal>
             ))}
-          </ul>
+          </ol>
         </div>
       </section>
 
-      {/* ---- Work ------------------------------------------------------- */}
+      {/* ---- Work: an index by kind -------------------------------------
+          One column per kind of thing, so the range is visible before any
+          single project is. The Work page has the covers. */}
       <section className="section home-section" aria-labelledby="work-h">
         <div className="wrap">
           <div className="rule-ticked" />
@@ -86,22 +97,38 @@ export default function Home() {
               Work
             </h2>
             <Link href="/work/" className="link t-mono">
-              All projects
+              All {projects.length} projects
             </Link>
           </div>
 
-          <ul className="work-list">
-            {projects.map((p, i) => (
-              <Reveal as="li" key={p.slug} delay={i * 70}>
-                <Link href={`/work/${p.slug}/`} className="work-row">
-                  <span className="t-mono work-year">{p.year}</span>
-                  <span className="t-head work-title">{p.title}</span>
-                  <span className="work-tagline">{p.tagline}</span>
-                  <span className="t-mono work-status">{p.status}</span>
-                </Link>
-              </Reveal>
-            ))}
-          </ul>
+          <div className="index-grid">
+            {(Object.keys(projectKinds) as ProjectKind[]).map((kind, col) => {
+              const items = projects.filter((p) => p.kind === kind);
+              return (
+                <Reveal key={kind} delay={col * 80} className="index-col">
+                  <h3 className="t-mono index-kind">
+                    <Link href={`/work/?kind=${kind}`} className="link">
+                      {projectKinds[kind]}
+                    </Link>
+                    <span className="index-count">{items.length}</span>
+                  </h3>
+                  <ul className="index-list">
+                    {items.map((p) => (
+                      <li key={p.slug}>
+                        <Link href={`/work/${p.slug}/`} className="index-item">
+                          <span className="t-sub index-title">{p.title}</span>
+                          <span className="index-short">{p.short}</span>
+                          <span className="t-mono index-status">
+                            {p.status}
+                          </span>
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </Reveal>
+              );
+            })}
+          </div>
         </div>
       </section>
 

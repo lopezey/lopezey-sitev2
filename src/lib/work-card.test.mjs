@@ -21,6 +21,12 @@ assert.equal(
 );
 
 assert.equal(
+  workCard.workCoverClass({ width: 800, height: 800 }),
+  "proj-cover proj-cover-portrait",
+  "square covers must be letterboxed like portrait ones",
+);
+
+assert.equal(
   workCard.workCoverClass({ width: 1263, height: 814 }),
   "proj-cover",
   "landscape covers must keep the base class only",

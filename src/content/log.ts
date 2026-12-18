@@ -1,0 +1,48 @@
+/**
+ * The home page log: dated notes on what changed, newest first. It replaces a
+ * "Now" block that went stale between edits; a log is honest about its age
+ * because every line carries its own date.
+ *
+ * Only log what happened. A date without a verifiable event behind it is the
+ * one way this section can mislead.
+ */
+export type LogEntry = {
+  /** ISO date, YYYY-MM-DD. */
+  date: string;
+  project: string;
+  note: string;
+  href: string;
+};
+
+export const log: LogEntry[] = [
+  {
+    date: "2026-12-18",
+    project: "AsaBot",
+    note: "Added monthly Wrapped recaps, a Who Said It? game, Unraid server alerts and Telegram chat.",
+    href: "/work/asabot/",
+  },
+  {
+    date: "2026-12-17",
+    project: "Your Only Select",
+    note: "Pushed an update to the Steam Workshop.",
+    href: "/work/yomi-mods/",
+  },
+  {
+    date: "2026-12-16",
+    project: "Character Preload",
+    note: "Made a second YOMI mod that loads your usual custom characters in the background.",
+    href: "/work/yomi-mods/",
+  },
+  {
+    date: "2026-11-27",
+    project: "Untitled Roguelite",
+    note: "Added a gameplay clip of the raccoon fighting the Spider Queen.",
+    href: "/work/untitled-roguelite/",
+  },
+  {
+    date: "2026-11-03",
+    project: "Drawings",
+    note: "Added my Applejack painting to the drawings.",
+    href: "/art/?plate=applejack",
+  },
+];
