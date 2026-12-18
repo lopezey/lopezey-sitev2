@@ -20,7 +20,7 @@ export const site = {
       { em: "Making games." },
       " Building in Godot and TypeScript. Running ",
       { text: "AsaBot", href: "/work/asabot/" },
-      ", an AI for my friends' Discord server, on my own hardware. Solo developer at ",
+      ", an AI for Discord, on my own hardware. Lead Developer at ",
       { text: "Citradox", href: "https://citradox.com/" },
       ".",
     ],
@@ -43,7 +43,7 @@ export const site = {
 
   about: [
     "I'm Eder. I make games, websites, and other things that seemed worth making. Cribbage! is the one that made it all the way to Steam. It's a four-player online card game I built in Godot and released under Citradox, which is currently just me.",
-    "Right now I'm working on an isometric action roguelite about a raccoon trying to get its home back, and on AsaBot, an AI for my friends' Discord server that runs on my own hardware. I've also been making mods for Your Only Move Is HUSTLE.",
+    "Right now I'm working on an isometric action roguelite about a raccoon trying to get its home back, and on AsaBot, an AI for Discord that runs on my own hardware. I've also been making mods for Your Only Move Is HUSTLE.",
     "On the web side I usually work in TypeScript and Next.js. I've built sites on my own and worked on team projects where I handled the frontend and UI.",
     "I also draw and take photographs. The drawings are mostly characters, and the photos are usually taken close to home. When I'm not at a screen, I'm usually at the gym, climbing, or fishing.",
   ],

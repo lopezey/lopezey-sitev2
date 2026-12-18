@@ -125,10 +125,10 @@ const allProjects: Project[] = [
   {
     slug: "asabot",
     kind: "tool",
-    short: "An AI for my friends' Discord that runs on my own hardware.",
+    short: "An AI for Discord that runs on my own hardware.",
     title: "AsaBot",
     tagline:
-      "An AI I built for my friends' Discord server. She hangs out in voice calls, answers when you tag her, and runs on my own hardware.",
+      "An AI I built for Discord. She hangs out in voice calls, answers when you tag her, and runs on my own hardware.",
     year: 2026,
     role: "Solo",
     status: "Live",
