@@ -1,9 +1,12 @@
 "use client";
 
 import { useCallback, useEffect, useLayoutEffect, useRef } from "react";
-import { themeGround } from "@/lib/theme";
-
-type Theme = "light" | "dark";
+import {
+  applyTheme,
+  resolveTheme,
+  syncMetaThemeColor,
+  type Theme,
+} from "@/lib/theme";
 
 /**
  * useLayoutEffect warns when React renders this on the server during the
@@ -12,25 +15,6 @@ type Theme = "light" | "dark";
  */
 const useIsoLayoutEffect =
   typeof window !== "undefined" ? useLayoutEffect : useEffect;
-
-function resolved(): Theme {
-  const attr = document.documentElement.getAttribute("data-theme");
-  if (attr === "light" || attr === "dark") return attr;
-  return window.matchMedia("(prefers-color-scheme: dark)").matches
-    ? "dark"
-    : "light";
-}
-
-/**
- * Keeps the browser chrome in step with a manual override. The static
- * <meta name="theme-color" media="..."> tags from `viewport` only follow the
- * OS, so once someone chooses for themselves those tags are wrong.
- */
-function syncMetaThemeColor(theme: Theme) {
-  document
-    .querySelectorAll('meta[name="theme-color"]')
-    .forEach((el) => el.setAttribute("content", themeGround[theme]));
-}
 
 export function ThemeToggle({
   className = "chip t-mono",
@@ -50,27 +34,15 @@ export function ThemeToggle({
     } catch {
       /* Private mode, or storage disabled. The OS preference still applies. */
     }
-    syncMetaThemeColor(resolved());
+    syncMetaThemeColor(resolveTheme());
   }, []);
 
   useEffect(() => () => window.clearTimeout(transitionTimerRef.current), []);
 
   const toggle = useCallback(() => {
-    const next: Theme = resolved() === "dark" ? "light" : "dark";
-    const root = document.documentElement;
+    const next: Theme = resolveTheme() === "dark" ? "light" : "dark";
     window.clearTimeout(transitionTimerRef.current);
-    root.classList.add("theme-changing");
-    root.setAttribute("data-theme", next);
-    syncMetaThemeColor(next);
-    try {
-      localStorage.setItem("theme", next);
-    } catch {
-      /* Choice won't survive a reload, but this visit is still correct. */
-    }
-    transitionTimerRef.current = window.setTimeout(
-      () => root.classList.remove("theme-changing"),
-      280,
-    );
+    transitionTimerRef.current = applyTheme(next);
   }, []);
 
   return (

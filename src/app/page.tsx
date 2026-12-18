@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { DrawingTeaser } from "@/components/DrawingTeaser";
+import { HeroTerminal } from "@/components/HeroTerminal";
 import { Reveal } from "@/components/Reveal";
 import { photos } from "@/content/photos";
 import { log } from "@/content/log";
@@ -17,37 +18,9 @@ export default function Home() {
   return (
     <>
       {/* ---- Hero ------------------------------------------------------- */}
-      <section className="hero">
+      <section className="hero hero-term">
         <div className="wrap">
-          <p className="t-mono hero-eyebrow">{site.eyebrow}</p>
-
-          <h1 className="t-display t-display-long hero-title">
-            {site.headline.map((line, i) => (
-              <Reveal key={line} delay={i * 90} className="hero-line">
-                {line}
-              </Reveal>
-            ))}
-          </h1>
-
-          <Reveal delay={320}>
-            <p className="t-prose-lg hero-intro">{site.intro}</p>
-          </Reveal>
-
-          {/* One button per room, in the order the page presents them. Work
-              leads: it is what someone deciding whether to hire me came for. */}
-          <Reveal delay={420}>
-            <div className="hero-actions">
-              <Link href="/work/" className="btn btn-solid t-mono">
-                View my work
-              </Link>
-              <Link href="/art/" className="btn t-mono">
-                Drawings
-              </Link>
-              <Link href="/photos/" className="btn t-mono">
-                Photographs
-              </Link>
-            </div>
-          </Reveal>
+          <HeroTerminal />
         </div>
       </section>
 

@@ -8,14 +8,38 @@ export const site = {
   role: "Software engineer, games, AI and web",
   description: "lopezey webzone",
 
-  /** The stack, set small above the headline. */
-  eyebrow: "Godot · TypeScript · Local AI",
+  /** The home page opens with the name and this short bio. */
+  headline: "Eder",
 
-  /** The home page's opening statement. Set very large, split into channels. */
-  headline: ["Games, bots,", "mods, and", "the rest"],
-
-  intro:
-    "I make games, a Discord AI, mods for the games I play, and websites. Most of it happens in Godot or TypeScript. Sometimes I draw. Sometimes I take pictures. Everything here is something I've enjoyed making.",
+  /**
+   * Paragraphs of the bio. A string is plain text, `em` is the italic lead,
+   * and `href` makes a link (external when it starts with http).
+   */
+  bio: [
+    [
+      { em: "Making games." },
+      " Building in Godot and TypeScript. Running ",
+      { text: "AsaBot", href: "/work/asabot/" },
+      ", an AI for my friends' Discord server, on my own hardware. Solo developer at ",
+      { text: "Citradox", href: "https://citradox.com/" },
+      ".",
+    ],
+    [
+      "In the past I've released ",
+      {
+        text: "Cribbage!",
+        href: "https://store.steampowered.com/app/4984120/",
+      },
+      " on Steam, built a site for ",
+      { text: "Grim Lucius", href: "https://farkel-site.pages.dev/" },
+      ", and made ",
+      {
+        text: "Your Only Select",
+        href: "https://steamcommunity.com/sharedfiles/filedetails/?id=3857049783",
+      },
+      " for YOMI Hustle.",
+    ],
+  ],
 
   about: [
     "I'm Eder. I make games, websites, and other things that seemed worth making. Cribbage! is the one that made it all the way to Steam. It's a four-player online card game I built in Godot and released under Citradox, which is currently just me.",
