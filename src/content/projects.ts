@@ -177,6 +177,50 @@ const allProjects: Project[] = [
     ],
   },
   {
+    slug: "gear-hud",
+    kind: "mod",
+    short: "A Guilty Gear Strive-style HUD and character select mod for YOMI Hustle.",
+    title: "Gear HUD",
+    tagline:
+      "A client-side Guilty Gear HUD and character select overhaul for Your Only Move Is HUSTLE, out on the Steam Workshop.",
+    year: 2026,
+    role: "Solo",
+    status: "Released",
+    stack: ["Godot", "GDScript", "Shaders", "Steam Workshop"],
+    links: {
+      live: "https://steamcommunity.com/sharedfiles/filedetails/?id=3860118776",
+      liveLabel: "Get it on the Workshop",
+      repo: "https://github.com/lopezey/GearHUD",
+    },
+    cover: {
+      src: "/work/gear-hud.webp",
+      alt: "Gear HUD in a YOMI Hustle match: Ninja vs Cowboy during the Guilty Gear Strive-style Versus splash, with circular portraits, translucent health bars with embossed names, a thorned center clock, and segmented Tension bars.",
+      width: 1600,
+      height: 900,
+    },
+    body: [
+      {
+        heading: "What it changes",
+        body: [
+          "I wanted a Guilty Gear Strive-inspired HUD for YOMI Hustle that still felt native to the game's flat pixel art. Everything is purely visual and client-side, so it's safe for online matches and replays.",
+        ],
+        list: [
+          "Strive-style top HUD with translucent health bars, split-color embossed names that flip where the bar drains, circular portraits, a thorned clock, and segmented Tension bars",
+          "Three live-switchable character select screens: Strive, GGXX Wheel, and Xrd Rev 2, with collapsible match rules and ultrawide centering",
+          "Animated Versus, arched DUEL 1, and LET'S ROCK! round intro sequence",
+          "Full-screen COUNTER! and SLASH! KO moments, Strive and Classic combo counters, frame advantage banner, last move plates, and side callouts",
+          "Matching dark-ink and crimson styling for the pause, post-match, replay, and chat menus",
+        ],
+      },
+      {
+        heading: "Compatibility and options",
+        body: [
+          "It works alongside Your Only Select, Character Codex, and modded fighters with custom HUDs. Every section can be toggled or tuned live under Mod Options, including switching combo scaling to replays only.",
+        ],
+      },
+    ],
+  },
+  {
     slug: "yomi-mods",
     kind: "mod",
     short: "A character select screen that shows off the fighter art.",

@@ -34,6 +34,11 @@ export const site = {
       { text: "Grim Lucius", href: "https://farkel-site.pages.dev/" },
       ", and made ",
       {
+        text: "Gear HUD",
+        href: "https://steamcommunity.com/sharedfiles/filedetails/?id=3860118776",
+      },
+      " and ",
+      {
         text: "Your Only Select",
         href: "https://steamcommunity.com/sharedfiles/filedetails/?id=3857049783",
       },

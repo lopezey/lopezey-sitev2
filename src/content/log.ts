@@ -16,6 +16,12 @@ export type LogEntry = {
 
 export const log: LogEntry[] = [
   {
+    date: "2026-12-20",
+    project: "Gear HUD",
+    note: "Released a Guilty Gear Strive-style HUD and character select mod for YOMI Hustle on the Steam Workshop.",
+    href: "/work/gear-hud/",
+  },
+  {
     date: "2026-12-18",
     project: "AsaBot",
     note: "Added monthly Wrapped recaps, a Who Said It? game, Unraid server alerts and Telegram chat.",
