@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { ReactNode } from "react";
+import { Fragment, type ReactNode } from "react";
 import { TerminalShell } from "@/components/TerminalShell";
 import { drawings } from "@/content/art";
 import { log } from "@/content/log";
@@ -102,9 +102,14 @@ export function HeroTerminal() {
             <div>
               <dt>Mods</dt>
               <dd>
-                <TermLink href="/work/yomi-mods/">
-                  Your Only Select, Character Preload
-                </TermLink>
+                {projects
+                  .filter((project) => project.kind === "mod")
+                  .map(({ slug, title }, index) => (
+                    <Fragment key={slug}>
+                      {index > 0 && ", "}
+                      <TermLink href={`/work/${slug}/`}>{title}</TermLink>
+                    </Fragment>
+                  ))}
               </dd>
             </div>
             <div>

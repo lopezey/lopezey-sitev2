@@ -221,12 +221,12 @@ const allProjects: Project[] = [
     ],
   },
   {
-    slug: "yomi-mods",
+    slug: "your-only-select",
     kind: "mod",
     short: "A character select screen that shows off the fighter art.",
-    title: "YOMI Hustle Mods",
+    title: "Your Only Select",
     tagline:
-      "Mods I've made for Your Only Move Is HUSTLE. Your Only Select, my take on the character select screen, is on the Steam Workshop.",
+      "I moved the roster to the middle of the character select screen in Your Only Move Is HUSTLE so you can see both fighters' art.",
     year: 2026,
     role: "Solo",
     status: "Released",
@@ -244,9 +244,9 @@ const allProjects: Project[] = [
     },
     body: [
       {
-        heading: "Your Only Select",
+        heading: "What changed",
         body: [
-          "I love the new character art banners, but I hated how much of them the character select screen covered up. So I made Your Only Select, which moves things around so you can see both fighters' art. It's client side, so your opponent doesn't need it to play online.",
+          "I love the new character art banners, but I hated how much of them the character select screen covered up. Your Only Select runs on your side, so your opponent doesn't need it to play online.",
         ],
         list: [
           "The roster moves to a column in the middle, under the match settings, and search still works",
@@ -263,10 +263,26 @@ const allProjects: Project[] = [
           "If you make character mods, you can ship your own wordmark and roster portrait by dropping PNGs next to your scene file. If you don't, the mod uses the fighter's name and their normal portrait.",
         ],
       },
+    ],
+  },
+  {
+    slug: "character-preload",
+    kind: "mod",
+    short: "Loads your usual custom fighters in the background.",
+    title: "Character Preload",
+    tagline:
+      "A mod for Your Only Move Is HUSTLE that loads your most-played custom fighters while you're choosing a character.",
+    year: 2026,
+    role: "Solo",
+    status: "Released",
+    stack: ["Godot", "GDScript"],
+    links: {},
+    body: [
       {
-        heading: "Character Preload",
+        heading: "How it works",
         body: [
-          "My second mod, for when you have a lot of custom characters installed. While you're on the character select screen, it loads the characters you pick most in the background, so selecting one is as fast as picking a base character. Your clicks always come first, there's a memory limit in Mod Options, and it deletes character caches the game marks as broken the next time you launch.",
+          "I made this for players with a lot of custom characters installed. By the time you click on a fighter you play often, they can be ready to go as quickly as a base character. If you pick someone else, your click takes priority over anything loading in the background.",
+          "You can set a memory limit in Mod Options. If the game marks a character cache as broken, the mod deletes it the next time you launch.",
         ],
       },
     ],

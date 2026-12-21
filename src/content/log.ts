@@ -31,13 +31,13 @@ export const log: LogEntry[] = [
     date: "2026-12-17",
     project: "Your Only Select",
     note: "Pushed an update to the Steam Workshop.",
-    href: "/work/yomi-mods/",
+    href: "/work/your-only-select/",
   },
   {
     date: "2026-12-16",
     project: "Character Preload",
     note: "Made a second YOMI mod that loads your usual custom characters in the background.",
-    href: "/work/yomi-mods/",
+    href: "/work/character-preload/",
   },
   {
     date: "2026-11-27",
