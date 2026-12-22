@@ -4,7 +4,7 @@ import { DrawingTeaser } from "@/components/DrawingTeaser";
 import { HeroTerminal } from "@/components/HeroTerminal";
 import { Reveal } from "@/components/Reveal";
 import { photos } from "@/content/photos";
-import { log } from "@/content/log";
+import { log, type LogEntry } from "@/content/log";
 import { projectKinds, projects, type ProjectKind } from "@/content/projects";
 import { site } from "@/content/site";
 import { formatDate } from "@/lib/date";
@@ -14,7 +14,25 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };
 
+/** How much the home page shows before the reader asks for more. */
+const LOG_SHOWN = 5;
+const WORK_SHOWN = 2;
+
+function LogRow({ entry }: { entry: LogEntry }) {
+  return (
+    <Link href={entry.href} className="log-row">
+      <time className="t-mono log-date" dateTime={entry.date}>
+        {entry.date.split("-").join(".")}
+      </time>
+      <span className="t-sub log-project">{entry.project}</span>
+      <span className="log-note">{entry.note}</span>
+    </Link>
+  );
+}
+
 export default function Home() {
+  const olderLog = log.slice(LOG_SHOWN);
+
   return (
     <>
       {/* ---- Hero ------------------------------------------------------- */}
@@ -40,22 +58,32 @@ export default function Home() {
           </div>
 
           <ol className="log-list">
-            {log.map((entry, i) => (
+            {log.slice(0, LOG_SHOWN).map((entry, i) => (
               <Reveal
                 as="li"
                 key={`${entry.date}-${entry.project}`}
                 delay={i * 70}
               >
-                <Link href={entry.href} className="log-row">
-                  <time className="t-mono log-date" dateTime={entry.date}>
-                    {entry.date.split("-").join(".")}
-                  </time>
-                  <span className="t-sub log-project">{entry.project}</span>
-                  <span className="log-note">{entry.note}</span>
-                </Link>
+                <LogRow entry={entry} />
               </Reveal>
             ))}
           </ol>
+
+          {olderLog.length > 0 && (
+            <details className="log-older">
+              <summary className="t-mono">
+                <span className="log-more">Show older</span>
+                <span className="log-less">Hide older</span>
+              </summary>
+              <ol className="log-list">
+                {olderLog.map((entry) => (
+                  <li key={`${entry.date}-${entry.project}`}>
+                    <LogRow entry={entry} />
+                  </li>
+                ))}
+              </ol>
+            </details>
+          )}
         </div>
       </section>
 
@@ -86,7 +114,7 @@ export default function Home() {
                     <span className="index-count">{items.length}</span>
                   </h3>
                   <ul className="index-list">
-                    {items.map((p) => (
+                    {items.slice(0, WORK_SHOWN).map((p) => (
                       <li key={p.slug}>
                         <Link href={`/work/${p.slug}/`} className="index-item">
                           <span className="t-sub index-title">{p.title}</span>

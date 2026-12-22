@@ -1532,6 +1532,29 @@ main {
   border-top: 1px solid var(--rule);
 }
 
+/* Older entries, folded away. Works without JavaScript. */
+.log-older > summary {
+  display: inline-block;
+  padding: 1.25rem 0;
+  cursor: pointer;
+  list-style: none;
+}
+
+.log-older > summary::-webkit-details-marker {
+  display: none;
+}
+
+.log-older > summary:hover,
+.log-older > summary:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 0.4em;
+}
+
+.log-older[open] .log-more,
+.log-older:not([open]) .log-less {
+  display: none;
+}
+
 .log-list > li {
   border-bottom: 1px solid var(--rule);
 }
