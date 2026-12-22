@@ -72,11 +72,10 @@ text-shadow:
 | `.split-hover`   | 2px on hover/focus                                     |
 | `.link`          | 1.5px split plus an underline that draws from the left |
 | `.btn` / `.chip` | 2px on hover; `.chip[aria-pressed="true"]` stays split |
-| `.reveal`        | Enters at 3px + 8px offset, settles to 0               |
-| `.reveal-img`    | Images enter from 10px and settle by transform only    |
+| `.reveal`        | Text enters at 1.5px, always visible, settles to 0     |
 
 Easing is `cubic-bezier(.16, 1, .3, 1)` throughout. Durations: 200ms
-(controls), 240–320ms (hover), 620–720ms (reveals).
+(controls), 240–320ms (hover), 320ms (reveals).
 
 ## Motion and reduced motion
 
@@ -84,13 +83,14 @@ Motion uses four gestures, all derived from the print metaphor:
 
 - **Register** — the wordmark, headings, filtered plates, lightbox images, and
   footer mail begin slightly separated and settle into alignment. `Reveal.tsx`
-  adds `.is-in` on first intersection; the CSS owns the motion.
+  adds `.is-in` on first intersection; the CSS owns the motion. Content is never
+  hidden while it waits, so scrolling cannot look like loading.
 - **Draw** — `.rule-ticked` hairlines reveal from left to right on a
   `view(block)` timeline where supported. The complete static border is the
   fallback.
 - **Develop** — photographs enter with lower saturation and contrast, then
-  resolve to their natural image. Contact-sheet frames use the existing Reveal
-  boundary; photo-wall plates use a view timeline.
+  resolve to their natural image. Only photo-wall plates do this, on a view
+  timeline; contact-sheet frames are simply there.
 - **Press** — buttons, chips, cards, and action links move down by 1px while
   active. Work titles move 4px on hover/focus while their year and status gain
   a restrained channel split.
@@ -114,8 +114,18 @@ immediately visible. The user-driven scroll hairline remains.
 `.wrap` (78rem) contains page content; `.section` supplies vertical rhythm.
 `.rule-ticked` is a hairline with a registration tick at each end.
 
-**The wall** (`.gallery`) is a 12-column grid with a six-position rhythm —
-`.plate-0` … `.plate-5` — applied from the index within the _filtered_ list.
+**The navigation** is not a bar. The wordmark sits in the top-left margin and
+the plate index in the bottom-right one; `.footer` leaves room so the index
+never covers its links. Below 46rem both move to a two-line strip at the top.
+Labels (`.t-mono`) are 13px and label links answer taps past their text.
+
+**The drawings wall** (`.gallery-drawing`) hangs three to a row from 56rem, at
+three sizes and staggered heights, and two across below that with the right
+column lower. The lightbox is where a drawing is seen large.
+
+**The photograph wall** (`.gallery-photo`) is a 12-column grid with a
+six-position rhythm — `.plate-0` … `.plate-5` — applied from the index within
+the _filtered_ list.
 Composition therefore survives filtering rather than being attached to any
 particular piece. Below 48rem every plate is full width.
 
@@ -137,7 +147,9 @@ hidden horizontal scroller. Each item uses a fixed 4:5 reservation with
 14px below the visible artwork using its source aspect ratio; any unused
 reservation falls below the caption and blends into the page. That keeps each
 grid row stable when portrait and landscape work are mixed.
-The teaser deals four new drawings every eight seconds while it is visible. It
+The teaser deals four new drawings every eight seconds while it is visible,
+and always waits the full eight seconds before the first deal. The first four
+are random too, dealt on load while the section is still below the fold. It
 pauses while offscreen, in a hidden tab, on hover, on keyboard focus, or when
 reduced motion is requested. A deal is committed only after every candidate
 image decodes; a failed preload leaves the current set and queue untouched.

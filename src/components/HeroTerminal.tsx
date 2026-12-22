@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Fragment, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import { TerminalShell } from "@/components/TerminalShell";
 import { drawings } from "@/content/art";
 import { log } from "@/content/log";
@@ -87,35 +87,6 @@ export function HeroTerminal() {
               <dt>Host</dt>
               <dd>
                 Unraid, running <TermLink href="/work/asabot/">AsaBot</TermLink>
-              </dd>
-            </div>
-            <div>
-              <dt>Games</dt>
-              <dd>
-                <TermLink href="/work/cribbage/">Cribbage!</TermLink>,{" "}
-                <TermLink href="/work/untitled-roguelite/">
-                  Untitled Roguelite
-                </TermLink>
-                , <TermLink href="/work/folly/">Folly</TermLink>
-              </dd>
-            </div>
-            <div>
-              <dt>Mods</dt>
-              <dd>
-                {projects
-                  .filter((project) => project.kind === "mod")
-                  .map(({ slug, title }, index) => (
-                    <Fragment key={slug}>
-                      {index > 0 && ", "}
-                      <TermLink href={`/work/${slug}/`}>{title}</TermLink>
-                    </Fragment>
-                  ))}
-              </dd>
-            </div>
-            <div>
-              <dt>Web</dt>
-              <dd>
-                <TermLink href="/work/grim-lucius/">Grim Lucius</TermLink>
               </dd>
             </div>
             <div>

@@ -24,7 +24,13 @@ export type Project = {
   role: string;
   status: string;
   stack: string[];
-  links: { live?: string; liveLabel?: string; repo?: string };
+  links: {
+    live?: string;
+    liveLabel?: string;
+    /** The same mod on mod.io, for players who don't use the Workshop. */
+    modio?: string;
+    repo?: string;
+  };
   /**
    * Optional. Without one the card falls back to a typographic treatment —
    * better than a placeholder, and it means a project can ship before a
@@ -185,7 +191,7 @@ const allProjects: Project[] = [
       "A HUD editor for Your Only Move Is HUSTLE. Move, resize and recolor every piece, or draw your own from scratch.",
     year: 2026,
     role: "Solo",
-    status: "Released",
+    status: "In progress",
     stack: ["Godot", "GDScript"],
     links: {
       repo: "https://github.com/lopezey/YourOnlyHUD",
@@ -237,7 +243,7 @@ const allProjects: Project[] = [
     },
     cover: {
       src: "/work/gear-hud.webp",
-      alt: "Gear HUD in a YOMI Hustle match: Ninja vs Cowboy during the Versus splash in the game's pixel look, with spiked circular portraits, yellow health bars with embossed names, a spiked center clock with a faded ninja on its face, and segmented Tension bars.",
+      alt: "The words GEAR HUD in big pixel letters on Gear HUD's KO screen, with a red YOMI HUSTLE tag. Ninja stands over a knocked-out Cowboy between two diagonal red lines, and the match HUD is blurred behind them.",
       width: 1920,
       height: 1080,
     },

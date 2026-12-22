@@ -58,12 +58,8 @@ export default function Home() {
           </div>
 
           <ol className="log-list">
-            {log.slice(0, LOG_SHOWN).map((entry, i) => (
-              <Reveal
-                as="li"
-                key={`${entry.date}-${entry.project}`}
-                delay={i * 70}
-              >
+            {log.slice(0, LOG_SHOWN).map((entry) => (
+              <Reveal as="li" key={`${entry.date}-${entry.project}`}>
                 <LogRow entry={entry} />
               </Reveal>
             ))}
@@ -103,10 +99,10 @@ export default function Home() {
           </div>
 
           <div className="index-grid">
-            {(Object.keys(projectKinds) as ProjectKind[]).map((kind, col) => {
+            {(Object.keys(projectKinds) as ProjectKind[]).map((kind) => {
               const items = projects.filter((p) => p.kind === kind);
               return (
-                <Reveal key={kind} delay={col * 80} className="index-col">
+                <Reveal key={kind} className="index-col">
                   <h3 className="t-mono index-kind">
                     <Link href={`/work/?kind=${kind}`} className="link">
                       {projectKinds[kind]}
@@ -159,7 +155,7 @@ export default function Home() {
 
           <ul className="sheet">
             {photos.map((p, i) => (
-              <Reveal as="li" key={p.id} variant="image" delay={i * 55}>
+              <li key={p.id}>
                 {/* The frame number is the proof-sheet idiom and stays visible,
                     but it is a terrible name for a link. The photograph's own
                     description is the accessible name instead. */}
@@ -185,7 +181,7 @@ export default function Home() {
                     {String(i + 1).padStart(2, "0")}
                   </span>
                 </Link>
-              </Reveal>
+              </li>
             ))}
           </ul>
         </div>
@@ -207,7 +203,7 @@ export default function Home() {
 
           <div className="about-body">
             {site.about.map((para, i) => (
-              <Reveal key={i} delay={i * 80}>
+              <Reveal key={i}>
                 <p className="t-prose">{para}</p>
               </Reveal>
             ))}

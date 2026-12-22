@@ -8,6 +8,7 @@ import { shouldRotate } from "@/lib/motion";
 import { preloadImage } from "@/lib/preload-image";
 import { srcSetFor } from "@/lib/wall";
 
+/** Only what the static HTML ships with; each visit deals its own first four. */
 const initialIds = ["red-glove", "offset", "hillside", "witch-cat"];
 const rotationInterval = 8_000;
 const teaserSizes = "(max-width: 1024px) 46vw, 24vw";
@@ -38,6 +39,7 @@ export function DrawingTeaser() {
   const activeRef = useRef(false);
   const pausedRef = useRef(false);
   const loadingRef = useRef(false);
+  const restartRef = useRef<() => void>(() => {});
   const selected = ids
     .map((id) => drawings.find((drawing) => drawing.id === id))
     .filter((drawing): drawing is NonNullable<typeof drawing> =>
@@ -46,7 +48,6 @@ export function DrawingTeaser() {
 
   useEffect(() => {
     const root = rootRef.current;
-    let hasEntered = false;
     let mounted = true;
     let cycleTimer: number | undefined;
     let observer: IntersectionObserver | undefined;
@@ -83,6 +84,8 @@ export function DrawingTeaser() {
       loadingRef.current = false;
     }
 
+    // Every start waits a full interval, so a set is never swapped out the
+    // moment someone looks at it.
     function syncCycle() {
       window.clearInterval(cycleTimer);
       cycleTimer = undefined;
@@ -90,20 +93,30 @@ export function DrawingTeaser() {
       cycleTimer = window.setInterval(() => void rotate(), rotationInterval);
     }
 
+    restartRef.current = syncCycle;
+
+    // The page is static, so the random first set is dealt here, on load. If the
+    // section is already on screen (a slow load, a restored scroll position),
+    // the shipped set stays: nobody should see a swap before the first interval.
+    const firstDeal = window.setTimeout(() => {
+      if (root && root.getBoundingClientRect().top < window.innerHeight) return;
+
+      const first = dealFromQueue(drawings, 4, [], []);
+      const firstIds = first.dealt.map((drawing) => drawing.id);
+      queueRef.current = first.remainingIds;
+      idsRef.current = firstIds;
+      setIds(firstIds);
+    });
+
     if (reducedMotion) {
-      return;
+      return () => window.clearTimeout(firstDeal);
     } else if (!root || !("IntersectionObserver" in window)) {
       activeRef.current = true;
-      void rotate();
       syncCycle();
     } else {
       observer = new IntersectionObserver(
         ([entry]) => {
           activeRef.current = entry.isIntersecting;
-          if (entry.isIntersecting && !hasEntered) {
-            hasEntered = true;
-            void rotate();
-          }
           syncCycle();
         },
         { rootMargin: "0px 0px -15%", threshold: 0.15 },
@@ -112,17 +125,13 @@ export function DrawingTeaser() {
       observer.observe(root);
     }
 
-    function handleVisibilityChange() {
-      syncCycle();
-      if (!document.hidden) void rotate();
-    }
-
-    document.addEventListener("visibilitychange", handleVisibilityChange);
+    document.addEventListener("visibilitychange", syncCycle);
 
     return () => {
       mounted = false;
+      window.clearTimeout(firstDeal);
       observer?.disconnect();
-      document.removeEventListener("visibilitychange", handleVisibilityChange);
+      document.removeEventListener("visibilitychange", syncCycle);
       window.clearInterval(cycleTimer);
     };
   }, []);
@@ -133,6 +142,7 @@ export function DrawingTeaser() {
 
   function resumeRotation() {
     pausedRef.current = false;
+    restartRef.current();
   }
 
   return (

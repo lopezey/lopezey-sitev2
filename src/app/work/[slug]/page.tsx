@@ -67,7 +67,9 @@ export default async function ProjectPage({ params }: Props) {
           {/* Either link can stand alone — a coursework project may have a
               repo and no deployment, and the repo button used to be nested
               inside the live check, so it never rendered for those. */}
-          {(project.links.live || project.links.repo) && (
+          {(project.links.live ||
+            project.links.modio ||
+            project.links.repo) && (
             <div className="hero-actions">
               {project.links.live && (
                 <a
@@ -79,10 +81,20 @@ export default async function ProjectPage({ params }: Props) {
                   {project.links.liveLabel ?? "Visit"}
                 </a>
               )}
+              {project.links.modio && (
+                <a
+                  href={project.links.modio}
+                  className={`btn t-mono${project.links.live ? "" : " btn-solid"}`}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Get it on mod.io
+                </a>
+              )}
               {project.links.repo && (
                 <a
                   href={project.links.repo}
-                  className={`btn t-mono${project.links.live ? "" : " btn-solid"}`}
+                  className={`btn t-mono${project.links.live || project.links.modio ? "" : " btn-solid"}`}
                   target="_blank"
                   rel="noreferrer"
                 >
@@ -95,8 +107,7 @@ export default async function ProjectPage({ params }: Props) {
       </header>
 
       {project.cover && (
-        <Reveal
-          variant="image"
+        <div
           className={`wrap proj-hero${
             project.cover.width <= project.cover.height
               ? " proj-hero-portrait"
@@ -130,17 +141,13 @@ export default async function ProjectPage({ params }: Props) {
               loading="eager"
             />
           )}
-        </Reveal>
+        </div>
       )}
 
       <div className="wrap">
         <div className="proj-body">
-          {project.body.map((section, i) => (
-            <Reveal
-              key={section.heading}
-              delay={i * 60}
-              className="proj-section"
-            >
+          {project.body.map((section) => (
+            <Reveal key={section.heading} className="proj-section">
               <h2 className="t-sub proj-section-h">{section.heading}</h2>
               <div className="proj-section-body">
                 {section.body.map((p, j) => (

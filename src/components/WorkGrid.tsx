@@ -3,7 +3,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { Reveal } from "@/components/Reveal";
 import { projectKinds, projects, type ProjectKind } from "@/content/projects";
 import { workCoverClass, workCoverLoading } from "@/lib/work-card";
 
@@ -73,20 +72,14 @@ export function WorkGrid() {
             </button>
           ))}
         </div>
+        <p className="t-mono filter-count" role="status">
+          {shown.length} {shown.length === 1 ? "project" : "projects"}
+        </p>
       </div>
-
-      <p className="t-mono filter-count" role="status">
-        {shown.length} {shown.length === 1 ? "project" : "projects"}
-      </p>
 
       <ul className="proj-grid">
         {shown.map((p, i) => (
-          <Reveal
-            as="li"
-            key={`${kind ?? "all"}-${p.slug}`}
-            variant="image"
-            delay={i * 90}
-          >
+          <li key={`${kind ?? "all"}-${p.slug}`}>
             <Link href={`/work/${p.slug}/`} className="proj-card">
               {p.cover ? (
                 /* A portrait cover is a phone screenshot and a square one is
@@ -117,7 +110,7 @@ export function WorkGrid() {
               <h2 className="t-head proj-title">{p.title}</h2>
               <p className="proj-tagline">{p.tagline}</p>
             </Link>
-          </Reveal>
+          </li>
         ))}
       </ul>
     </>

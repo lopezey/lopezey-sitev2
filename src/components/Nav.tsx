@@ -19,9 +19,9 @@ function isCurrent(pathname: string, href: string) {
 }
 
 /**
- * There is no navigation bar. The viewport is treated as a printed plate:
- * crop marks in the four corners, the imprint in the top-left margin, the
- * plate index in the bottom-right one.
+ * There is no navigation bar on a wide screen. The viewport is treated as a
+ * printed plate: crop marks in the four corners, the imprint in the top-left
+ * margin, the plate index in the bottom-right one.
  */
 export function Nav() {
   const pathname = usePathname();
@@ -103,7 +103,7 @@ export function Nav() {
       </div>
 
       <div className="nav-index">
-        {/* Travel through the press, read as a two-channel hairline. */}
+        {/* Travel through the page, read as a two-channel hairline. */}
         <span className="nav-registration" aria-hidden="true" />
 
         <div className="nav-index-col">

@@ -57,7 +57,11 @@ export function Plate<T extends Piece>({
           alt={piece.alt}
           width={piece.width}
           height={piece.height}
-          sizes="(max-width: 48rem) 92vw, (max-width: 80rem) 60vw, 50vw"
+          sizes={
+            kind === "drawing"
+              ? "(max-width: 56rem) 46vw, (max-width: 80rem) 40vw, 30rem"
+              : "(max-width: 48rem) 92vw, (max-width: 80rem) 60vw, 50vw"
+          }
           loading={eager ? "eager" : "lazy"}
           decoding="async"
         />

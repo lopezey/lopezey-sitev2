@@ -31,11 +31,6 @@ export function Footer() {
             </a>
           </nav>
         </div>
-
-        <p className="t-mono footer-colophon">
-          <span>Archivo · Newsreader · JetBrains Mono</span>
-          <span>Static export on Cloudflare Pages</span>
-        </p>
       </div>
     </footer>
   );

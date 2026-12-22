@@ -24,31 +24,6 @@ export const site = {
       { text: "Citradox", href: "https://citradox.com/" },
       ".",
     ],
-    [
-      "In the past I've released ",
-      {
-        text: "Cribbage!",
-        href: "https://store.steampowered.com/app/4984120/",
-      },
-      " on Steam, built a site for ",
-      { text: "Grim Lucius", href: "https://farkel-site.pages.dev/" },
-      ", and made ",
-      {
-        text: "Gear HUD",
-        href: "https://steamcommunity.com/sharedfiles/filedetails/?id=3860118776",
-      },
-      ", ",
-      {
-        text: "Your Only Select",
-        href: "https://steamcommunity.com/sharedfiles/filedetails/?id=3857049783",
-      },
-      " and ",
-      {
-        text: "Your Only HUD",
-        href: "https://github.com/lopezey/YourOnlyHUD",
-      },
-      " for YOMI Hustle.",
-    ],
   ],
 
   about: [

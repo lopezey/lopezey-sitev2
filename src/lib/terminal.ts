@@ -173,9 +173,6 @@ export function runTerminalCommand(
           {
             text: "Making games. Building in Godot and TypeScript. Running AsaBot on my own hardware. Lead Developer at Citradox.",
           },
-          {
-            text: "Released Cribbage! on Steam, built Grim Lucius, and made Your Only Select for YOMI Hustle.",
-          },
         ],
       };
     }

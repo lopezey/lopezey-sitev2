@@ -173,14 +173,13 @@ export function Wall<T extends Piece>({
               ))}
             </div>
           ))}
+          {/* Announced politely so filtering is perceivable without sight. */}
+          <p className="t-mono filter-count" role="status">
+            {visible.length} {visible.length === 1 ? noun.one : noun.many}
+            {isFiltered ? " shown" : ""}
+          </p>
         </div>
       )}
-
-      {/* Announced politely so filtering is perceivable without sight. */}
-      <p className="t-mono filter-count" role="status">
-        {visible.length} {visible.length === 1 ? noun.one : noun.many}
-        {isFiltered ? " shown" : ""}
-      </p>
 
       {visible.length === 0 ? (
         <div className="gallery-empty">

@@ -1,6 +1,5 @@
 import { pageMetadata } from "@/lib/metadata";
 import { WorkGrid } from "@/components/WorkGrid";
-import { projects } from "@/content/projects";
 
 export const metadata = pageMetadata(
   "Work",
@@ -13,7 +12,6 @@ export default function WorkIndex() {
     <>
       <section className="art-head">
         <div className="wrap">
-          <p className="t-mono art-eyebrow">{projects.length} projects</p>
           <h1 className="t-display split split-on">Work</h1>
           <p className="t-prose-lg art-blurb">
             Games I&apos;ve made in Godot (released under Citradox), a Discord
@@ -22,7 +20,7 @@ export default function WorkIndex() {
         </div>
       </section>
 
-      <section className="section" aria-label="Projects">
+      <section className="section art-body" aria-label="Projects">
         <div className="wrap">
           <div className="rule-ticked" />
           <WorkGrid />

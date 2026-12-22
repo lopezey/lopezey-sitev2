@@ -163,6 +163,8 @@ html {
      here is what actually stops sideways scroll — and `clip` rather than
      `hidden` because `hidden` on an ancestor would kill the sticky nav. */
   overflow-x: clip;
+  /* Anchored headings land below the fixed bar, not under it. */
+  scroll-padding-top: 5.5rem;
 }
 
 body {
@@ -209,8 +211,6 @@ a {
    Media is intentionally absent: artwork never fades with the chrome. */
 html.theme-changing body,
 html.theme-changing .nav::before,
-html.theme-changing .nav-imprint::before,
-html.theme-changing .nav-index::before,
 html.theme-changing .rule-ticked,
 html.theme-changing .log-list,
 html.theme-changing .log-list > li,
@@ -274,9 +274,9 @@ html.theme-changing .chip {
 /* The registration-mark voice: every label, year, medium and filter. */
 .t-mono {
   font-family: var(--font-mono);
-  font-size: 0.6875rem;
+  font-size: 0.8125rem;
   font-weight: 500;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   line-height: 1.4;
 }
@@ -341,6 +341,14 @@ html.theme-changing .chip {
   transition: transform 320ms var(--ease-register);
 }
 
+/* Label links are one short line, so the area that answers a tap reaches past
+   the text without moving anything around it. */
+.link.t-mono::before {
+  content: "";
+  position: absolute;
+  inset: -0.8rem -0.4rem;
+}
+
 .link:hover,
 .link:focus-visible {
   --ox: 1.5px;
@@ -354,44 +362,21 @@ html.theme-changing .chip {
 /* --------------------------------------------------------------------------
    Split-and-settle reveal.
 
-   Content starts split and displaced, then registers. This is the page-load
-   gesture; Reveal.tsx just adds .is-in when the element intersects.
+   Text starts split, then registers. It is readable the whole time: nothing is
+   hidden or moved, so scrolling never lands on an empty screen. Reveal.tsx
+   just adds .is-in when the element intersects.
    -------------------------------------------------------------------------- */
 
 .reveal {
-  --ox: 3px;
-  opacity: 0;
-  transform: translateY(8px);
+  --ox: 1.5px;
   text-shadow:
     var(--ox) 0 0 var(--accent-r),
     calc(var(--ox) * -1) 0 0 var(--accent-b);
-  transition:
-    opacity var(--motion-register) var(--ease-register),
-    transform var(--motion-register) var(--ease-register),
-    --ox var(--motion-register) var(--ease-register);
-  transition-delay: var(--reveal-delay, 0ms);
+  transition: --ox 320ms var(--ease-register);
 }
 
 .reveal.is-in {
   --ox: 0px;
-  opacity: 1;
-  transform: none;
-}
-
-/* Images can't take a text-shadow, so they get the same idea via a pair of
-   tinted layers that slide back into register. */
-.reveal-img {
-  opacity: 0;
-  transform: translateY(10px) scale(1.012);
-  transition:
-    opacity var(--motion-enter) var(--ease-register),
-    transform var(--motion-enter) var(--ease-register);
-  transition-delay: var(--reveal-delay, 0ms);
-}
-
-.reveal-img.is-in {
-  opacity: 1;
-  transform: none;
 }
 
 /* ==========================================================================
@@ -425,12 +410,21 @@ html.theme-changing .chip {
     border-top-color: transparent;
     background: linear-gradient(var(--rule), var(--rule)) left top / 100% 1px
       no-repeat;
+    /* The box is only its border, so the line has to be placed on it. */
+    background-origin: border-box;
     animation-name: rule-draw;
     animation-duration: auto;
     animation-timing-function: linear;
     animation-fill-mode: both;
     animation-timeline: view(block);
     animation-range: entry 8% cover 28%;
+  }
+
+  /* These two sit where the page cannot scroll far enough to finish drawing
+     them: at the top of a wall and at the very foot. They are simply there. */
+  .art-body .rule-ticked,
+  .footer .rule-ticked {
+    animation: none;
   }
 }
 
@@ -506,6 +500,7 @@ html.theme-changing .chip {
 
 /* Filter chips. The active one sits permanently out of register. */
 .chip {
+  min-height: 2.25rem;
   padding: 0.4rem 0.8rem;
   border: 1px solid var(--rule);
   background: transparent;
@@ -566,7 +561,7 @@ html.theme-changing .chip {
 }
 
 /* ==========================================================================
-   Reduced motion — every split collapses to zero, reveals become a plain fade.
+   Reduced motion — every split collapses to zero.
    ========================================================================== */
 
 @media (prefers-reduced-motion: reduce) {
@@ -604,17 +599,6 @@ html.theme-changing .chip {
   .nav-toggle:focus-visible {
     --ox: 0px !important;
     text-shadow: none !important;
-  }
-
-  .reveal,
-  .reveal-img {
-    opacity: 1 !important;
-    transform: none !important;
-  }
-
-  .reveal.is-in,
-  .reveal-img.is-in {
-    opacity: 1;
   }
 
   .link::after {
@@ -707,10 +691,9 @@ html.theme-changing .chip {
 /* ==========================================================================
    Nav — the crop-marked sheet
 
-   There is no bar. The page is treated as a printed plate: registration ticks
-   in the four corners, the imprint top-left, and the plate index set in the
-   bottom-right margin. Nothing spans the top edge, so page titles start at
-   the very top of the sheet.
+   There is no bar on a wide screen. The page is treated as a printed plate:
+   registration ticks in the four corners, the imprint top-left, and the plate
+   index set in the bottom-right margin.
    ========================================================================== */
 
 .nav {
@@ -777,7 +760,7 @@ html.theme-changing .chip {
   top: calc(1.5rem + env(safe-area-inset-top));
   left: clamp(1.25rem, 5vw, 4rem);
   display: flex;
-  align-items: baseline;
+  align-items: center;
   gap: 0.75rem;
   pointer-events: auto;
 }
@@ -824,14 +807,14 @@ html.theme-changing .chip {
 }
 
 /* Both margins float over the sheet, so each carries its own ground. The wash
-   is the ground color, so it is invisible over the page itself and only
-   declares itself where a drawing has scrolled underneath. A wash, not a bar. */
+   is the ground color, so it only declares itself where a drawing has scrolled
+   underneath. A wash, not a bar. */
 .nav-imprint::before,
 .nav-index::before {
   content: "";
   position: absolute;
   inset: -0.55rem -0.85rem;
-  background: color-mix(in srgb, var(--ground) 82%, transparent);
+  background: color-mix(in srgb, var(--ground) 88%, transparent);
   backdrop-filter: saturate(140%) blur(9px);
   z-index: -1;
 }
@@ -841,10 +824,10 @@ html.theme-changing .chip {
 .nav-index {
   position: fixed;
   right: clamp(1.25rem, 5vw, 4rem);
-  bottom: calc(1.5rem + env(safe-area-inset-bottom));
+  bottom: calc(1.75rem + env(safe-area-inset-bottom));
   display: flex;
   align-items: flex-end;
-  gap: 0.85rem;
+  gap: 1rem;
   pointer-events: auto;
 }
 
@@ -853,14 +836,13 @@ html.theme-changing .chip {
   display: flex;
   flex-direction: column;
   align-items: flex-end;
-  gap: 0.3rem;
 }
 
 .nav-item {
   display: flex;
-  align-items: baseline;
-  justify-content: flex-end;
-  gap: 0.5rem;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 1.75rem;
   text-decoration: none;
   color: var(--muted);
   /* text-shadow is set here, not on the label: --ox is registered with
@@ -876,9 +858,8 @@ html.theme-changing .chip {
 }
 
 .nav-item-no {
-  font-size: 0.5625rem;
+  font-size: 0.6875rem;
   color: var(--accent-b);
-  opacity: 0.7;
   text-shadow: none;
   transition: opacity 220ms ease;
 }
@@ -887,23 +868,23 @@ html.theme-changing .chip {
 .nav-item:focus-visible {
   color: var(--ink);
   --ox: 1.5px;
-  transform: translateX(-2px);
+  transform: translateX(-3px);
 }
 
 .nav-item[aria-current="page"] {
   color: var(--ink);
-  --ox: 2px;
-  transform: translateX(-2px);
+  --ox: 1px;
+  transform: translateX(-3px);
 }
 
 .nav-item[aria-current="page"] .nav-item-no {
   color: var(--accent-r);
-  opacity: 1;
 }
 
 /* The theme control belongs in the same margin, set as another index line. */
 .nav-toggle {
-  margin-top: 0.5rem;
+  min-height: 1.75rem;
+  margin-top: 0.35rem;
   padding: 0;
   border: 0;
   background: none;
@@ -932,7 +913,6 @@ html.theme-changing .chip {
   position: relative;
   width: 1px;
   align-self: stretch;
-  min-height: 4.5rem;
   background: var(--rule);
   flex: none;
 }
@@ -1019,107 +999,86 @@ html.theme-changing .chip {
 
 /* -------- Clearance -------- */
 
-/* Nothing is in the flow any more, so the sheet has to leave its own margins:
-   room under the imprint, and room beside the index at the foot. */
+/* Nothing is in the flow, so the page leaves room under the imprint. The room
+   the index needs at the foot is on .footer. */
 main {
-  padding-top: 3.25rem;
-}
-
-.footer {
-  padding-bottom: 7.5rem;
+  padding-top: 3.75rem;
 }
 
 /* --------------------------------------------------------------------------
    Small screens.
 
-   Two washed boxes floating in opposite corners read as debris rather than as
-   the margins of a sheet, and iOS Safari draws its address bar over the foot
-   of the page, straight across the index. So below this width both margins
-   move to the top and share one scrim that bleeds to the screen edges and
-   fades out at the bottom, leaving no rectangle to notice.
+   Two boxes floating in opposite corners read as debris here, and iOS Safari
+   draws its address bar over the foot of the page. So both margins move to the
+   top, a line each, and the travel hairline runs along the foot of the strip.
    -------------------------------------------------------------------------- */
 
 @media (max-width: 46rem) {
+  html {
+    scroll-padding-top: 7rem;
+  }
+
+  .nav {
+    --nav-h: 5.5rem;
+  }
+
   .nav::before {
     content: "";
     position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: calc(6.5rem + env(safe-area-inset-top));
-    background: linear-gradient(
-      to bottom,
-      var(--ground) 0,
-      var(--ground) 64%,
-      color-mix(in srgb, var(--ground) 55%, transparent) 84%,
-      transparent 100%
-    );
+    inset: 0 0 auto;
+    height: calc(var(--nav-h) + env(safe-area-inset-top));
+    background: color-mix(in srgb, var(--ground) 92%, transparent);
+    backdrop-filter: saturate(140%) blur(9px);
   }
 
-  /* The per-margin washes are what produced the hard edges. The scrim above
-     replaces both. */
   .nav-imprint::before,
-  .nav-index::before {
-    display: none;
-  }
-
-  .nav-imprint {
-    top: calc(1.15rem + env(safe-area-inset-top));
-  }
-
+  .nav-index::before,
   .nav-slug {
     display: none;
   }
 
+  /* The top pair would cross the wordmark at this width. */
+  .nav-mark-tl,
+  .nav-mark-tr {
+    display: none;
+  }
+
+  .nav-imprint {
+    top: env(safe-area-inset-top);
+    height: 3rem;
+  }
+
   .nav-index {
-    top: calc(3.45rem + env(safe-area-inset-top));
+    top: calc(2.6rem + env(safe-area-inset-top));
     bottom: auto;
     left: clamp(1.25rem, 5vw, 4rem);
-    right: clamp(1.25rem, 5vw, 4rem);
+    height: 2.75rem;
     align-items: center;
-    gap: 0.75rem;
   }
 
   .nav-index-col,
   .nav-index-list {
     flex-direction: row;
     align-items: center;
-    gap: 0.9rem;
   }
 
-  .nav-index-col {
-    flex: 1;
-    justify-content: space-between;
-  }
-
-  .nav-item {
-    flex-direction: column;
-    align-items: center;
-    gap: 0.1rem;
-  }
-
+  .nav-item,
   .nav-toggle {
+    min-height: 2.75rem;
     margin-top: 0;
   }
 
-  /* A 2px split is legible on the desktop index but smears a label set at
-     11px into mush. The current plate stays marked, just less hard. */
   .nav-item[aria-current="page"] {
-    --ox: 1px;
+    transform: none;
   }
 
-  /* The travel rule lies flat along the foot of the strip rather than
-     standing beside the index, which also gives the scrim a bottom edge to
-     resolve against. */
   .nav-registration {
     position: fixed;
     left: 0;
     right: 0;
-    top: calc(6.1rem + env(safe-area-inset-top));
+    top: calc(var(--nav-h) + env(safe-area-inset-top));
     width: auto;
     height: 1px;
-    min-height: 0;
-    align-self: auto;
   }
 
   .nav-registration::before,
@@ -1134,14 +1093,22 @@ main {
     transform: scaleX(calc(var(--scroll-p, 0) * 0.94));
   }
 
-  /* The strip is at the top now, so the room the index needed at the foot
-     goes back to the page. */
-  main {
-    padding-top: 7.25rem;
+  .nav-index-col {
+    flex: 1;
+    justify-content: space-between;
+    gap: 1rem;
   }
 
-  .footer {
-    padding-bottom: 3rem;
+  .nav-index-list {
+    gap: 1.1rem;
+  }
+
+  .nav-item-no {
+    display: none;
+  }
+
+  main {
+    padding-top: 5.75rem;
   }
 }
 
@@ -1151,6 +1118,13 @@ main {
 
 .footer {
   padding-block: clamp(3rem, 7vw, 5rem) 2.5rem;
+}
+
+/* At the end of the page the contact links come to rest above the index. */
+@media (min-width: 46.01rem) {
+  .footer {
+    padding-bottom: 13.5rem;
+  }
 }
 
 .footer-inner {
@@ -1180,7 +1154,8 @@ main {
       animation-timing-function: linear;
       animation-fill-mode: both;
       animation-timeline: view(block);
-      animation-range: entry 10% cover 32%;
+      /* The footer cannot scroll further up, so settle as it arrives. */
+      animation-range: entry 0% entry 100%;
     }
   }
 }
@@ -1188,7 +1163,6 @@ main {
 @keyframes footer-register {
   from {
     --ox: 0.19em;
-    opacity: 0.45;
     transform: translateX(-5px);
   }
   to {
@@ -1201,16 +1175,7 @@ main {
 .footer-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 1.25rem;
-}
-
-.footer-colophon {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 0.75rem 2rem;
-  color: var(--muted);
-  margin: clamp(3rem, 8vw, 5rem) 0 0;
+  gap: 1.75rem 1.5rem;
 }
 
 /* ==========================================================================
@@ -1903,32 +1868,34 @@ main {
    ========================================================================== */
 
 .art-head {
-  padding-block: clamp(3.5rem, 11vw, 8rem) clamp(2rem, 5vw, 3rem);
+  padding-block: clamp(1.75rem, 4vw, 3rem) clamp(1.25rem, 2.5vw, 1.75rem);
 }
 
 .art-eyebrow {
   color: var(--muted);
-  margin: 0 0 clamp(1.25rem, 3vw, 2rem);
+  margin: 0 0 1rem;
 }
 
 .art-blurb {
-  margin: clamp(1.75rem, 4vw, 2.75rem) 0 0;
+  margin: clamp(1rem, 2vw, 1.5rem) 0 0;
   color: var(--muted);
 }
 
 .art-body {
-  padding-top: clamp(2rem, 5vw, 3rem);
+  padding-top: 0;
 }
 
 /* ==========================================================================
    Filters
    ========================================================================== */
 
+/* Every axis and the count share one line when there is room. */
 .filters {
   display: flex;
-  flex-direction: column;
-  gap: 0.85rem;
-  padding-block: clamp(1.75rem, 4vw, 2.5rem) 0;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem 2.5rem;
+  padding-top: 1.25rem;
 }
 
 .filter-row {
@@ -1940,17 +1907,14 @@ main {
 
 .filter-legend {
   color: var(--muted);
-  width: 4.5rem;
   flex: none;
+  margin-right: 0.35rem;
 }
 
 .filter-count {
-  min-width: 18ch;
   color: var(--muted);
   font-variant-numeric: tabular-nums;
-  margin: 1.5rem 0 0;
-  padding-bottom: clamp(2.5rem, 6vw, 4.5rem);
-  border-bottom: 1px solid var(--rule);
+  margin: 0 0 0 auto;
 }
 
 .gallery-empty {
@@ -1962,22 +1926,78 @@ main {
 }
 
 /* ==========================================================================
-   The wall
+   The walls
 
    Twelve columns with a six-plate rhythm, so the pacing survives filtering:
    position comes from the index within the *visible* list, never from the
-   piece itself. Large, small, largest, small, large, centered — then repeat.
+   piece itself. Drawings are many and nearly all square, so they hang three to
+   a row at three sizes. Photographs are few and hang one or two to a row.
    ========================================================================== */
 
 .gallery {
   display: grid;
+  padding-top: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+.gallery-drawing {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(1.75rem, 4vw, 3rem) clamp(0.9rem, 2.5vw, 2rem);
+}
+
+/* Two across: the right-hand column hangs lower. */
+.gallery-drawing .plate:nth-child(even) {
+  margin-top: clamp(2rem, 7vw, 4rem);
+}
+
+@media (min-width: 56rem) {
+  .gallery-drawing {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+
+  .gallery-drawing .plate:nth-child(n) {
+    margin-top: 0;
+  }
+
+  .plate-drawing.plate-0 {
+    grid-column: 1 / span 5;
+  }
+
+  .gallery-drawing .plate-drawing.plate-1 {
+    grid-column: 6 / span 4;
+    margin-top: 5rem;
+  }
+
+  .plate-drawing.plate-2 {
+    grid-column: 10 / span 3;
+  }
+
+  .gallery-drawing .plate-drawing.plate-3 {
+    grid-column: 1 / span 3;
+    margin-top: 3rem;
+  }
+
+  .plate-drawing.plate-4 {
+    grid-column: 4 / span 4;
+  }
+
+  .gallery-drawing .plate-drawing.plate-5 {
+    grid-column: 8 / span 5;
+    margin-top: 1.5rem;
+  }
+}
+
+.gallery-photo {
   grid-template-columns: repeat(12, 1fr);
   column-gap: clamp(1rem, 3vw, 2.5rem);
-  padding-top: clamp(3rem, 8vw, 6rem);
 }
 
 .plate {
-  margin: 0 0 clamp(4rem, 11vw, 9rem);
+  margin: 0;
+}
+
+.plate-photo {
+  margin-bottom: clamp(3rem, 8vw, 6rem);
   /* Single column until there is room to actually compose. */
   grid-column: 1 / -1;
 }
@@ -2082,42 +2102,30 @@ main {
 }
 
 @media (min-width: 48rem) {
-  .plate-0 {
+  .plate-photo.plate-0 {
     grid-column: 1 / span 7;
   }
 
-  .plate-1 {
+  .plate-photo.plate-1 {
     grid-column: 9 / span 4;
     margin-top: clamp(2rem, 7vw, 6rem);
   }
 
-  .plate-2 {
+  .plate-photo.plate-2 {
     grid-column: 3 / span 8;
   }
 
-  .plate-3 {
+  .plate-photo.plate-3 {
     grid-column: 1 / span 4;
     margin-top: clamp(1rem, 4vw, 3rem);
   }
 
-  .plate-4 {
+  .plate-photo.plate-4 {
     grid-column: 7 / span 6;
   }
 
-  .plate-5 {
+  .plate-photo.plate-5 {
     grid-column: 4 / span 6;
-  }
-}
-
-@media (max-width: 46rem) {
-  /* The desktop exhibition rhythm must never escape a phone-sized sheet. */
-  .gallery {
-    display: block;
-  }
-
-  .plate {
-    width: 100%;
-    margin-inline: 0;
   }
 }
 
@@ -2234,9 +2242,9 @@ main {
 .proj-grid {
   list-style: none;
   margin: 0;
-  padding: clamp(2.5rem, 6vw, 4rem) 0 0;
+  padding: clamp(1.5rem, 3vw, 2.25rem) 0 0;
   display: grid;
-  gap: clamp(3rem, 8vw, 6rem) clamp(1.5rem, 4vw, 3rem);
+  gap: clamp(2.5rem, 6vw, 4.5rem) clamp(1.5rem, 4vw, 3rem);
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
 }
 
@@ -2305,7 +2313,13 @@ main {
   display: grid;
   gap: clamp(1.25rem, 2.5vw, 2rem);
   margin: clamp(2rem, 5vw, 3rem) 0 0;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (min-width: 56rem) {
+  .spec {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
 }
 
 .spec > div {
@@ -2473,14 +2487,7 @@ main {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: saturate(0.45) contrast(0.82);
-  transition:
-    transform var(--motion-register) var(--ease-register),
-    filter var(--motion-enter) var(--ease-register);
-}
-
-.reveal-img.is-in .sheet-frame img {
-  filter: none;
+  transition: transform var(--motion-register) var(--ease-register);
 }
 
 .sheet-cell:hover .sheet-frame img,

@@ -91,7 +91,7 @@ export default function RootLayout({
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <noscript>
-          <style>{`.reveal, .reveal-img { opacity: 1 !important; transform: none !important; text-shadow: none !important; }`}</style>
+          <style>{`.reveal { text-shadow: none !important; }`}</style>
         </noscript>
       </head>
       <body>
