@@ -4,10 +4,12 @@
  *
  *   npm run art -- ~/Pictures/new-drawing.png
  *   npm run art -- ~/Pictures/new-drawing.png --id sunset --year 2024
+ *   npm run art -- ~/Pictures/new-drawing.png --title "Sunset"
  *
  * Resizes to a 1800px long edge as webp q82, writes public/art/<id>.webp, then
  * inserts the manifest entry into src/content/art.ts with the dimensions
- * already filled in. You supply the medium and the alt text.
+ * already filled in. You supply the medium and the alt text. A new piece also
+ * gets a line in the home page log.
  *
  * Re-running with the same id overwrites both the file and the entry, so
  * replacing a piece is safe.
@@ -17,6 +19,7 @@ import { readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import process from "node:process";
 import sharp from "sharp";
+import { addLogEntry } from "./log-entry.mjs";
 import { writeVariants } from "./variants.mjs";
 import { slugifyFilename } from "../src/lib/slug.ts";
 
@@ -50,7 +53,7 @@ const { source, flags } = parseArgs(process.argv.slice(2));
 
 if (!source) {
   fail(
-    "No image given.\n    Usage: npm run art -- <file> [--id slug] [--year 2025]",
+    'No image given.\n    Usage: npm run art -- <file> [--id slug] [--year 2025] [--title "Name"]',
   );
 }
 
@@ -102,7 +105,7 @@ try {
 
 const entry = `  {
     id: "${id}",
-    title: "", // optional — empty shows "Untitled"
+    title: ${JSON.stringify(flags.title ?? "")}, // optional — empty shows "Untitled"
     year: ${year},
     medium: "", // TODO: "Digital" or "Line art"
     src: "/art/${id}.webp",
@@ -112,7 +115,9 @@ const entry = `  {
   },
 `;
 
-let manifest = await readFile(MANIFEST, "utf8");
+const original = await readFile(MANIFEST, "utf8");
+const eol = original.includes("\r\n") ? "\r\n" : "\n";
+let manifest = original.replaceAll("\r\n", "\n");
 
 // Replace in place if this id already exists, so a re-run updates rather than
 // duplicating. Matches the object literal from `id:` to its closing brace.
@@ -122,7 +127,7 @@ const existing = new RegExp(
 
 let action;
 if (existing.test(manifest)) {
-  manifest = manifest.replace(existing, entry);
+  manifest = manifest.replace(existing, () => entry);
   action = "Updated";
 } else {
   const anchor = "export const drawings: Drawing[] = [\n";
@@ -134,11 +139,15 @@ if (existing.test(manifest)) {
     );
   }
   // Newest work first.
-  manifest = manifest.replace(anchor, anchor + entry);
+  manifest = manifest.replace(anchor, () => anchor + entry);
   action = "Added";
 }
 
-await writeFile(MANIFEST, manifest, "utf8");
+await writeFile(MANIFEST, manifest.replaceAll("\n", eol), "utf8");
+
+if (action === "Added") {
+  await addLogEntry({ wall: "art", ids: [id], title: flags.title });
+}
 
 const rel = path.relative(process.cwd(), outPath);
 const sizeKb = Math.round(info.size / 1024);
@@ -147,6 +156,7 @@ console.log(`
   ✓ ${rel}  ${info.width}×${info.height}  ${sizeKb} KB
   ✓ ${variants.length ? `variants at ${variants.join(", ")}px` : "no variants — already small"}
   ✓ ${action} "${id}" in src/content/art.ts
+  ✓ ${action === "Added" ? "logged on the home page" : "already on the wall, so not logged again"}
 
   Still to fill in, in src/content/art.ts:
     medium  — "Digital" or "Line art"

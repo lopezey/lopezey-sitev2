@@ -17,12 +17,14 @@
  * stored unrotated, so portrait frames arrive on their side without this.
  *
  * Re-running for the same id overwrites both the image and the manifest entry.
+ * New photos also get one line between them in the home page log.
  */
 
 import { readdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import process from "node:process";
 import sharp from "sharp";
+import { addLogEntry } from "./log-entry.mjs";
 import { writeVariants } from "./variants.mjs";
 import { slugifyFilename } from "../src/lib/slug.ts";
 
@@ -231,7 +233,9 @@ function entryFor(p) {
 }
 
 async function upsert(entries) {
-  let manifest = await readFile(MANIFEST, "utf8");
+  const source = await readFile(MANIFEST, "utf8");
+  const eol = source.includes("\r\n") ? "\r\n" : "\n";
+  let manifest = source.replaceAll("\r\n", "\n");
   const anchor = "export const photos: Photo[] = [\n";
   if (!manifest.includes(anchor)) {
     fail("Could not find the photos array in src/content/photos.ts.");
@@ -254,7 +258,7 @@ async function upsert(entries) {
     }
   }
 
-  await writeFile(MANIFEST, manifest, "utf8");
+  await writeFile(MANIFEST, manifest.replaceAll("\n", eol), "utf8");
   return { added, updated };
 }
 
@@ -321,9 +325,11 @@ for (const file of files) {
 if (results.length === 0) fail("Nothing was processed.");
 
 const { added, updated } = await upsert(results);
+await addLogEntry({ wall: "photo", ids: added });
 
 console.log(`
   ${added.length} added, ${updated.length} updated in src/content/photos.ts
+  ${added.length ? "Logged on the home page" : "Nothing new to log"}
 
   Still to fill in:
     alt     — describe each photograph; required
