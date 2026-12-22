@@ -13,6 +13,11 @@ export type Piece = {
   alt: string;
   width: number;
   height: number;
+  /**
+   * Set for flat pixel art, where the lossless original is a smaller download
+   * than its own resized copies, so none are made.
+   */
+  originalOnly?: boolean;
 };
 
 /**
@@ -57,6 +62,8 @@ export function variantSrc(src: string, width: number) {
  * almost nothing is worse than no second file.
  */
 export function srcSetFor(piece: Piece) {
+  if (piece.originalOnly) return undefined;
+
   const steps = WIDTH_LADDER.filter(
     (width) => width < piece.width * imageVariants.nearDuplicateRatio,
   );

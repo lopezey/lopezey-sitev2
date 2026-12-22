@@ -180,6 +180,44 @@ body {
   overflow-x: clip;
 }
 
+/* Scroll bars: a square block on the page color, no arrows. It slips out of
+   register while held or hovered, like every other active thing here. */
+::-webkit-scrollbar {
+  width: 12px;
+  height: 10px;
+  background: var(--ground);
+}
+
+::-webkit-scrollbar-button {
+  display: none;
+}
+
+::-webkit-scrollbar-corner {
+  background: var(--ground);
+}
+
+::-webkit-scrollbar-thumb {
+  border: 3px solid var(--ground);
+  background: var(--muted);
+}
+
+::-webkit-scrollbar-thumb:hover,
+::-webkit-scrollbar-thumb:active {
+  border-block-color: var(--ground);
+  border-right-color: var(--accent-r);
+  border-left-color: var(--accent-b);
+  background: var(--ink);
+}
+
+/* Firefox has only colors and a width to set. Kept away from the others,
+   where these two properties would switch the rules above off. */
+@supports not selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--muted) var(--ground);
+  }
+}
+
 ::selection {
   background: var(--selection-bg);
   color: var(--selection-fg);
@@ -797,6 +835,8 @@ html.theme-changing .chip {
 }
 
 .nav-slug {
+  display: flex;
+  align-items: center;
   color: var(--muted);
   white-space: nowrap;
 }
@@ -804,6 +844,100 @@ html.theme-changing .chip {
 .nav-slug b {
   font-weight: 500;
   color: var(--accent-r);
+}
+
+.nav-slug-btn {
+  min-height: 2rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.nav-slug-btn:hover,
+.nav-slug[data-open] .nav-slug-btn {
+  color: var(--ink);
+}
+
+.nav-slug-cue {
+  display: inline-block;
+  margin-left: 0.6rem;
+  color: var(--accent-b);
+  transition: transform 240ms var(--ease-register);
+}
+
+.nav-slug[data-open] .nav-slug-cue {
+  transform: rotate(45deg);
+}
+
+/* The other plates slide out to the right. The column width is what animates,
+   so the wash behind the imprint grows with them. */
+.nav-slug-menu {
+  display: grid;
+  grid-template-columns: 0fr;
+  visibility: hidden;
+  transition:
+    grid-template-columns 320ms var(--ease-register),
+    visibility 0s 320ms;
+}
+
+.nav-slug[data-open] .nav-slug-menu {
+  grid-template-columns: 1fr;
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+.nav-slug-list {
+  display: flex;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.nav-slug-link {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2rem;
+  padding-left: 1.5rem;
+  color: var(--muted);
+  text-decoration: none;
+  opacity: 0;
+  transform: translateX(-10px);
+  --ox: 3px;
+  text-shadow:
+    var(--ox) 0 0 var(--accent-r),
+    calc(var(--ox) * -1) 0 0 var(--accent-b);
+  transition:
+    opacity 160ms ease,
+    transform 280ms var(--ease-register),
+    --ox 280ms var(--ease-register);
+}
+
+.nav-slug-link b {
+  color: var(--accent-b);
+  text-shadow: none;
+}
+
+.nav-slug[data-open] .nav-slug-link {
+  opacity: 1;
+  transform: none;
+  --ox: 0px;
+  transition-delay: calc(var(--i) * 45ms);
+}
+
+.nav-slug[data-open] .nav-slug-link:hover,
+.nav-slug[data-open] .nav-slug-link:focus-visible {
+  color: var(--ink);
+  --ox: 1.5px;
+  transition-delay: 0s;
+}
+
+/* Too narrow for the plates to slide out beside the wordmark. */
+@media (max-width: 56rem) {
+  .nav-slug {
+    display: none;
+  }
 }
 
 /* Both margins float over the sheet, so each carries its own ground. The wash
@@ -1032,8 +1166,7 @@ main {
   }
 
   .nav-imprint::before,
-  .nav-index::before,
-  .nav-slug {
+  .nav-index::before {
     display: none;
   }
 
@@ -2395,7 +2528,12 @@ main {
 .proj-list li {
   position: relative;
   padding-left: 1.5rem;
-  color: var(--muted);
+  color: color-mix(in srgb, var(--ink) 80%, var(--muted));
+}
+
+.proj-list strong {
+  font-weight: 600;
+  color: var(--ink);
 }
 
 /* A registration tick rather than a bullet. */
@@ -2560,6 +2698,124 @@ main {
   max-width: 100%;
   height: 100%;
   object-fit: contain;
+}
+
+/* A project's pictures: one large, and a strip to pick from. */
+.shots-main {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+}
+
+.shots-main img,
+.shots-thumb img {
+  height: 100%;
+  object-fit: contain;
+  background: var(--ground);
+}
+
+/* The arrows and caption share a row under the picture. */
+.shots-stage {
+  display: grid;
+  grid-template-columns: auto auto minmax(0, 1fr);
+  align-items: center;
+  gap: 0.9rem 0.5rem;
+  padding-bottom: 0.9rem;
+}
+
+.shots-main {
+  grid-column: 1 / -1;
+}
+
+.shots-caption {
+  margin: 0;
+  color: var(--muted);
+}
+
+.shots-caption b {
+  margin-right: 0.75rem;
+  font-weight: 500;
+  color: var(--accent-r);
+  font-variant-numeric: tabular-nums;
+}
+
+.shots-step {
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+}
+
+.shots-step + .shots-caption {
+  margin-left: 0.5rem;
+}
+
+/* Once the page margin can hold them, the arrows move out to either side of
+   the picture, clear of the artwork. */
+@media (min-width: 72rem) {
+  .shots-main,
+  .shots-step {
+    grid-row: 1;
+  }
+
+  .shots-prev {
+    grid-column: 1;
+    justify-self: start;
+    margin-left: -3.25rem;
+  }
+
+  .shots-next {
+    grid-column: 3;
+    justify-self: end;
+    margin-right: -3.25rem;
+  }
+
+  .shots-step + .shots-caption {
+    grid-column: 1 / -1;
+    margin-left: 0;
+  }
+}
+
+/* The padding leaves room for the split on the current thumbnail. */
+.shots-strip {
+  position: relative;
+  display: flex;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0.25rem 0.25rem 0.75rem;
+  list-style: none;
+  overflow-x: auto;
+}
+
+.shots-strip li {
+  flex: 0 0 clamp(7rem, 17.5%, 12rem);
+}
+
+.shots-thumb {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  opacity: 0.6;
+  transition:
+    opacity 160ms ease,
+    box-shadow 200ms var(--ease-register);
+}
+
+.shots-thumb:hover,
+.shots-thumb:focus-visible,
+.shots-thumb[aria-current] {
+  opacity: 1;
+}
+
+/* The chosen one sits out of register, like everything else that is active. */
+.shots-thumb[aria-current] {
+  box-shadow:
+    3px 0 0 var(--accent-r),
+    -3px 0 0 var(--accent-b);
 }
 
 /* Same on the detail page: a 1300px-tall screenshot at full bleed is absurd. */

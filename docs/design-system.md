@@ -116,12 +116,18 @@ immediately visible. The user-driven scroll hairline remains.
 
 **The navigation** is not a bar. The wordmark sits in the top-left margin and
 the plate index in the bottom-right one; `.footer` leaves room so the index
-never covers its links. Below 46rem both move to a two-line strip at the top.
+never covers its links. The plate label beside the wordmark (`PlateMenu`) slides
+the other plates out on hover, click or keyboard, as a second way around; it is
+hidden below 56rem. Below 46rem both move to a two-line strip at the top.
 Labels (`.t-mono`) are 13px and label links answer taps past their text.
 
 **The drawings wall** (`.gallery-drawing`) hangs three to a row from 56rem, at
 three sizes and staggered heights, and two across below that with the right
 column lower. The lightbox is where a drawing is seen large.
+
+**Project pictures** (`ShotViewer`) are one large picture with a strip of
+thumbnails under it. It takes the place of the cover, never advances by itself,
+and the large picture opens the lightbox. Set `shots` on a project to use it.
 
 **The photograph wall** (`.gallery-photo`) is a 12-column grid with a
 six-position rhythm — `.plate-0` … `.plate-5` — applied from the index within

@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Reveal } from "@/components/Reveal";
+import { ShotViewer } from "@/components/ShotViewer";
 import { adjacentProjects, getProject, projects } from "@/content/projects";
 import { pageMetadata } from "@/lib/metadata";
 
@@ -106,7 +107,9 @@ export default async function ProjectPage({ params }: Props) {
         </div>
       </header>
 
-      {project.cover && (
+      {project.shots && <ShotViewer shots={project.shots} />}
+
+      {project.cover && !project.shots && (
         <div
           className={`wrap proj-hero${
             project.cover.width <= project.cover.height
@@ -157,9 +160,15 @@ export default async function ProjectPage({ params }: Props) {
                 ))}
                 {section.list && (
                   <ul className="proj-list">
-                    {section.list.map((item) => (
-                      <li key={item}>{item}</li>
-                    ))}
+                    {section.list.map((item) =>
+                      typeof item === "string" ? (
+                        <li key={item}>{item}</li>
+                      ) : (
+                        <li key={item.lead}>
+                          <strong>{item.lead}:</strong> {item.text}
+                        </li>
+                      ),
+                    )}
                   </ul>
                 )}
               </div>

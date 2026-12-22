@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
+import { PlateMenu } from "./PlateMenu";
 import { ThemeToggle } from "./ThemeToggle";
 
 const links = [
@@ -71,7 +72,14 @@ export function Nav() {
     window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
   };
 
-  const activeIndex = links.findIndex((l) => isCurrent(pathname, l.href));
+  const plates = [
+    { href: "/", label: "Index", no: 0 },
+    ...links.map((l, i) => ({ ...l, no: i + 1 })),
+  ];
+  const current =
+    plates.slice(1).find((l) => isCurrent(pathname, l.href)) ?? plates[0];
+  // A page outside the index (the 404) still needs its way home.
+  const others = plates.filter((l) => l !== current || pathname !== l.href);
 
   return (
     <header className="nav">
@@ -93,13 +101,7 @@ export function Nav() {
         >
           lopezey<span className="wordmark-dot">.</span>
         </Link>
-        <span className="nav-slug t-mono" aria-hidden="true">
-          Plate{" "}
-          <b>
-            {String(activeIndex >= 0 ? activeIndex + 1 : 0).padStart(2, "0")}
-          </b>{" "}
-          · {activeIndex >= 0 ? links[activeIndex].label : "Index"}
-        </span>
+        <PlateMenu current={current} others={others} />
       </div>
 
       <div className="nav-index">
