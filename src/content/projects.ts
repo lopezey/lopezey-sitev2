@@ -59,9 +59,9 @@ const allProjects: Project[] = [
     tagline:
       "The classic card game, with four AI difficulties and online play for up to four people. It's out now on Steam.",
     year: 2026,
-    role: "Solo: design, gameplay, networking, UI",
+    role: "Solo: design, gameplay, networking, server, UI",
     status: "Released",
-    stack: ["Godot", "GDScript", "Steam"],
+    stack: ["Godot", "GDScript", "TypeScript", "Cloudflare Workers", "Steam"],
     links: {
       live: "https://store.steampowered.com/app/4984120/",
       liveLabel: "Get it on Steam",
@@ -129,6 +129,26 @@ const allProjects: Project[] = [
         body: [
           "Cribbage is awkward to turn into a video game. Everyone puts cards into a shared crib before the hand starts, then there's pegging, where the running count matters, and then scoring, where the same cards count in a completely different way.",
           "Online play made it a lot harder. With up to four players, everyone's game has to agree on which phase it's in, whose turn it is, what each player can see, and what happens when somebody drags a card where it shouldn't go.",
+        ],
+      },
+      {
+        heading: "The server behind it",
+        body: [
+          "Online play needed something to match people up and keep track of ratings. So I wrote a small server in TypeScript that runs on Cloudflare.",
+        ],
+        list: [
+          {
+            lead: "Matchmaking",
+            text: "pairs up people who are looking for a game, and ranked looks for someone close to your rating",
+          },
+          {
+            lead: "Ratings",
+            text: "after a ranked game, both sides have to report the same winner, so nobody can just claim a win",
+          },
+          {
+            lead: "Rooms",
+            text: "hosts the online rooms you make or join, and passes the moves between everyone in them",
+          },
         ],
       },
       {
@@ -780,7 +800,7 @@ const allProjects: Project[] = [
     tagline:
       "A pet health-record app for keeping vaccinations, medications, treatments and appointments in one place.",
     year: 2025,
-    role: "Team of three: I worked on the frontend and UI",
+    role: "Team of three: I worked on the UI and some of the server",
     status: "Coursework",
     stack: ["Next.js", "TypeScript", "MongoDB", "NextAuth", "Vercel"],
     links: {
@@ -852,6 +872,7 @@ const allProjects: Project[] = [
         heading: "My part",
         body: [
           "I worked on the frontend and UI, including the dashboard, the record screens, the scheduling screens and how you get between them. A lot of it was figuring out how much to show at once so it didn't look like a medical form.",
+          "I also wrote the photo uploads and the reminder emails for appointments, vaccinations and treatments.",
         ],
       },
     ],
@@ -864,7 +885,7 @@ const allProjects: Project[] = [
     tagline:
       "A classroom app that turns assignments into XP, levels and rewards, with separate student and teacher sides.",
     year: 2026,
-    role: "Team of three: I worked on the frontend and UI",
+    role: "Team of three: I worked on the UI and some of the server",
     status: "Coursework",
     stack: [
       "React Native",
@@ -908,6 +929,7 @@ const allProjects: Project[] = [
         heading: "My part",
         body: [
           "I worked on the frontend and UI. Students want to see their assignments and progress, and teachers need the controls behind all that. Most of my work was deciding what each side gets to see.",
+          "I also wrote parts of the Flask server: turning in and approving assignments, the leaderboard, and redeeming rewards.",
         ],
       },
     ],
