@@ -37,10 +37,15 @@ export const site = {
         text: "Gear HUD",
         href: "https://steamcommunity.com/sharedfiles/filedetails/?id=3860118776",
       },
-      " and ",
+      ", ",
       {
         text: "Your Only Select",
         href: "https://steamcommunity.com/sharedfiles/filedetails/?id=3857049783",
+      },
+      " and ",
+      {
+        text: "Your Only HUD",
+        href: "https://github.com/lopezey/YourOnlyHUD",
       },
       " for YOMI Hustle.",
     ],

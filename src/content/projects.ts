@@ -177,6 +177,49 @@ const allProjects: Project[] = [
     ],
   },
   {
+    slug: "your-only-hud",
+    kind: "mod",
+    short: "A HUD editor for YOMI Hustle where you can draw your own.",
+    title: "Your Only HUD",
+    tagline:
+      "A HUD editor for Your Only Move Is HUSTLE. Move, resize and recolor every piece, or draw your own from scratch.",
+    year: 2026,
+    role: "Solo",
+    status: "Released",
+    stack: ["Godot", "GDScript"],
+    links: {
+      repo: "https://github.com/lopezey/YourOnlyHUD",
+    },
+    cover: {
+      src: "/work/your-only-hud.webp",
+      alt: "A YOMI Hustle match between Ninja and Cowboy with a HUD made in the editor: slanted yellow health bars, blue Burst bars, spiked portrait frames and a spiked timer in the center.",
+      width: 1280,
+      height: 720,
+    },
+    body: [
+      {
+        heading: "What you can change",
+        body: [
+          "I wanted people to be able to build a HUD of their own instead of picking from presets. The editor is in the game under Customize > HUD Styles and uses the same look as the game's own menus.",
+        ],
+        list: [
+          "Health bars, portraits, names, Burst, Super, Air Options, Free Cancels and the timer",
+          "Draw shapes pixel by pixel, with the same tools and shortcuts as Aseprite",
+          "Drag and resize everything in a preview of the whole HUD, and mirror one player's side to the other",
+          "Add low health colors, pulsing, damage trails, gradients, notches and segments",
+          "Import PNGs you drew for bars, frames and icons",
+          "Save as many styles as you want and share them as codes",
+        ],
+      },
+      {
+        heading: "Playing with it",
+        body: [
+          "It only runs on your side, so your opponent doesn't need it to play online. If a custom fighter comes with its own HUD, mine turns off on that side and lets theirs show.",
+        ],
+      },
+    ],
+  },
+  {
     slug: "gear-hud",
     kind: "mod",
     short: "A Guilty Gear Strive-style HUD and character select mod for YOMI Hustle.",
@@ -194,9 +237,9 @@ const allProjects: Project[] = [
     },
     cover: {
       src: "/work/gear-hud.webp",
-      alt: "Gear HUD in a YOMI Hustle match: Ninja vs Cowboy during the Guilty Gear Strive-style Versus splash, with circular portraits, translucent health bars with embossed names, a thorned center clock, and segmented Tension bars.",
-      width: 1600,
-      height: 900,
+      alt: "Gear HUD in a YOMI Hustle match: Ninja vs Cowboy during the Versus splash in the game's pixel look, with spiked circular portraits, yellow health bars with embossed names, a spiked center clock with a faded ninja on its face, and segmented Tension bars.",
+      width: 1920,
+      height: 1080,
     },
     body: [
       {
@@ -205,9 +248,10 @@ const allProjects: Project[] = [
           "I wanted a Guilty Gear Strive-inspired HUD for YOMI Hustle that still felt native to the game's flat pixel art. Everything is purely visual and client-side, so it's safe for online matches and replays.",
         ],
         list: [
-          "Strive-style top HUD with translucent health bars, split-color embossed names that flip where the bar drains, circular portraits, a thorned clock, and segmented Tension bars",
+          "Strive-style top HUD with translucent health bars, split-color embossed names that flip where the bar drains, spiked circular portraits, a spiked clock with a faded ninja on its face, and segmented Tension bars",
+          "Two looks: the game's own pixel style by default, or Guilty Gear Strive's font and art. The two are separate settings, so you can mix them",
           "Three live-switchable character select screens: Strive, GGXX Wheel, and Xrd Rev 2, with collapsible match rules and ultrawide centering",
-          "Animated Versus, arched DUEL 1, and LET'S ROCK! round intro sequence",
+          "Animated Versus, DUEL 1, and LET'S ROCK! round intro sequence",
           "Full-screen COUNTER! and SLASH! KO moments, Strive and Classic combo counters, frame advantage banner, last move plates, and side callouts",
           "Matching dark-ink and crimson styling for the pause, post-match, replay, and chat menus",
         ],
