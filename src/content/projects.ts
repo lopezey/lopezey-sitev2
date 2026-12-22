@@ -401,6 +401,7 @@ const allProjects: Project[] = [
     links: {
       live: "https://steamcommunity.com/sharedfiles/filedetails/?id=3860118776",
       liveLabel: "Get it on the Workshop",
+      modio: "https://mod.io/g/youronlymoveishustle/m/gear-hud",
       repo: "https://github.com/lopezey/GearHUD",
     },
     cover: {
