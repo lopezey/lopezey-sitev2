@@ -171,7 +171,7 @@ export function runTerminalCommand(
       return {
         lines: [
           {
-            text: "Making games. Building in Godot and TypeScript. Running AsaBot on my own hardware. Lead Developer at Citradox.",
+            text: "Making games. Building in Godot and TypeScript. Running AsaBot on my own hardware. I publish my games as Citradox.",
           },
         ],
       };

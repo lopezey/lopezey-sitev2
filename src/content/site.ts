@@ -20,7 +20,7 @@ export const site = {
       { em: "Making games." },
       " Building in Godot and TypeScript. Running ",
       { text: "AsaBot", href: "/work/asabot/" },
-      ", an AI for Discord, on my own hardware. Lead Developer at ",
+      ", an AI for Discord, on my own hardware. I publish my games as ",
       { text: "Citradox", href: "https://citradox.com/" },
       ".",
     ],
