@@ -660,7 +660,17 @@ const allProjects: Project[] = [
     role: "Solo",
     status: "Released",
     stack: ["Godot", "GDScript"],
-    links: {},
+    links: {
+      live: "https://github.com/lopezey/CharacterPreload/releases/latest",
+      liveLabel: "Download",
+      repo: "https://github.com/lopezey/CharacterPreload",
+    },
+    cover: {
+      src: "/work/character-preload.webp",
+      alt: "The words Character Preload in large pixel letters, with the last two letters still dark like an unfinished loading bar. Below them stand five fighters: three in full color, one half filled in and one still a dark silhouette.",
+      width: 1920,
+      height: 1080,
+    },
     body: [
       {
         heading: "How it works",
