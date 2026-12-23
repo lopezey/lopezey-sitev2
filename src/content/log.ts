@@ -16,6 +16,12 @@ export type LogEntry = {
 
 export const log: LogEntry[] = [
   {
+    date: "2026-12-23",
+    project: "Gear HUD",
+    note: "Released 1.3 with a one-pick Strive or pixel look, an announcer voice, counters sized by the hit and a new SLASH!",
+    href: "/work/gear-hud/",
+  },
+  {
     date: "2026-12-22",
     project: "Gear HUD",
     note: "Released 1.2 with a LETHAL! warning, a choice of which fighters keep their own health bar, and more super meter spots.",
