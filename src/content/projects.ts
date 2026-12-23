@@ -113,15 +113,6 @@ const allProjects: Project[] = [
         width: 1920,
         height: 1080,
       },
-      {
-        id: "cover",
-        src: "/work/cribbage.webp",
-        caption: "Store art",
-        alt: "The Cribbage! store art: four spade cards fanned above the pixel wordmark, with colored pegs, on green felt.",
-        width: 920,
-        height: 430,
-        originalOnly: true,
-      },
     ],
     body: [
       {
@@ -411,15 +402,6 @@ const allProjects: Project[] = [
       height: 1080,
     },
     shots: [
-      {
-        id: "cover",
-        src: "/work/gear-hud.webp",
-        caption: "Gear HUD",
-        alt: "The words GEAR HUD in big pixel letters on Gear HUD's KO screen, with a red YOMI HUSTLE tag. Ninja stands over a knocked-out Cowboy between two diagonal red lines, and the match HUD is blurred behind them.",
-        width: 1920,
-        height: 1080,
-        originalOnly: true,
-      },
       {
         id: "versus",
         src: "/shots/gear-hud/versus.webp",
