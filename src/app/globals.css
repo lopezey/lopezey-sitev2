@@ -1400,14 +1400,30 @@ main {
   margin: 1.1rem 0 1.65rem;
 }
 
+/* Braille text, 80 by 40 characters. A dot is a quarter of the font size, so
+   8px puts every dot on whole pixels. The fixed box holds the space while the
+   font loads. */
 .term-logo {
-  display: block;
-  width: clamp(8.5rem, 22vw, 13.5rem);
-  height: auto;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  image-rendering: pixelated;
+  width: 40em;
+  height: 40em;
+  margin: 0;
+  overflow: hidden;
+  font-size: 8px;
+  line-height: 1;
+  letter-spacing: 0;
+  white-space: pre;
+  -webkit-text-size-adjust: none;
+  text-size-adjust: none;
+  color: var(--accent-r);
   flex-shrink: 0;
+  /* Its own layer, so it snaps to whole pixels wherever the window lands. */
+  will-change: transform;
+}
+
+@media (max-width: 48rem) {
+  .term-logo {
+    font-size: 6px;
+  }
 }
 
 .term-info {
@@ -1579,10 +1595,6 @@ main {
     flex-direction: column;
     align-items: flex-start;
     gap: 1.1rem;
-  }
-
-  .term-logo {
-    width: 7.5rem;
   }
 }
 

@@ -1,11 +1,24 @@
+import localFont from "next/font/local";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { TerminalShell } from "@/components/TerminalShell";
 import { drawings } from "@/content/art";
+import { asabotBraille } from "@/content/asabot-braille";
 import { log } from "@/content/log";
 import { photos } from "@/content/photos";
 import { projects } from "@/content/projects";
 import { site } from "@/content/site";
+
+/**
+ * Only the 256 braille characters, drawn for the logo: each is exactly half an
+ * em wide and one em tall with dots that nearly touch, so rows join up. System
+ * braille fonts have small dots and line gaps that vary by device.
+ */
+const braille = localFont({
+  src: "../app/fonts/braille.woff2",
+  display: "block",
+  adjustFontFallback: false,
+});
 
 /** One shell prompt line. */
 function Prompt({ children }: { children?: ReactNode }) {
@@ -59,14 +72,13 @@ export function HeroTerminal() {
     >
       <Prompt>neofetch</Prompt>
         <div className="term-fetch">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            className="term-logo"
-            src="/work/asabot-pixel.png"
-            alt="The AsaBot plushie as pixel art"
-            width={48}
-            height={48}
-          />
+          <pre
+            className={`term-logo ${braille.className}`}
+            role="img"
+            aria-label="The AsaBot plushie as braille art"
+          >
+            {asabotBraille}
+          </pre>
           <dl className="term-info">
             <div className="term-host">
               <span className="term-user">eder</span>@

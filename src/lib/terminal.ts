@@ -268,7 +268,7 @@ export function runTerminalCommand(
 
   if (cmd === "neofetch") {
     return {
-      lines: [{ text: "Already running above. Nice pixel plushie, right?", tone: "muted" }],
+      lines: [{ text: "Already running above. Nice braille plushie, right?", tone: "muted" }],
     };
   }
 
