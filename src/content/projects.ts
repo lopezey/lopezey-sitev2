@@ -457,6 +457,15 @@ const allProjects: Project[] = [
         originalOnly: true,
       },
       {
+        id: "lethal",
+        src: "/shots/gear-hud/lethal.webp",
+        caption: "LETHAL! warning",
+        alt: "Cowboy's health bar turns red and reads LETHAL! while the move preview shows Ninja's next punch knocking them out.",
+        width: 1920,
+        height: 1080,
+        originalOnly: true,
+      },
+      {
         id: "combo",
         src: "/shots/gear-hud/combo.webp",
         caption: "Combo counter",
@@ -514,6 +523,10 @@ const allProjects: Project[] = [
             text: "new health bars, portraits, clock and Tension bars",
           },
           {
+            lead: "LETHAL! warning",
+            text: "flashes on the health bar when the move preview ends in a KO",
+          },
+          {
             lead: "Two looks",
             text: "the game's pixel style or Strive's font and art, and you can mix them",
           },
@@ -531,7 +544,7 @@ const allProjects: Project[] = [
       {
         heading: "Compatibility and options",
         body: [
-          "Works with Your Only Select, Character Codex and modded fighters with custom HUDs. You can turn each part on or off in Mod Options.",
+          "Works with Your Only Select, Character Codex and modded fighters with custom HUDs, and you can pick which fighters keep their own health bar. You can turn each part on or off in Mod Options.",
         ],
       },
     ],

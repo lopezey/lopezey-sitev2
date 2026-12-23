@@ -17,6 +17,12 @@ export type LogEntry = {
 export const log: LogEntry[] = [
   {
     date: "2026-12-22",
+    project: "Gear HUD",
+    note: "Released 1.2 with a LETHAL! warning, a choice of which fighters keep their own health bar, and more super meter spots.",
+    href: "/work/gear-hud/",
+  },
+  {
+    date: "2026-12-22",
     project: "AsaBot",
     note: "Added reminders, birthdays and patch alerts.",
     href: "/work/asabot/",
