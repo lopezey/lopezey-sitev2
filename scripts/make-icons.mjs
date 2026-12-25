@@ -30,19 +30,29 @@ const SOURCE = path.join(root, "src", "app", "icon.svg");
 /** The sheet the mark is printed on. Matches --ground in the light theme. */
 const PAPER = lightGroundRgb;
 
-async function square(size) {
-  return (
-    sharp(SOURCE, { density: 384 })
-      .resize(size, size, { fit: "contain", background: PAPER })
-      // Flattened because iOS ignores transparency and composites home screen
-      // icons onto black, then given an opaque alpha channel straight back:
-      // the ICO decoder Next.js reads favicon.ico with rejects any embedded
-      // PNG that is not RGBA, and flatten alone leaves three channels.
-      .flatten({ background: PAPER })
-      .ensureAlpha()
-      .png({ compressionLevel: 9 })
-      .toBuffer()
-  );
+/** How much of a tile the mark spans. See the maskable note in main(). */
+const TILE_SCALE = 0.72;
+
+/** The mark alone, on transparency. */
+async function mark(svg, size) {
+  return sharp(Buffer.from(svg), { density: (72 * size) / 16 })
+    .resize(size, size)
+    .ensureAlpha()
+    .png({ compressionLevel: 9 })
+    .toBuffer();
+}
+
+/**
+ * The mark on paper, for home screens. iOS ignores transparency and composites
+ * icons onto black, and Android wants a filled square to crop.
+ */
+async function tile(svg, size) {
+  return sharp({
+    create: { width: size, height: size, channels: 4, background: PAPER },
+  })
+    .composite([{ input: await mark(svg, Math.round(size * TILE_SCALE)) }])
+    .png({ compressionLevel: 9 })
+    .toBuffer();
 }
 
 /**
@@ -86,39 +96,35 @@ async function write(file, data) {
 }
 
 async function main() {
-  await fs.access(SOURCE).catch(() => {
+  const svg = await fs.readFile(SOURCE, "utf8").catch(() => {
     throw new Error(`No source mark at ${path.relative(root, SOURCE)}`);
   });
 
   console.log("Rastering src/app/icon.svg\n");
 
-  // 180 is the size iOS asks for. It squares and rounds the corners itself,
-  // and it does not honour transparency, which is why everything above
-  // flattens onto the paper colour.
+  // 180 is the size iOS asks for. It rounds the corners itself.
   await write(
     path.join(root, "src", "app", "apple-icon.png"),
-    await square(180),
+    await tile(svg, 180),
   );
 
   await write(
     path.join(root, "src", "app", "favicon.ico"),
     ico([
-      { size: 16, data: await square(16) },
-      { size: 32, data: await square(32) },
-      { size: 48, data: await square(48) },
+      { size: 16, data: await mark(svg, 16) },
+      { size: 32, data: await mark(svg, 32) },
+      { size: 48, data: await mark(svg, 48) },
     ]),
   );
 
-  await write(path.join(root, "public", "icon-192.png"), await square(192));
+  await write(path.join(root, "public", "icon-192.png"), await tile(svg, 192));
 
   // Also the maskable icon. Android crops those to whatever shape the launcher
-  // likes and guarantees only a centred circle of 80% of the canvas, but the
-  // mark needs no inset to clear it: its outermost ink, the far edge of the red
-  // circle, sits 23.5 of 64 units from centre, which is 0.367 of the canvas
-  // against the 0.4 the crop allows. So the manifest declares this one `any
-  // maskable` rather than a second, smaller file being drawn to sit inside a
-  // margin it does not need.
-  await write(path.join(root, "public", "icon-512.png"), await square(512));
+  // likes and guarantees only a centred circle of radius 0.4 of the canvas. The
+  // mark's outermost ink, the far edge of either ghost, sits 0.538 of its own
+  // box from centre, so TILE_SCALE brings it to 0.387 and nothing is cut. That
+  // lets the manifest use one file for both purposes.
+  await write(path.join(root, "public", "icon-512.png"), await tile(svg, 512));
 
   console.log("\nDone. src/app/manifest.ts points at the public/ pair.");
 }
