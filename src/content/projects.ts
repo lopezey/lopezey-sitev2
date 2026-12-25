@@ -504,6 +504,15 @@ const allProjects: Project[] = [
         originalOnly: true,
       },
       {
+        id: "punish",
+        src: "/shots/gear-hud/punish.webp",
+        caption: "PUNISH! callout",
+        alt: "PUNISH! in gold pixel letters under Cowboy's health bar as their slash catches Ninja after a missed punch, with WHIFF on Ninja's side.",
+        width: 1920,
+        height: 1080,
+        originalOnly: true,
+      },
+      {
         id: "lethal",
         src: "/shots/gear-hud/lethal.webp",
         caption: "LETHAL! warning",
@@ -577,6 +586,10 @@ const allProjects: Project[] = [
             lead: "Two looks",
             text: "the game's pixel style or Strive's font and art. Switch everything at once or mix them",
           },
+          {
+            lead: "Callouts",
+            text: "PUNISH, REVERSAL, whiffs, parries and more pop up at the side",
+          },
           { lead: "Character select", text: "Strive, GGXX Wheel or Xrd Rev 2" },
           {
             lead: "Big moments",
@@ -588,7 +601,7 @@ const allProjects: Project[] = [
           },
           {
             lead: "Replays",
-            text: "zoom in on big counters, with a full, short or no intro",
+            text: "zoom in and freeze on big counters, with a full, short or no intro",
           },
           {
             lead: "Menus",
@@ -599,7 +612,7 @@ const allProjects: Project[] = [
       {
         heading: "Compatibility and options",
         body: [
-          "Works with Your Only Select, Character Codex and modded fighters with custom HUDs, and you can pick which fighters keep their own health bar. You can turn each part on or off in Mod Options.",
+          "Works with Your Only Select, Character Codex, Quality Of Life, Ranked Utilities, Lethal Indicator and modded fighters with custom HUDs, and you can pick which fighters keep their own health bar. You can turn each part on or off in Mod Options.",
         ],
       },
     ],
