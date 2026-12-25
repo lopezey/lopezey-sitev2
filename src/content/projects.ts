@@ -162,38 +162,103 @@ const allProjects: Project[] = [
     ],
   },
   {
-    slug: "untitled-roguelite",
+    slug: "folly",
     kind: "game",
-    short: "An isometric action roguelite where you play a raccoon.",
-    title: "Untitled Roguelite",
+    short: "A strategy game where one war plays out at every zoom level.",
+    title: "Folly",
     tagline:
-      "An isometric action roguelite inspired by games like Hades and Risk of Rain.",
+      "A real-time strategy game inspired by LEGO Battles and OpenFront. Zoom in to lead your troops, or zoom out to fight over the whole map.",
     year: 2026,
-    role: "Game development",
+    role: "Solo",
     status: "In progress",
-    stack: ["Godot", "GDScript"],
+    stack: ["Godot", "GDScript", "Python"],
     links: {},
     cover: {
-      src: "/work/untitled-roguelite.webp",
-      alt: "A raccoon strikes the red Spider Queen in a pixelated forest clearing.",
-      width: 1600,
-      height: 960,
+      src: "/work/folly.webp",
+      alt: "A human town in Folly: a gray stone castle with red roofs, surrounded by windmills, wheat fields, a gold mine and a barracks.",
+      width: 1920,
+      height: 1080,
     },
-    preview: {
-      src: "/work/untitled-roguelite-preview.mp4",
-      label: "Gameplay clip of the raccoon fighting the Spider Queen",
-    },
+    shots: [
+      {
+        id: "base",
+        src: "/shots/folly/base.webp",
+        caption: "A human town",
+        alt: "A human town: a gray stone castle with red roofs, surrounded by windmills, wheat fields, a gold mine and a barracks.",
+        width: 1920,
+        height: 1080,
+      },
+      {
+        id: "war-map",
+        src: "/shots/folly/war-map.webp",
+        caption: "The same war, zoomed out",
+        alt: "The war map: blue, pink, purple, yellow and red realms with small villages between them, and arrows showing troops on the move.",
+        width: 1920,
+        height: 1080,
+      },
+      {
+        id: "battle",
+        src: "/shots/folly/battle.webp",
+        caption: "Humans against the Undead",
+        alt: "Knights, archers and foot soldiers fight a crowd of zombies and ghouls in an open field, with the selected troops shown in a panel below.",
+        width: 1920,
+        height: 1080,
+      },
+      {
+        id: "undead",
+        src: "/shots/folly/undead.webp",
+        caption: "An Undead town",
+        alt: "An Undead town: a dark necropolis with a horned skull over the door, crystal towers, crypts, graves and an arch made of ribs.",
+        width: 1920,
+        height: 1080,
+      },
+      {
+        id: "goblins",
+        src: "/shots/folly/goblins.webp",
+        caption: "A Goblin town",
+        alt: "A Goblin town: a big thatched hall with a horned skull, tents, huts, mushroom patches and a gold mine.",
+        width: 1920,
+        height: 1080,
+      },
+    ],
     body: [
       {
-        heading: "A run through the wilds",
+        heading: "One war, two views",
         body: [
-          "Each run sends you through a new, randomly generated set of maps. You can search camps and ruins for loot or head for the lair, where a guardian stands between you and the next trail. The longer you stay out, the tougher the creatures get.",
+          "Up close, Folly is about building a town, training troops and leading them yourself. Zoom out and the same match turns into a map of borders, with every soldier still on it. You can give orders and place buildings from either view.",
+          "In Conquest, land changes hands when soldiers march in and take it. You win by holding most of the map or by being the last realm standing.",
         ],
       },
       {
-        heading: "Fighting as the raccoon",
+        heading: "Three races",
         body: [
-          "The raccoon can roll through an attack and come out of it with a lunge, sweep enemies away with its tail, or vanish in a puff of smoke and get the first hit in. I’m building it in Godot with 3D models rendered in a pixel-art style.",
+          "Each one has its own buildings, troops, siege weapon and hero.",
+        ],
+        list: [
+          {
+            lead: "Humans",
+            text: "knights, archers and a trebuchet",
+          },
+          {
+            lead: "Undead",
+            text: "zombies, ghouls and skeletons, raised with souls",
+          },
+          {
+            lead: "Goblins",
+            text: "mushroom farms and a lot of bombs",
+          },
+        ],
+      },
+      {
+        heading: "The pixel art",
+        body: [
+          "The buildings and troops start out as 3D models that get rendered down to pixel art. That keeps the lighting the same on everything, and lets buildings go up in stages and show damage.",
+        ],
+      },
+      {
+        heading: "Where it stands",
+        body: [
+          "Folly started as a small prototype that I'd put down. I came back to it and rebuilt most of it. It has a short campaign, skirmishes and Conquest now, and I'm still working on it.",
         ],
       },
     ],
@@ -749,59 +814,6 @@ const allProjects: Project[] = [
         heading: "Why it's here",
         body: [
           "Most things on this site I made for myself. This one was built around someone else's work, so the design had to feel like his while still making the music, albums and videos easy to find.",
-        ],
-      },
-    ],
-  },
-  {
-    slug: "folly",
-    kind: "game",
-    short: "A small real-time strategy prototype with two heroes.",
-    title: "Folly",
-    tagline:
-      "A short real-time strategy prototype with two heroes, a freshly generated island, and an opponent that keeps rebuilding what you take from it.",
-    year: 2026,
-    role: "Solo",
-    status: "Prototype",
-    stack: ["Godot", "GDScript"],
-    links: {},
-    cover: {
-      src: "/work/folly.webp",
-      alt: "Folly in play: a small pixel-art hero on a green island, with an ability bar along the bottom.",
-      width: 1152,
-      height: 648,
-    },
-    shots: [
-      {
-        id: "fight",
-        src: "/shots/folly/fight.webp",
-        caption: "Attacking a base",
-        alt: "Two small pixel-art fighters clash beside a pair of red-roofed buildings, with an ability bar along the bottom.",
-        width: 1152,
-        height: 648,
-        originalOnly: true,
-      },
-      {
-        id: "cover",
-        src: "/work/folly.webp",
-        caption: "Exploring the island",
-        alt: "Folly in play: a small pixel-art hero on a green island, with an ability bar along the bottom.",
-        width: 1152,
-        height: 648,
-        originalOnly: true,
-      },
-    ],
-    body: [
-      {
-        heading: "The idea",
-        body: [
-          "With Folly I wanted to make a real-time strategy game you could play in one short sitting. You control two heroes on an island that's generated fresh each run, and the opponent keeps rebuilding whatever you clear out.",
-        ],
-      },
-      {
-        heading: "Where it stands",
-        body: [
-          "It stayed a prototype. There was enough there to play with, but I moved on before it became a full game.",
         ],
       },
     ],

@@ -16,6 +16,12 @@ export type LogEntry = {
 
 export const log: LogEntry[] = [
   {
+    date: "2026-12-24",
+    project: "Folly",
+    note: "Added new pictures of my strategy game, with all three races and the war map.",
+    href: "/work/folly/",
+  },
+  {
     date: "2026-12-23",
     project: "Gear HUD",
     note: "Released 1.3 with a one-pick Strive or pixel look, an announcer voice, counters sized by the hit and a new SLASH!",
@@ -74,12 +80,6 @@ export const log: LogEntry[] = [
     project: "Character Preload",
     note: "Made a second YOMI mod that loads your usual custom characters in the background.",
     href: "/work/character-preload/",
-  },
-  {
-    date: "2026-11-27",
-    project: "Untitled Roguelite",
-    note: "Added a gameplay clip of the raccoon fighting the Spider Queen.",
-    href: "/work/untitled-roguelite/",
   },
   {
     date: "2026-11-03",
