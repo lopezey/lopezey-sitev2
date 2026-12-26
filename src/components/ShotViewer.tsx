@@ -13,12 +13,15 @@ const shotCaption = (shot: Shot) => shot.caption;
  * A project's pictures in one place: a large one, and a strip of small ones to
  * pick from. It never advances by itself. The large one opens the lightbox,
  * which adds a history entry so Back closes it rather than leaving the project.
+ * A clip plays in the large spot with its own controls, and stays out of the
+ * lightbox.
  */
 export function ShotViewer({ shots }: { shots: Shot[] }) {
   const [at, setAt] = useState(0);
   const [zoomed, setZoomed] = useState(false);
   const stripRef = useRef<HTMLUListElement>(null);
   const shot = shots[at];
+  const pictures = shots.filter((s) => !s.video);
   // Every picture sits in the first one's shape, so the page never jumps.
   const frame = { aspectRatio: `${shots[0].width} / ${shots[0].height}` };
 
@@ -45,7 +48,8 @@ export function ShotViewer({ shots }: { shots: Shot[] }) {
   function step(delta: number) {
     const next = wrappedIndex(at, delta, shots.length);
     setAt(next);
-    preloadImage(shots[wrappedIndex(next, delta, shots.length)], "100vw");
+    const after = shots[wrappedIndex(next, delta, shots.length)];
+    if (!after.video) preloadImage(after, "100vw");
   }
 
   function zoom() {
@@ -56,25 +60,29 @@ export function ShotViewer({ shots }: { shots: Shot[] }) {
   return (
     <section className="wrap proj-hero shots" aria-label="Pictures">
       <div className="shots-stage">
-        <button
-          type="button"
-          className="shots-main"
-          style={frame}
-          onClick={zoom}
-          aria-label={`View larger: ${shot.alt}`}
-        >
-          {/* Plain <img> for the same reason as Plate. */}
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={shot.src}
-            srcSet={srcSetFor(shot)}
-            sizes="100vw"
-            alt={shot.alt}
-            width={shot.width}
-            height={shot.height}
-            loading="eager"
-          />
-        </button>
+        {shot.video ? (
+          <Clip key={shot.id} shot={shot} video={shot.video} frame={frame} />
+        ) : (
+          <button
+            type="button"
+            className="shots-main"
+            style={frame}
+            onClick={zoom}
+            aria-label={`View larger: ${shot.alt}`}
+          >
+            {/* Plain <img> for the same reason as Plate. */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={shot.src}
+              srcSet={srcSetFor(shot)}
+              sizes="100vw"
+              alt={shot.alt}
+              width={shot.width}
+              height={shot.height}
+              loading="eager"
+            />
+          </button>
+        )}
 
         <button
           type="button"
@@ -128,13 +136,55 @@ export function ShotViewer({ shots }: { shots: Shot[] }) {
 
       {zoomed && (
         <Lightbox
-          items={shots}
-          index={at}
+          items={pictures}
+          index={pictures.indexOf(shot)}
           caption={shotCaption}
           onClose={() => window.history.back()}
-          onIndex={setAt}
+          onIndex={(i) => setAt(shots.indexOf(pictures[i]))}
         />
       )}
     </section>
+  );
+}
+
+/**
+ * Starts by itself, silently, unless the visitor asked for less motion. Nothing
+ * is downloaded before then but the first frame.
+ */
+function Clip({
+  shot,
+  video,
+  frame,
+}: {
+  shot: Shot;
+  video: NonNullable<Shot["video"]>;
+  frame: { aspectRatio: string };
+}) {
+  const ref = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    // A browser saving power may refuse. The controls are there either way.
+    ref.current?.play().catch(() => {});
+  }, []);
+
+  return (
+    <video
+      ref={ref}
+      className="shots-main shots-clip"
+      style={frame}
+      aria-label={shot.alt}
+      poster={shot.src}
+      width={shot.width}
+      height={shot.height}
+      controls
+      loop
+      muted
+      playsInline
+      preload="none"
+    >
+      <source src={video.small} type="video/mp4" media="(max-width: 48rem)" />
+      <source src={video.src} type="video/mp4" />
+    </video>
   );
 }

@@ -45,9 +45,9 @@ for (const file of pages) {
     }),
   );
   const title = decode(html.match(/<title>(.*?)<\/title>/)?.[1] || "");
-  const tags = [...html.matchAll(/<(?:a|link|img|script)\b[^>]*>/g)].map(
-    ([tag]) => ({ tag, a: attrs(tag) }),
-  );
+  const tags = [
+    ...html.matchAll(/<(?:a|link|img|script|source|video)\b[^>]*>/g),
+  ].map(([tag]) => ({ tag, a: attrs(tag) }));
   const canonical = tags.find(({ a }) => a.rel === "canonical")?.a.href;
   const notFound = /(?:^|[\\/])(?:404|_not-found)(?:[\\/.])/.test(file);
   check(file, () => {

@@ -1,7 +1,14 @@
 import type { Piece } from "@/lib/wall";
 
 /** A screenshot. Files live in public/shots/<slug>/ as lossless webp. */
-export type Shot = Piece & { caption: string };
+export type Shot = Piece & {
+  caption: string;
+  /**
+   * Set for a clip, whose `src` is then its first frame. Clips have no sound.
+   * `small` is a lighter copy for phones.
+   */
+  video?: { src: string; small: string };
+};
 
 export type ProjectSection = {
   heading: string;
@@ -175,24 +182,28 @@ const allProjects: Project[] = [
     links: {},
     cover: {
       src: "/work/folly.webp",
-      alt: "A human town in Folly: a gray stone castle with red roofs, surrounded by windmills, wheat fields, a gold mine and a barracks.",
-      width: 1920,
-      height: 1080,
+      alt: "A human town in Folly: a gray stone castle with red roofs beside the sea, with windmills, wheat fields, autumn trees and a gold mine.",
+      width: 1280,
+      height: 720,
     },
     shots: [
       {
-        id: "base",
-        src: "/shots/folly/base.webp",
-        caption: "A human town",
-        alt: "A human town: a gray stone castle with red roofs, surrounded by windmills, wheat fields, a gold mine and a barracks.",
+        id: "clip",
+        src: "/shots/folly/clip.webp",
+        video: {
+          src: "/shots/folly/clip.mp4",
+          small: "/shots/folly/clip-720.mp4",
+        },
+        caption: "Ten seconds of Folly",
+        alt: "A silent ten-second clip: a human town, a Goblin town, then humans fighting the Undead beside a gold mine as the camera pulls out to a map of the whole war.",
         width: 1920,
         height: 1080,
       },
       {
-        id: "war-map",
-        src: "/shots/folly/war-map.webp",
-        caption: "The same war, zoomed out",
-        alt: "The war map: blue, pink, purple, yellow and red realms with small villages between them, and arrows showing troops on the move.",
+        id: "town",
+        src: "/shots/folly/town.webp",
+        caption: "A human town",
+        alt: "A human town by the sea: a gray stone castle with red roofs, windmills, wheat fields, autumn trees and a gold mine.",
         width: 1920,
         height: 1080,
       },
@@ -200,23 +211,15 @@ const allProjects: Project[] = [
         id: "battle",
         src: "/shots/folly/battle.webp",
         caption: "Humans against the Undead",
-        alt: "Knights, archers and foot soldiers fight a crowd of zombies and ghouls in an open field, with the selected troops shown in a panel below.",
+        alt: "Knights, foot soldiers, archers and a rhino in a red saddlecloth clash with zombies, skeletons and bone siege engines beside a gold mine.",
         width: 1920,
         height: 1080,
       },
       {
-        id: "undead",
-        src: "/shots/folly/undead.webp",
-        caption: "An Undead town",
-        alt: "An Undead town: a dark necropolis with a horned skull over the door, crystal towers, crypts, graves and an arch made of ribs.",
-        width: 1920,
-        height: 1080,
-      },
-      {
-        id: "goblins",
-        src: "/shots/folly/goblins.webp",
-        caption: "A Goblin town",
-        alt: "A Goblin town: a big thatched hall with a horned skull, tents, huts, mushroom patches and a gold mine.",
+        id: "war-map",
+        src: "/shots/folly/war-map.webp",
+        caption: "The same war, zoomed out",
+        alt: "The war map, a painted sheet on a wooden table: blue, pink, yellow, orange, purple and red realms with villages between them and crossed swords over every battle.",
         width: 1920,
         height: 1080,
       },

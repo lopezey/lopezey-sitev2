@@ -16,6 +16,12 @@ export type LogEntry = {
 
 export const log: LogEntry[] = [
   {
+    date: "2026-12-26",
+    project: "Folly",
+    note: "Added a ten-second clip of my strategy game, and three new pictures.",
+    href: "/work/folly/",
+  },
+  {
     date: "2026-12-24",
     project: "Gear HUD",
     note: "Released 1.4 with PUNISH and REVERSAL callouts, a new COUNTER! animation and support for more mods.",

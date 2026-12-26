@@ -2722,6 +2722,10 @@ main {
   cursor: zoom-in;
 }
 
+.shots-clip {
+  cursor: auto;
+}
+
 .shots-main img,
 .shots-thumb img {
   height: 100%;
